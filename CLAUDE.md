@@ -81,7 +81,8 @@ of treating a root-level command list as a gate checklist.
 
 ## Core Directories
 
-- `.claude/skills/ppt-master/SKILL.md` — main SVG workflow authority.
+- `.claude/skills/ppt-master/SKILL.md` — main SVG workflow authority (always-read core: gates, Full / Compact lanes).
+- `.claude/skills/ppt-master/sections/` — on-demand sections of the main skill, read only on their triggers.
 - `.claude/skills/ppt-template-fill/SKILL.md` — raw-template direct-PPTX authority.
 - `.claude/skills/native-enhance-pptx/SKILL.md` — finished-PPTX enhancement entry owner.
 - `.claude/skills/ppt-master/references/` — role definitions and technical specifications.

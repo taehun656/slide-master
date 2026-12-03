@@ -45,7 +45,7 @@ Read .claude/skills/ppt-master/SKILL.md
 
 Then jump to `### Step 6: Executor Phase` and run the documented pipeline:
 
-- Read references (executor-base + shared-standards + the locked `mode` file under `modes/` + the locked `visual_style` file under `visual-styles/` + image-layout-spec + svg-image-embedding)
+- Read the Executor role card (`references/executor-cheatcard.md`) + the locked `mode` file under `modes/` + the locked `visual_style` file under `visual-styles/`, then the full references its §10 trigger table names for this deck (executor-base / shared-standards sections, image-layout-spec, svg-image-embedding, …). A resumed split-mode run is always the Full lane
 - Design Parameter Confirmation
 - Pre-generation Batch Read (every layout / chart SVG referenced in `spec_lock`)
 - Milestone `spec_lock` re-read (P01/P05/P09, …, plus after context compaction) + sequential page generation

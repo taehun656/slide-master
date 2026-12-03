@@ -55,6 +55,7 @@ _ACTIVE_CONTRACT_FILES = (
 _ACTIVE_MARKDOWN_GLOBS = (
     "docs/*.md",
     ".claude/skills/ppt-master/references/**/*.md",
+    ".claude/skills/ppt-master/sections/*.md",
     ".claude/skills/ppt-master/scripts/docs/*.md",
     ".claude/skills/ppt-master/workflows/*.md",
 )

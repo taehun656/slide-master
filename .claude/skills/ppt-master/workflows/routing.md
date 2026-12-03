@@ -21,11 +21,13 @@ cannot add gates.
 
 | Selected family | Full files to load after selection | Gate owner |
 |---|---|---|
-| Main SVG generation or PPTX re-architecture | Main [`SKILL.md`](../SKILL.md) | Main `SKILL.md` Steps 1–7 |
+| Main SVG generation or PPTX re-architecture | Main [`SKILL.md`](../SKILL.md) core; its `sections/` files and role cards load only on their own triggers | Main `SKILL.md` Steps 1–7, including its Full / Compact lane choice |
 | Strict 1:1 SVG beautify | [`beautify-pptx.md`](./beautify-pptx.md), then main [`SKILL.md`](../SKILL.md) only at its explicit shared-SVG handoff | Beautify before handoff; main skill for invoked shared steps |
 | Raw PPTX template plus new material/topic | [`ppt-template-fill/SKILL.md`](../../ppt-template-fill/SKILL.md) only | Standalone template-fill skill |
 | Finished-PPTX native enhancement | [`native-enhance-pptx/SKILL.md`](../../native-enhance-pptx/SKILL.md), then its required [execution workflow](./native-enhance-pptx.md) | Native-enhancement workflow; no main SVG gates |
 | Preprocessing, optional, or post-route workflow | Selected workflow; load the next owner only at an explicit handoff | Current workflow until handoff |
+
+**Hard rule — lane ownership**: The main SVG family runs in one of two lanes, Full or Compact (≤ 3 pages, free design, no split / refine / notes / narration / custom-animation request). Main `SKILL.md` § Lanes owns eligibility, what each lane skips and keeps, and the switch back to Full. This router only selects the family; it adds no lane gate and does not ask the user to pick a lane.
 
 **Hard rule — family split**: Main generation and beautify author SVG. Template
 fill and native enhancement patch PowerPoint directly. Producing a `.pptx` does
@@ -65,6 +67,7 @@ not make a direct route inherit the main SVG skill.
 | Topic only, no source facts | User supplies only a topic name or requirement and no substantive source material | [`topic-research`](./topic-research.md), then main `SKILL.md` pipeline | Direct main pipeline with invented facts | Web/source gathering is allowed or user supplies facts | Research material becomes source input for Step 1 | Stop if facts cannot be gathered and the user supplies no source |
 | Source material can be reworked into a new story | PDF/DOCX/URL/Markdown/text/conversation content, or PPTX treated as content | Main `SKILL.md` pipeline | Direct PPTX edit workflows | Source content exists or is available in conversation | `design_spec.md`, `spec_lock.md`, `svg_output/`, exported PPTX | Stop at Step gates when required artifacts are missing |
 | PPTX as re-architectable source | User allows page count/order/outline to change, or asks to split/merge/drop/reorder slides | Main `SKILL.md` pipeline with `ppt_to_md.py` plus PPTX intake | [`beautify-pptx`](./beautify-pptx.md) | PPTX source exists | Markdown content plus `analysis/source_profile.json`; Strategist may re-outline | Stop if user requires exact 1:1 page preservation |
+| Small new deck | Source material (or `topic-research` output) for a deck of ≤ 3 pages, free design, with no split / refine / notes / narration / custom-animation request | Main `SKILL.md` pipeline, Compact lane (lane rules in `SKILL.md` § Lanes) | Direct PPTX edit workflows | Same as the source-material row | Same artifacts as the Full lane, exported with `--no-merge` and verified by `verify_deck.py` | Switch to the Full lane at the current step when the confirmed page count exceeds 3 or a Full-only request appears |
 | Explicit template workspace path | User provides a current brand/layout/deck workspace root containing `templates/design_spec.md`, or a compatible legacy-flat root containing `design_spec.md` | Main `SKILL.md` Step 3 | Fuzzy template lookup by bare name; passing a current workspace's inner `templates/` directory instead of its root | Path resolves, frontmatter kind is valid, and every deck/layout SVG satisfies the current structured Master/Layout/slot contract | Stage `templates/` plus any existing `images/` and `icons/` into the target project peers; consume the target project's own root in place; never consume the review-only `exports/` directory | Route only a structurally legacy SVG contract to [`restore-pptx-structure`](./restore-pptx-structure.md) before Step 3; a legacy-flat directory shape alone remains compatible and does not trigger restoration |
 
 ---

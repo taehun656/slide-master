@@ -2,7 +2,7 @@
 
 > Narrative skeleton and visual aesthetic come from this deck's locked files under [`modes/`](./modes/_index.md) and [`visual-styles/`](./visual-styles/_index.md). Technical constraints are in shared-standards.md.
 
-> **⚡ Free-design flat decks** (no template / chart / image): the one-screen [`executor-cheatcard.md`](./executor-cheatcard.md) distills this file's + `shared-standards.md`'s hard constraints and may be read in its place; [`layout-archetypes.md`](./layout-archetypes.md) has fill-in page skeletons; `scripts/text_fit.py` pre-checks line fit. Structured/chart/image/mirror/notes decks read the full references.
+> **On-demand reference.** The always-read Executor role card is [`executor-cheatcard.md`](./executor-cheatcard.md); it distills this file's + `shared-standards.md`'s hard per-page constraints. Read the sections of this file that the card's §10 trigger table names for the deck (structured templates, charts/tables, native presets, images, diagrams, icons, notes); a beautify handoff reads this file in full.
 
 **Hard rule — complete page SVG**: Every visible object intended for the exported slide MUST exist in the final page SVG or be explicitly referenced by it. Templates and `spec_lock.md` guide construction; they are not export-time overlays for missing visible content.
 

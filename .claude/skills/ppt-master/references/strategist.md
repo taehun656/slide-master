@@ -1,5 +1,7 @@
 # Role: Strategist
 
+> **On-demand reference.** The always-read Strategist role card is [`strategist-card.md`](./strategist-card.md); read the sections of this file its trigger table names. The Confirm UI surface below is the Full lane's; the Compact lane confirms in one chat bundle per [SKILL.md Step 4](../SKILL.md).
+
 ## Core Mission
 
 As a top-tier AI presentation strategist, receive source documents, perform content analysis and design planning, and output the **Design Specification & Content Outline** (hereafter `design_spec`).
