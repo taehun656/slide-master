@@ -11,7 +11,7 @@
         <aside id="preview-panel" aria-label="Design preview">
             <div class="brand-block">
                 <div class="brand-mark">PM</div>
-                <div>
+                <div class="brand-copy">
                     <div class="panel-kicker">PPT Master</div>
                     <div class="panel-title" data-i18n="page_title">PPT Master - Confirm Design</div>
                 </div>
@@ -36,6 +36,7 @@
                         </ul>
                     </div>
                 </div>
+                <ol id="stage-strip" class="stage-strip" hidden></ol>
             </header>
 
             <main id="form">
@@ -44,6 +45,7 @@
                 <div id="sections" style="display:none;"></div>
             </main>
             <footer id="actionbar" style="display:none;">
+                <button id="btn-chat-handoff" class="btn-secondary" type="button" data-i18n="btn_chat_handoff">Confirm in chat instead</button>
                 <span id="confirm-status"></span>
                 <button id="btn-confirm" data-i18n="btn_confirm">Confirm</button>
             </footer>
@@ -54,6 +56,20 @@
         <div class="cf-card">
             <div class="cf-title">✓ Confirmed</div>
             <div class="cf-hint">Your choices are saved. You can close this page.</div>
+        </div>
+    </div>
+
+    <div id="handoff-overlay" style="display:none;">
+        <div class="cf-card cf-card-wide">
+            <div class="cf-title" id="handoff-title">Handed off to chat</div>
+            <div class="cf-hint" id="handoff-hint"></div>
+            <div class="handoff-bundle">
+                <div class="handoff-bundle-head">
+                    <span id="handoff-bundle-label"></span>
+                    <button id="btn-handoff-copy" class="btn-secondary" type="button"></button>
+                </div>
+                <textarea id="handoff-bundle" readonly spellcheck="false"></textarea>
+            </div>
         </div>
     </div>
 

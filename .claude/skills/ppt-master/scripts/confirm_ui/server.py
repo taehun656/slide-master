@@ -80,6 +80,10 @@ RECOMMENDATIONS_NAME = 'recommendations.json'
 RESULT_NAME = 'result.json'
 SESSION_NAME = 'session.json'
 
+# result.json status written when the user hands the bundle to chat instead of
+# confirming on the page. Not a confirmation — the AI finishes the gate in chat.
+HANDOFF_STATUS = 'chat-handoff'
+
 # Static option universe served at /api/catalogs (canvas synced live from config).
 _CATALOGS_PATH = Path(__file__).resolve().parent / 'static' / 'catalogs.json'
 _ICON_LIBRARY_DIR = Path(__file__).resolve().parents[2] / 'templates' / 'icons'
@@ -263,7 +267,14 @@ def _wait_for_result(
         if result_file.exists():
             try:
                 if result_file.stat().st_mtime >= started_at:
-                    logger.info('confirmation received: %s', result_file)
+                    if _result_handoff(result_file):
+                        logger.info(
+                            'chat handoff received (status=%s): %s — finish the '
+                            'confirmation in chat using the draft it carries',
+                            HANDOFF_STATUS, result_file,
+                        )
+                    else:
+                        logger.info('confirmation received: %s', result_file)
                     try:
                         proc.wait(timeout=3)
                     except subprocess.TimeoutExpired:
@@ -299,6 +310,24 @@ def _result_stage(result_file: Path) -> Optional[str]:
     except (OSError, json.JSONDecodeError, ValueError):
         return None
     return _stage_key(data.get('stage'))
+
+
+def _result_handoff(result_file: Path) -> Optional[str]:
+    """Return the handoff mode recorded in result.json, or None.
+
+    A handoff is NOT a confirmation: the page wrote the user's current draft and
+    closed so the remaining confirmation happens in chat. It still ends every
+    wait, because the AI must take over immediately (see scripts/docs/confirm_ui.md).
+    """
+    try:
+        data = _read_json_object(result_file)
+    except (OSError, json.JSONDecodeError, ValueError):
+        return None
+    if str(data.get('status') or '') != HANDOFF_STATUS:
+        return None
+    handoff = data.get('handoff')
+    mode = handoff.get('mode') if isinstance(handoff, dict) else None
+    return str(mode or 'chat')
 
 
 def _stage_key(value: object) -> Optional[str]:
@@ -434,6 +463,7 @@ def _build_session_state(
 
     result_stage = _result_stage(result_file)
     result_stage_number = _result_stage_number(result_stage)
+    result_handoff = _result_handoff(result_file)
     stage_skip = _stage_skip(rec_stage_number, result_stage)
 
     # A skipped stage is never presented: the page keeps its "deriving…" state
@@ -470,6 +500,7 @@ def _build_session_state(
         'recommendation_error': rec_error,
         'result_stage': result_stage,
         'result_stage_number': result_stage_number,
+        'result_handoff': result_handoff,
         'result_version': _file_version(result_file),
         'server_port': server_port or previous.get('server_port'),
         'event': event or previous.get('event') or 'derived',
@@ -525,32 +556,17 @@ _DESIGN_RECOMMEND_KEYS = ('icons', 'formula_policy')
 
 def _template_adherence_enabled(project_path: Path) -> bool:
     """Return whether Step 3 loaded a deck/layout template into the project."""
-    spec_path = project_path / 'templates' / 'design_spec.md'
-    try:
-        lines = spec_path.read_text(encoding='utf-8').splitlines()
-    except OSError:
-        return False
-    if not lines or lines[0].strip() != '---':
-        return False
-    for line in lines[1:]:
-        stripped = line.strip()
-        if stripped == '---':
-            return False
-        match = re.fullmatch(r'kind\s*:\s*["\']?(brand|layout|deck)["\']?', stripped)
-        if match:
-            return match.group(1) in {'layout', 'deck'}
-    return False
+    info = _spec_info(project_path / 'templates' / 'design_spec.md')
+    return bool(info and info['kind'] in {'layout', 'deck'})
 
 
-def _installed_template_info(project_path: Path) -> Optional[dict]:
-    """Describe the Step 3-installed template, or None when free design.
+def _spec_info(spec_path: Path) -> Optional[dict]:
+    """Read ``kind`` from a design_spec.md frontmatter plus its first H1 name.
 
-    Installed copies carry no library id, so the display name is the spec's
-    first H1 (falling back to the kind). Drives the Stage-1 card's locked
-    (informational) state — an installed template cannot be changed from the
-    page.
+    Returns None when the file is unreadable or carries no ``kind``. Shared by
+    the installed-template badge and the deck-discovery scan so both read the
+    same two fields the same way.
     """
-    spec_path = project_path / 'templates' / 'design_spec.md'
     try:
         lines = spec_path.read_text(encoding='utf-8').splitlines()
     except OSError:
@@ -576,6 +592,17 @@ def _installed_template_info(project_path: Path) -> Optional[dict]:
     return {'kind': kind, 'name': name}
 
 
+def _installed_template_info(project_path: Path) -> Optional[dict]:
+    """Describe the Step 3-installed template, or None when free design.
+
+    Installed copies carry no library id, so the display name is the spec's
+    first H1 (falling back to the kind). Drives the Stage-1 card's locked
+    (informational) state — an installed template cannot be changed from the
+    page.
+    """
+    return _spec_info(project_path / 'templates' / 'design_spec.md')
+
+
 def _merge_confirmed_choices(data: dict, result_file: Path) -> None:
     """Fold already-confirmed choices into later-stage recommendations."""
     try:
@@ -588,6 +615,10 @@ def _merge_confirmed_choices(data: dict, result_file: Path) -> None:
     for key in _ANCHOR_RECOMMEND_KEYS:
         if res.get(key) not in (None, ''):
             recommend[key] = res[key]
+    # template_source is provenance, not a catalog id, so it rides as its own
+    # injected field rather than through `recommend`.
+    if isinstance(res.get('template_source'), dict):
+        data['_template_source'] = res['template_source']
     for key in _ANCHOR_VALUE_KEYS:
         if key in res:
             data[key] = {'value': res.get(key) or ''}
@@ -623,6 +654,15 @@ def _wait_only_for_result(
     logger.info('waiting for browser confirmation stage=%s...', target_stage)
     deadline = None if timeout <= 0 else time.time() + timeout
     while True:
+        # A chat handoff ends every wait, whatever stage was being waited for:
+        # the page is gone and the AI owns the rest of the gate.
+        if _result_handoff(result_file):
+            logger.info(
+                'chat handoff received (status=%s) while waiting for stage=%s: %s '
+                '— finish the confirmation in chat using the draft it carries',
+                HANDOFF_STATUS, target_stage, result_file,
+            )
+            return 0
         if _result_stage(result_file) == target_stage:
             logger.info('confirmation stage=%s received: %s', target_stage, result_file)
             return 0
@@ -708,31 +748,268 @@ def _read_decks_index() -> dict:
 _TEMPLATE_DEFAULT_FIELDS = {'mode', 'visual_style', 'delivery_purpose', 'template_adherence'}
 
 
+def _deck_roster_count(deck_dir: Path) -> int:
+    """Number of roster shell SVGs a deck folder carries (0 when none)."""
+    try:
+        return len([p for p in (deck_dir / 'templates').glob('*.svg') if p.is_file()])
+    except OSError:
+        return 0
+
+
+def _on_disk_decks() -> dict[str, int]:
+    """Map every directory under templates/decks/ to its roster shell count."""
+    found: dict[str, int] = {}
+    try:
+        children = sorted(_DECKS_DIR.iterdir())
+    except OSError:
+        return found
+    for child in children:
+        if child.is_dir():
+            found[child.name] = _deck_roster_count(child)
+    return found
+
+
+def _deck_entry_status(*, indexed: bool, on_disk: bool, roster: int) -> tuple[str, bool]:
+    """Classify a deck for the Stage-1 card: (status id, selectable).
+
+    A deck is only usable when its roster shells are actually in this checkout.
+    Every other combination used to make the card vanish without a word; it now
+    stays on the page carrying the reason instead.
+    """
+    if roster:
+        return ('indexed' if indexed else 'unindexed'), True
+    if indexed and not on_disk:
+        return 'index-only', False
+    return 'empty', False
+
+
 def _template_catalog_entries() -> list[dict]:
-    """Deck entries for the Stage-1 template card, synced live from
-    ``decks_index.json`` — the single source of truth for the deck library —
-    so the card can never drift from the installed decks. The ``free`` entry
-    and its four-language labels stay in catalogs.json."""
+    """Deck entries for the Stage-1 template card.
+
+    ``decks_index.json`` stays the source of truth for labels, defaults, and
+    recommendation ids, but the list is the **union** of the index and the
+    directories actually under ``templates/decks/``. Each entry carries a
+    ``status`` + ``available`` pair so a deck that cannot be used right now is
+    shown with its reason rather than silently dropped (``unindexed`` = on disk
+    but missing from the index, ``index-only`` = listed but the folder is gone,
+    ``empty`` = folder present with no roster shells). The ``free`` entry and
+    its four-language labels stay in catalogs.json.
+    """
     entries = []
     index = _read_decks_index()
-    for deck_id in sorted(index):
-        info = index[deck_id] if isinstance(index[deck_id], dict) else {}
+    on_disk = _on_disk_decks()
+    for deck_id in sorted(set(index) | set(on_disk)):
+        raw_info = index.get(deck_id)
+        info = raw_info if isinstance(raw_info, dict) else {}
         raw_defaults = info.get('defaults')
         defaults = (
             {k: v for k, v in raw_defaults.items()
              if k in _TEMPLATE_DEFAULT_FIELDS and isinstance(v, str)}
             if isinstance(raw_defaults, dict) else {}
         )
+        roster = on_disk.get(deck_id, 0)
+        status, available = _deck_entry_status(
+            indexed=deck_id in index,
+            on_disk=deck_id in on_disk,
+            roster=roster,
+        )
+        spec = _spec_info(_DECKS_DIR / deck_id / 'templates' / 'design_spec.md')
         entries.append({
             'id': deck_id,
             'label': deck_id,
-            'desc': info.get('summary', ''),
+            'desc': info.get('summary', '') or (spec or {}).get('name', ''),
             'canvas_format': info.get('canvas_format', ''),
-            'page_count': info.get('page_count'),
+            'page_count': info.get('page_count') or (roster or None),
             'primary_color': info.get('primary_color', ''),
             'defaults': defaults,
+            'status': status,
+            'available': available,
+            'roster_count': roster,
+            'source_path': _display_repo_path(_DECKS_DIR / deck_id),
         })
     return entries
+
+
+def _display_repo_path(path: Path) -> str:
+    """Repo-relative POSIX path when inside the repo, else the absolute path."""
+    root = _git_repo_root()
+    try:
+        if root:
+            return path.resolve().relative_to(root).as_posix()
+    except (OSError, ValueError):
+        pass
+    return str(path)
+
+
+# --- deck discovery: decks saved on another branch ---------------------------
+# The deck library is tracked in git, so a deck saved on another branch is
+# simply absent from this checkout. The card used to show nothing at all; the
+# scan below names the branch and the one command that brings the folder back.
+_GIT_TIMEOUT = 5
+_GIT_REF_SCAN_LIMIT = 8
+
+
+def _git(*args: str) -> Optional[str]:
+    """Run a read-only git command in the skill tree; None when unavailable."""
+    try:
+        proc = subprocess.run(
+            ('git', '-C', str(_DECKS_DIR)) + args,
+            capture_output=True,
+            text=True,
+            encoding='utf-8',
+            errors='replace',
+            timeout=_GIT_TIMEOUT,
+        )
+    except (OSError, subprocess.SubprocessError):
+        return None
+    if proc.returncode != 0:
+        return None
+    return proc.stdout
+
+
+def _git_repo_root() -> Optional[Path]:
+    out = _git('rev-parse', '--show-toplevel')
+    if not out or not out.strip():
+        return None
+    try:
+        return Path(out.strip()).resolve()
+    except OSError:
+        return None
+
+
+def _other_ref_decks() -> list[dict]:
+    """Decks another local branch's deck index lists, with a restore command.
+
+    Reads each branch's ``decks_index.json`` blob (one cheap ``git show`` per
+    ref, newest branches first). Entries whose id this checkout does not know
+    at all become their own flagged card; entries that match a local deck the
+    page already found unusable (no roster shells) carry ``in_checkout: true``
+    so that card can name the branch holding its files. Degrades to an empty
+    list whenever git is missing, the tree is not a repo, or a blob does not
+    parse.
+    """
+    root = _git_repo_root()
+    if not root:
+        return []
+    try:
+        rel_index = _DECKS_INDEX_PATH.resolve().relative_to(root).as_posix()
+        rel_decks = _DECKS_DIR.resolve().relative_to(root).as_posix()
+    except (OSError, ValueError):
+        return []
+    local = _template_catalog_entries()
+    known = {entry['id'] for entry in local}
+    # Only two kinds of entry are worth reporting: an id this checkout does not
+    # know at all, and one it knows but cannot use (no roster shells here).
+    unusable = {entry['id'] for entry in local if not entry['available']}
+    refs_out = _git(
+        'for-each-ref', '--sort=-committerdate',
+        '--format=%(refname:short)', 'refs/heads',
+    )
+    if not refs_out:
+        return []
+    current = (_git('rev-parse', '--abbrev-ref', 'HEAD') or '').strip()
+    found: dict[str, dict] = {}
+    scanned = 0
+    for ref in refs_out.splitlines():
+        ref = ref.strip()
+        if not ref or ref == current:
+            continue
+        if scanned >= _GIT_REF_SCAN_LIMIT:
+            break
+        scanned += 1
+        blob = _git('show', f'{ref}:{rel_index}')
+        if not blob:
+            continue
+        try:
+            data = json.loads(blob)
+        except json.JSONDecodeError:
+            continue
+        if not isinstance(data, dict):
+            continue
+        for deck_id, raw_info in data.items():
+            if deck_id in found:
+                continue
+            if deck_id in known and deck_id not in unusable:
+                continue
+            if not re.fullmatch(r'[A-Za-z0-9_.-]+', str(deck_id)):
+                continue
+            info = raw_info if isinstance(raw_info, dict) else {}
+            found[deck_id] = {
+                'id': deck_id,
+                'label': deck_id,
+                'desc': info.get('summary', ''),
+                'canvas_format': info.get('canvas_format', ''),
+                'page_count': info.get('page_count'),
+                'primary_color': info.get('primary_color', ''),
+                'status': 'other-ref',
+                'available': False,
+                'roster_count': 0,
+                'in_checkout': deck_id in known,
+                'source_ref': ref,
+                'source_path': f'{rel_decks}/{deck_id}',
+                'restore_hint': f'git checkout {ref} -- "{rel_decks}/{deck_id}"',
+            }
+    return [found[key] for key in sorted(found)]
+
+
+def _probe_template_path(raw: str) -> dict:
+    """Validate a user-typed deck / workspace path for the Stage-1 card.
+
+    Accepts a deck-library id, a deck folder, a project workspace folder, or
+    the ``templates/`` folder inside either. Returns metadata only — never file
+    contents — plus ``template_value``, the id the page writes to
+    ``result.json.template``.
+    """
+    value = str(raw or '').strip().strip('"').strip("'")
+    if not value:
+        return {'ok': False, 'reason': 'empty'}
+    if re.fullmatch(r'[A-Za-z0-9_.-]+', value) and (_DECKS_DIR / value).is_dir():
+        base = _DECKS_DIR / value
+    else:
+        try:
+            base = Path(os.path.expandvars(os.path.expanduser(value))).resolve()
+        except (OSError, ValueError):
+            return {'ok': False, 'reason': 'not-found'}
+        if not base.exists():
+            return {'ok': False, 'reason': 'not-found'}
+        if not base.is_dir():
+            return {'ok': False, 'reason': 'not-a-directory'}
+    # Point a path at the workspace, not at its templates/ folder: a pasted
+    # `<deck>/templates` should still name the deck.
+    if base.name == 'templates' and base.parent != base:
+        base = base.parent
+    # A deck folder keeps its shells in templates/; a bare folder of shells
+    # carries them directly.
+    roots = [base / 'templates', base]
+    roster_root = next((r for r in roots if _count_svgs(r)), None)
+    if roster_root is None:
+        return {'ok': False, 'reason': 'no-roster', 'path': str(base)}
+    spec = _spec_info(roster_root / 'design_spec.md') or _spec_info(base / 'design_spec.md')
+    deck_id = None
+    try:
+        rel = base.resolve().relative_to(_DECKS_DIR.resolve())
+        if len(rel.parts) == 1:
+            deck_id = rel.parts[0]
+    except (OSError, ValueError):
+        deck_id = None
+    return {
+        'ok': True,
+        'path': str(base),
+        'display_path': _display_repo_path(base),
+        'deck_id': deck_id,
+        'template_value': deck_id or base.name,
+        'name': (spec or {}).get('name') or base.name,
+        'kind': (spec or {}).get('kind') or '',
+        'roster_count': _count_svgs(roster_root),
+        'has_spec': bool(spec),
+    }
+
+
+def _count_svgs(directory: Path) -> int:
+    try:
+        return len([p for p in directory.glob('*.svg') if p.is_file()])
+    except OSError:
+        return 0
 
 
 # Role sample text substituted into {{TOKEN}} slots when serving a deck cover
@@ -762,8 +1039,13 @@ def _preview_token_text(token: str, texts: dict) -> str:
 
 
 def _render_template_preview(deck_id: str, lang: str) -> Optional[str]:
-    """Serve a deck's first roster shell with tokens substituted, or None."""
-    if deck_id not in _read_decks_index():
+    """Serve a deck's first roster shell with tokens substituted, or None.
+
+    Accepts any deck the Stage-1 card can list — indexed or merely present on
+    disk — so an unindexed deck gets a real preview instead of the placeholder.
+    The id is matched against that exact set, so no path traversal is possible.
+    """
+    if deck_id not in (set(_read_decks_index()) | set(_on_disk_decks())):
         return None
     shells = sorted((_DECKS_DIR / deck_id / 'templates').glob('*.svg'))
     if not shells:
@@ -1006,6 +1288,25 @@ def create_app(
         resp.headers['Cache-Control'] = 'no-store'
         return resp
 
+    @app.route('/api/template_sources')
+    def get_template_sources():
+        """Report decks saved on another branch but absent from this checkout.
+
+        Served separately from /api/catalogs because it shells out to git: the
+        page renders first, then merges these flagged entries in.
+        """
+        resp = jsonify({'other_ref': _other_ref_decks()})
+        resp.headers['Cache-Control'] = 'no-store'
+        return resp
+
+    @app.route('/api/template_probe', methods=['POST'])
+    def template_probe():
+        """Validate a deck / workspace path the user typed into the card."""
+        payload = request.get_json(silent=True) or {}
+        resp = jsonify(_probe_template_path(payload.get('path')))
+        resp.headers['Cache-Control'] = 'no-store'
+        return resp
+
     @app.route('/api/ai-image-comparison')
     def get_ai_image_comparison_manifest():
         """Serve generated-image reference options from ai-image-comparison."""
@@ -1074,25 +1375,46 @@ def create_app(
             return jsonify({'error': 'invalid payload'}), 400
         confirm_dir.mkdir(parents=True, exist_ok=True)
         result = dict(payload)
-        # Staged flow: stage-1 / stage-2 submits record intermediate choices but do
-        # NOT close the page. Only a final submit is a full confirmation. A
-        # payload with no stage is a single-pass confirmation (chat-opt-out parity).
-        stage = _stage_key(result.get('stage'))
-        if stage in {'stage1', 'stage2'}:
-            result['stage'] = stage
-            result['status'] = f'{stage}-confirmed'
-        else:
+        raw_handoff = result.get('handoff')
+        handoff_mode = (
+            str(raw_handoff.get('mode') or '').strip().lower()
+            if isinstance(raw_handoff, dict) else ''
+        )
+        if handoff_mode == 'chat':
+            # Chat handoff: the user left the page to finish the gate in chat.
+            # The payload is a DRAFT, not a confirmation — it always lands as
+            # stage `final` so every wait variant returns, and `status` is the
+            # discriminator the AI reads (scripts/docs/confirm_ui.md).
+            result['handoff'] = {
+                'mode': 'chat',
+                'from_stage': _stage_key(raw_handoff.get('from_stage')) or 'single_pass',
+            }
             result['stage'] = 'final'
-            result['status'] = 'confirmed'
+            result['status'] = HANDOFF_STATUS
+        else:
+            result.pop('handoff', None)
+            # Staged flow: stage-1 / stage-2 submits record intermediate choices but do
+            # NOT close the page. Only a final submit is a full confirmation. A
+            # payload with no stage is a single-pass confirmation (chat-opt-out parity).
+            stage = _stage_key(result.get('stage'))
+            if stage in {'stage1', 'stage2'}:
+                result['stage'] = stage
+                result['status'] = f'{stage}-confirmed'
+            else:
+                result['stage'] = 'final'
+                result['status'] = 'confirmed'
         result['confirmed_at'] = time.strftime('%Y-%m-%dT%H:%M:%S')
         result_file = confirm_dir / RESULT_NAME
         _write_json_atomic(result_file, result)
         _sync_session_state(
             confirm_dir,
             server_port=app.config.get('SERVER_PORT'),
-            event=f'{result["stage"]}-submitted',
+            event=(
+                'chat-handoff' if result['status'] == HANDOFF_STATUS
+                else f'{result["stage"]}-submitted'
+            ),
         )
-        logger.info('%s confirmation written to %s', result['stage'], result_file)
+        logger.info('%s result written to %s', result['status'], result_file)
         return jsonify({'status': 'ok'})
 
     return app
@@ -1174,6 +1496,16 @@ def main(argv: Optional[list[str]] = None) -> int:
     # until the page writes the requested intermediate or final result.json.
     if args.wait_only:
         lock_file = project_path / LOCK_FILE_NAME
+        result_file = project_path / CONFIRM_DIR_NAME / RESULT_NAME
+        # A handoff already happened: the page is gone on purpose, so do not
+        # resurrect a server just to discover that in the wait loop.
+        if _result_handoff(result_file):
+            logger.info(
+                'chat handoff already recorded (status=%s): %s — finish the '
+                'confirmation in chat using the draft it carries',
+                HANDOFF_STATUS, result_file,
+            )
+            return 0
         if not _live_lock(lock_file):
             if not (project_path / CONFIRM_DIR_NAME / RECOMMENDATIONS_NAME).exists():
                 logger.error(
@@ -1199,7 +1531,7 @@ def main(argv: Optional[list[str]] = None) -> int:
                 _server_url(actual_port),
             )
         return _wait_only_for_result(
-            project_path / CONFIRM_DIR_NAME / RESULT_NAME,
+            result_file,
             lock_file,
             args.wait_timeout,
             wait_stage,

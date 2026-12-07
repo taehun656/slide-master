@@ -123,7 +123,52 @@
             off_default: "Off",
             on: "On",
             option_prefix: "Option",
-            error_retry: "Error - retry"
+            error_retry: "Error - retry",
+            sec_scheme: "Design scheme",
+            scheme_hint: "Compare color, typography and visual style as one scheme — every part stays editable below.",
+            scheme_kicker: "Scheme",
+            scheme_mixed: "Custom mix",
+            scheme_mixed_desc: "Keep your own combination from the controls below.",
+            scheme_fine_tune: "Adjust each part",
+            scheme_fine_tune_note: "visual style · color · icons · typography · sizes",
+            scheme_style_locked: "Visual style was confirmed in Stage 1.",
+            scheme_shared: "shared",
+            scheme_axis_style: "Style",
+            scheme_axis_color: "Color",
+            scheme_axis_type: "Type",
+            template_rescan: "Rescan",
+            template_rescanning: "Scanning…",
+            template_status_unindexed: "On disk, missing from decks_index.json",
+            template_status_index_only: "Listed in the index, folder missing here",
+            template_status_empty: "Folder present, no roster shells",
+            template_status_other_ref: "Saved on branch {ref}, not in this checkout",
+            template_note_unindexed: "Usable — only its index entry is missing, so it carries no summary or defaults.",
+            template_note_unusable: "Cannot be used until its roster shells are in this checkout.",
+            template_restore_label: "Restore it, then press Rescan:",
+            template_notice: "{n} saved deck(s) cannot be offered right now — each card says why.",
+            template_path_title: "Or point at a workspace by path",
+            template_path_hint: "A deck folder, a project workspace, its templates/ folder, or a deck id from the library.",
+            template_path_placeholder: "e.g. D:/decks/my_deck  ·  templates/decks/<id>",
+            template_path_check: "Check path",
+            template_path_checking: "Checking…",
+            template_path_ok: "{name} — {count} roster shells",
+            template_path_card: "Path",
+            template_roster: "{count} shells",
+            probe_err_empty: "Enter a path first.",
+            probe_err_not_found: "No folder at that path.",
+            probe_err_not_a_directory: "That is a file, not a folder.",
+            probe_err_no_roster: "No roster shell SVGs there (or in its templates/ folder).",
+            probe_err_unknown: "Could not read that path.",
+            btn_chat_handoff: "Take it to chat",
+            handoff_note: "Confirm here, or hand the bundle to chat at any point.",
+            handoff_title: "Handed to chat",
+            handoff_hint: "The page is closed and your current choices were saved as a draft. Finish the confirmation in the chat — paste the bundle below if you want to edit it there.",
+            handoff_bundle_label: "Confirmation bundle — your current choices",
+            handoff_copy: "Copy",
+            handoff_copied: "Copied",
+            stage_short_1: "Direction",
+            stage_short_2: "Design system",
+            stage_short_3: "Images & execution"
         },
         ja: {
             page_title: "PPT Master - デザイン確認",
@@ -238,7 +283,52 @@
             off_default: "オフ",
             on: "オン",
             option_prefix: "案",
-            error_retry: "エラー - 再試行"
+            error_retry: "エラー - 再試行",
+            sec_scheme: "デザイン案",
+            scheme_hint: "配色・タイポグラフィ・ビジュアルスタイルを一つの案として見比べます。下で各要素を個別に変更できます。",
+            scheme_kicker: "案",
+            scheme_mixed: "自分で組み合わせ",
+            scheme_mixed_desc: "下の個別コントロールで選んだ組み合わせをそのまま使います。",
+            scheme_fine_tune: "要素ごとに調整",
+            scheme_fine_tune_note: "ビジュアルスタイル · 配色 · アイコン · フォント · サイズ",
+            scheme_style_locked: "ビジュアルスタイルはステージ1で確定済みです。",
+            scheme_shared: "共通",
+            scheme_axis_style: "スタイル",
+            scheme_axis_color: "配色",
+            scheme_axis_type: "書体",
+            template_rescan: "再スキャン",
+            template_rescanning: "スキャン中…",
+            template_status_unindexed: "ディスクにはあるが decks_index.json に未登録",
+            template_status_index_only: "インデックスにはあるがフォルダが見つかりません",
+            template_status_empty: "フォルダはあるがロスターシェルがありません",
+            template_status_other_ref: "ブランチ {ref} に保存 — 現在のチェックアウトにはありません",
+            template_note_unindexed: "使用可能 — インデックス項目だけが無いため、概要とデフォルト値は空です。",
+            template_note_unusable: "ロスターシェルがこのチェックアウトに入るまで使えません。",
+            template_restore_label: "復元してから「再スキャン」を押してください：",
+            template_notice: "保存済みデッキ {n} 件は今は選べません — 各カードに理由を表示しています。",
+            template_path_title: "またはワークスペースのパスを直接指定",
+            template_path_hint: "デッキフォルダ、プロジェクトのワークスペース、その templates/ フォルダ、またはライブラリのデッキID。",
+            template_path_placeholder: "例：D:/decks/my_deck  ·  templates/decks/<id>",
+            template_path_check: "パスを確認",
+            template_path_checking: "確認中…",
+            template_path_ok: "{name} — ロスターシェル {count} 枚",
+            template_path_card: "パス",
+            template_roster: "シェル {count} 枚",
+            probe_err_empty: "先にパスを入力してください。",
+            probe_err_not_found: "そのパスにフォルダがありません。",
+            probe_err_not_a_directory: "フォルダではなくファイルです。",
+            probe_err_no_roster: "そのフォルダ（または templates/ フォルダ）にロスターシェルSVGがありません。",
+            probe_err_unknown: "そのパスを読み取れませんでした。",
+            btn_chat_handoff: "チャットで確認する",
+            handoff_note: "このページで確定しても、いつでもチャットに引き渡せます。",
+            handoff_title: "チャットに引き渡しました",
+            handoff_hint: "ページを閉じ、現在の選択を下書きとして保存しました。確定はチャットで続けてください — 下のバンドルを貼り付けてチャット上で編集しても構いません。",
+            handoff_bundle_label: "確認バンドル — 現在の選択内容",
+            handoff_copy: "コピー",
+            handoff_copied: "コピーしました",
+            stage_short_1: "方向性",
+            stage_short_2: "デザインシステム",
+            stage_short_3: "画像と実行"
         },
         ko: {
             page_title: "PPT Master - 디자인 확인",
@@ -353,7 +443,52 @@
             off_default: "끔",
             on: "켬",
             option_prefix: "옵션",
-            error_retry: "오류 - 다시 시도"
+            error_retry: "오류 - 다시 시도",
+            sec_scheme: "디자인 안",
+            scheme_hint: "색상·타이포그래피·비주얼 스타일을 한 덩어리로 비교하세요. 아래에서 각 요소를 따로 바꿀 수도 있습니다.",
+            scheme_kicker: "안",
+            scheme_mixed: "직접 조합",
+            scheme_mixed_desc: "아래 개별 컨트롤에서 고른 조합을 그대로 둡니다.",
+            scheme_fine_tune: "요소별로 조정하기",
+            scheme_fine_tune_note: "비주얼 스타일 · 색상 · 아이콘 · 폰트 · 크기",
+            scheme_style_locked: "비주얼 스타일은 1단계에서 확정했습니다.",
+            scheme_shared: "공통",
+            scheme_axis_style: "스타일",
+            scheme_axis_color: "색상",
+            scheme_axis_type: "글꼴",
+            template_rescan: "다시 검색",
+            template_rescanning: "검색 중…",
+            template_status_unindexed: "디스크에는 있지만 decks_index.json에 없음",
+            template_status_index_only: "인덱스에는 있지만 폴더가 없음",
+            template_status_empty: "폴더는 있지만 로스터 셸이 없음",
+            template_status_other_ref: "{ref} 브랜치에 저장됨 — 현재 체크아웃에는 없음",
+            template_note_unindexed: "사용 가능 — 인덱스 항목만 없어서 요약·기본값이 비어 있습니다.",
+            template_note_unusable: "로스터 셸이 이 체크아웃에 들어오기 전에는 쓸 수 없습니다.",
+            template_restore_label: "복구한 뒤 \"다시 검색\"을 누르세요:",
+            template_notice: "저장된 덱 {n}개를 지금은 고를 수 없습니다 — 각 카드에 이유가 적혀 있습니다.",
+            template_path_title: "또는 워크스페이스 경로를 직접 지정",
+            template_path_hint: "덱 폴더, 프로젝트 워크스페이스, 그 안의 templates/ 폴더, 또는 라이브러리 덱 ID.",
+            template_path_placeholder: "예: D:/decks/my_deck  ·  templates/decks/<id>",
+            template_path_check: "경로 확인",
+            template_path_checking: "확인 중…",
+            template_path_ok: "{name} — 로스터 셸 {count}장",
+            template_path_card: "경로",
+            template_roster: "셸 {count}장",
+            probe_err_empty: "경로를 먼저 입력하세요.",
+            probe_err_not_found: "그 경로에 폴더가 없습니다.",
+            probe_err_not_a_directory: "폴더가 아니라 파일입니다.",
+            probe_err_no_roster: "그 폴더(또는 templates/ 폴더)에 로스터 셸 SVG가 없습니다.",
+            probe_err_unknown: "경로를 읽을 수 없습니다.",
+            btn_chat_handoff: "대화로 받기",
+            handoff_note: "이 페이지에서 확정해도 되고, 언제든 번들을 대화로 넘겨도 됩니다.",
+            handoff_title: "대화로 넘겼습니다",
+            handoff_hint: "페이지를 닫았고 현재 선택은 초안으로 저장했습니다. 확정은 대화에서 이어가세요 — 아래 번들을 복사해 대화에서 고쳐도 됩니다.",
+            handoff_bundle_label: "확인 번들 — 현재 선택 내용",
+            handoff_copy: "복사",
+            handoff_copied: "복사됨",
+            stage_short_1: "방향",
+            stage_short_2: "디자인 시스템",
+            stage_short_3: "이미지·실행"
         },
         zh: {
             page_title: "确认设计方案",
@@ -468,7 +603,52 @@
             off_default: "关",
             on: "开",
             option_prefix: "方案",
-            error_retry: "出错，请重试"
+            error_retry: "出错，请重试",
+            sec_scheme: "设计方案",
+            scheme_hint: "把配色、字体和视觉风格当成一个方案来比较；下面仍可逐项调整。",
+            scheme_kicker: "方案",
+            scheme_mixed: "自由搭配",
+            scheme_mixed_desc: "保留你在下面逐项控件里挑出的组合。",
+            scheme_fine_tune: "逐项调整",
+            scheme_fine_tune_note: "视觉风格 · 配色 · 图标 · 字体 · 字号",
+            scheme_style_locked: "视觉风格已在第一阶段确认。",
+            scheme_shared: "共用",
+            scheme_axis_style: "风格",
+            scheme_axis_color: "配色",
+            scheme_axis_type: "字体",
+            template_rescan: "重新扫描",
+            template_rescanning: "扫描中…",
+            template_status_unindexed: "磁盘上有，但 decks_index.json 里没有",
+            template_status_index_only: "索引里有，但本地没有对应文件夹",
+            template_status_empty: "文件夹存在，但没有骨架页",
+            template_status_other_ref: "保存在分支 {ref}，当前检出里没有",
+            template_note_unindexed: "可以使用 — 只是缺索引条目，所以没有摘要和默认值。",
+            template_note_unusable: "骨架页进入当前检出之前无法使用。",
+            template_restore_label: "恢复后再点「重新扫描」：",
+            template_notice: "有 {n} 个已保存模板现在无法选择 — 每张卡片都写了原因。",
+            template_path_title: "或直接填写工作区路径",
+            template_path_hint: "模板文件夹、项目工作区、其中的 templates/ 文件夹，或模板库里的 deck ID。",
+            template_path_placeholder: "如：D:/decks/my_deck  ·  templates/decks/<id>",
+            template_path_check: "校验路径",
+            template_path_checking: "校验中…",
+            template_path_ok: "{name} — 骨架页 {count} 张",
+            template_path_card: "路径",
+            template_roster: "骨架页 {count} 张",
+            probe_err_empty: "请先填写路径。",
+            probe_err_not_found: "该路径下没有文件夹。",
+            probe_err_not_a_directory: "这是文件，不是文件夹。",
+            probe_err_no_roster: "该文件夹（或其 templates/ 文件夹）里没有骨架页 SVG。",
+            probe_err_unknown: "无法读取该路径。",
+            btn_chat_handoff: "交给聊天确认",
+            handoff_note: "可以在本页确认，也可以随时把方案交给聊天窗口。",
+            handoff_title: "已交给聊天窗口",
+            handoff_hint: "页面已关闭，当前选择已存为草稿。请在聊天里完成确认 — 想改的话可以复制下面的方案文本。",
+            handoff_bundle_label: "确认方案 — 你当前的选择",
+            handoff_copy: "复制",
+            handoff_copied: "已复制",
+            stage_short_1: "方向确认",
+            stage_short_2: "设计系统",
+            stage_short_3: "图片与执行"
         }
     };
 
@@ -628,6 +808,14 @@
     // follow the deck. Never carries a `template` key; never mutates
     // REC.recommend — clearing the overlay restores the Strategist's originals.
     var TEMPLATE_OVERLAY = {};
+    // Deck discovery (/api/template_sources): decks another branch's index lists
+    // that this checkout cannot offer. Fetched after the first render so the git
+    // scan never delays page load.
+    var TEMPLATE_SOURCES = { other_ref: [] };
+    // Last successful /api/template_probe result (a user-typed workspace path),
+    // plus the message shown under the input.
+    var TEMPLATE_PROBE = null;
+    var TEMPLATE_PROBE_MSG = null;
     var REC_ALIASES = {
         icons: {
             line: "tabler-outline",
@@ -807,11 +995,16 @@
     // reset at the top of renderForStage. The legacy `num` arg is ignored so each
     // stage numbers its own sections cleanly (stage 2 is not a continuation of 1).
     var _secCounter = 0;
+    // Sections nested inside the scheme "adjust each part" drawer are not steps
+    // of their own, so they render without consuming a step number.
+    var _secNumbering = true;
     function section(num, titleKey, noteText) {
-        _secCounter += 1;
         var sec = el("div", "section");
         var head = el("div", "section-head");
-        head.appendChild(el("span", "section-num", String(_secCounter)));
+        if (_secNumbering) {
+            _secCounter += 1;
+            head.appendChild(el("span", "section-num", String(_secCounter)));
+        }
         head.appendChild(el("span", "section-title", t(titleKey)));
         if (noteText) head.appendChild(el("span", "section-note", noteText));
         sec.appendChild(head);
@@ -1227,6 +1420,14 @@
             node.innerHTML = freeDesignPreview();
             return node;
         }
+        // A deck whose shells are not in this checkout (or a workspace outside
+        // the deck library) has nothing to render: show a neutral placeholder
+        // rather than a free-design preview that would misrepresent it.
+        if (entry.available === false || entry.status === "path") {
+            node.className = "template-placeholder-preview";
+            node.textContent = entry.status === "path" ? "🗂" : "⌧";
+            return node;
+        }
         var img = document.createElement("img");
         img.alt = "";
         img.loading = "lazy";
@@ -1237,6 +1438,75 @@
         return node;
     }
 
+    // ---- deck discovery (why a saved deck is not in the list) -------------
+    function otherRefRecords() {
+        return (TEMPLATE_SOURCES && TEMPLATE_SOURCES.other_ref) || [];
+    }
+
+    function otherRefRecord(id) {
+        var list = otherRefRecords();
+        for (var i = 0; i < list.length; i += 1) {
+            if (list[i] && list[i].id === id) return list[i];
+        }
+        return null;
+    }
+
+    // Cards the catalog itself cannot carry: decks only another branch's index
+    // knows about, plus the workspace the user validated by path.
+    function templateDiscoveryEntries() {
+        var out = otherRefRecords().filter(function (rec) { return !rec.in_checkout; });
+        if (TEMPLATE_PROBE && TEMPLATE_PROBE.ok) {
+            out = out.concat([{
+                id: TEMPLATE_PROBE.template_value,
+                label: TEMPLATE_PROBE.name || TEMPLATE_PROBE.template_value,
+                desc: TEMPLATE_PROBE.display_path || TEMPLATE_PROBE.path,
+                page_count: TEMPLATE_PROBE.roster_count,
+                status: "path",
+                available: true,
+                roster_count: TEMPLATE_PROBE.roster_count,
+                source_path: TEMPLATE_PROBE.display_path || TEMPLATE_PROBE.path,
+                probe: TEMPLATE_PROBE
+            }]);
+        }
+        return out;
+    }
+
+    function templateStatusText(entry) {
+        var status = entry && entry.status;
+        if (!status || status === "indexed") return "";
+        if (status === "other-ref") {
+            return t("template_status_other_ref").replace("{ref}", entry.source_ref || "?");
+        }
+        if (status === "unindexed") return t("template_status_unindexed");
+        if (status === "index-only") return t("template_status_index_only");
+        if (status === "empty") return t("template_status_empty");
+        if (status === "path") return t("template_path_card");
+        return String(status);
+    }
+
+    // What the picked template records beyond its id, so the AI knows where the
+    // workspace actually lives (result.json.template_source).
+    function templateSourceFor(entry) {
+        if (!entry || entry.id === "free") return null;
+        if (entry.status === "path" && entry.probe) {
+            return {
+                kind: "path",
+                path: entry.probe.path,
+                name: entry.probe.name || "",
+                roster_count: entry.probe.roster_count || 0
+            };
+        }
+        if (entry.status === "unindexed") {
+            return {
+                kind: "unindexed",
+                path: entry.source_path || "",
+                note: t("template_status_unindexed"),
+                roster_count: entry.roster_count || 0
+            };
+        }
+        return null;
+    }
+
     function adherenceVisible() {
         if (templateFieldState().mode === "locked") return hasTemplateAdherence();
         return !!(STATE.template && STATE.template !== "free");
@@ -1245,6 +1515,11 @@
     function templateEntry(id) {
         var found = null;
         templateCatalog().forEach(function (entry) { if (entry.id === id) found = entry; });
+        if (!found) {
+            templateDiscoveryEntries().forEach(function (entry) {
+                if (entry.id === id) found = entry;
+            });
+        }
         return found;
     }
 
@@ -1295,8 +1570,11 @@
         }
     }
 
-    function setTemplateSelection(id) {
+    function setTemplateSelection(id, entry) {
         STATE.template = id;
+        var source = templateSourceFor(entry);
+        if (source) STATE.template_source = source;
+        else delete STATE.template_source;
         applyTemplateDefaults(id);
         if (id && id !== "free") {
             if (!STATE.template_adherence) {
@@ -1306,6 +1584,136 @@
             delete STATE.template_adherence;
         }
         renderAll();
+    }
+
+    // One template card. `entry.available === false` means the page found the
+    // deck but cannot hand it to the pipeline: the card stays, carrying the
+    // reason and (when known) the branch holding its files — the old behavior
+    // was to drop it from the list without a word.
+    function templateCardNode(entry, recommended) {
+        var usable = entry.available !== false;
+        var flagged = entry.status && entry.status !== "indexed" && entry.id !== "free";
+        var card = el("div", "template-card");
+        if (flagged) card.classList.add("template-card-flagged");
+        if (!usable) card.classList.add("template-card-unavailable");
+        card.appendChild(templatePreviewNode(entry));
+        var copy = el("div", "template-card-copy");
+        var nameRow = el("div", "template-card-name", optionLabel(entry));
+        if (entry.primary_color) {
+            var dot = el("span", "template-color-dot");
+            dot.style.background = entry.primary_color;
+            nameRow.appendChild(dot);
+        }
+        copy.appendChild(nameRow);
+        var meta = [];
+        if (entry.canvas_format) meta.push(entry.canvas_format);
+        if (entry.page_count) meta.push(entry.page_count + "p");
+        if (entry.status === "path" && entry.roster_count) {
+            meta = [t("template_roster").replace("{count}", entry.roster_count)];
+        }
+        if (meta.length) copy.appendChild(el("div", "template-card-meta", meta.join(" · ")));
+        var desc = optionDesc(entry) || entry.desc || "";
+        if (desc) copy.appendChild(el("div", "template-card-desc", desc));
+        var statusText = templateStatusText(entry);
+        if (statusText) copy.appendChild(el("span", "template-status", statusText));
+        // A local deck the index knows but whose shells are missing here: name
+        // the branch that still has them.
+        var record = usable ? null : otherRefRecord(entry.id);
+        if (record && entry.status !== "other-ref") {
+            copy.appendChild(el("span", "template-status",
+                t("template_status_other_ref").replace("{ref}", record.source_ref || "?")));
+        }
+        if (flagged && entry.status !== "path") {
+            copy.appendChild(el("div", "template-status-note",
+                usable ? t("template_note_unindexed") : t("template_note_unusable")));
+        }
+        var hint = (record && record.restore_hint) || entry.restore_hint;
+        if (!usable && hint) {
+            copy.appendChild(el("div", "template-status-note", t("template_restore_label")));
+            copy.appendChild(el("div", "template-restore", hint));
+        }
+        // The badge rides even on an unusable card: when the AI recommended a
+        // deck this checkout cannot offer, saying so is the point.
+        if (entry.id === recommended) {
+            card.classList.add("recommended");
+            copy.appendChild(el("span", "rec-badge", "★ " + t("recommended")));
+        }
+        card.appendChild(copy);
+        if (usable) {
+            if ((STATE.template || "free") === entry.id) card.classList.add("selected");
+            card.addEventListener("click", function () { setTemplateSelection(entry.id, entry); });
+        } else {
+            card.setAttribute("aria-disabled", "true");
+        }
+        return card;
+    }
+
+    // Type / paste a workspace path when the library list cannot reach it
+    // (another machine, an export folder, a deck not restored yet).
+    function templatePathEntryNode() {
+        var wrap = el("div", "template-path-entry");
+        wrap.appendChild(el("div", "subfield-label", t("template_path_title")));
+        wrap.appendChild(el("div", "toggle-desc", t("template_path_hint")));
+        var row = el("div", "template-path-row");
+        var input = el("input", "text-input");
+        input.type = "text";
+        input.placeholder = t("template_path_placeholder");
+        input.value = (TEMPLATE_PROBE && (TEMPLATE_PROBE.display_path || TEMPLATE_PROBE.path)) || "";
+        var btn = el("button", "btn-secondary", t("template_path_check"));
+        btn.type = "button";
+        var status = el("div", "template-path-status");
+        function paintStatus() {
+            status.className = "template-path-status";
+            if (!TEMPLATE_PROBE_MSG) { status.textContent = ""; return; }
+            status.classList.add(TEMPLATE_PROBE_MSG.ok ? "ok" : "bad");
+            status.textContent = TEMPLATE_PROBE_MSG.text;
+        }
+        function probe() {
+            var value = input.value || "";
+            btn.disabled = true;
+            btn.textContent = t("template_path_checking");
+            fetch("/api/template_probe", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ path: value })
+            }).then(function (r) { return r.json(); }).then(function (data) {
+                if (data && data.ok) {
+                    TEMPLATE_PROBE = data;
+                    TEMPLATE_PROBE_MSG = {
+                        ok: true,
+                        text: t("template_path_ok")
+                            .replace("{name}", data.name || data.template_value)
+                            .replace("{count}", data.roster_count || 0)
+                    };
+                    setTemplateSelection(data.template_value, {
+                        id: data.template_value, status: "path", available: true, probe: data
+                    });
+                    return;
+                }
+                TEMPLATE_PROBE = null;
+                var reason = (data && data.reason) || "unknown";
+                TEMPLATE_PROBE_MSG = { ok: false, text: t("probe_err_" + reason.replace(/-/g, "_")) };
+                btn.disabled = false;
+                btn.textContent = t("template_path_check");
+                paintStatus();
+            }).catch(function () {
+                TEMPLATE_PROBE = null;
+                TEMPLATE_PROBE_MSG = { ok: false, text: t("probe_err_unknown") };
+                btn.disabled = false;
+                btn.textContent = t("template_path_check");
+                paintStatus();
+            });
+        }
+        btn.addEventListener("click", probe);
+        input.addEventListener("keydown", function (e) {
+            if (e.key === "Enter") { e.preventDefault(); probe(); }
+        });
+        row.appendChild(input);
+        row.appendChild(btn);
+        wrap.appendChild(row);
+        wrap.appendChild(status);
+        paintStatus();
+        return wrap;
     }
 
     function renderTemplate(host) {
@@ -1319,35 +1727,33 @@
             lockedCard.appendChild(lockedCopy);
             sec.appendChild(lockedCard);
         } else {
+            var rescan = el("button", "btn-secondary", t("template_rescan"));
+            rescan.type = "button";
+            rescan.addEventListener("click", function () {
+                rescan.disabled = true;
+                rescan.textContent = t("template_rescanning");
+                reloadTemplateSources().then(function () { renderAll(); });
+            });
+            var actions = el("div", "section-actions");
+            actions.appendChild(rescan);
+            sec.querySelector(".section-head").appendChild(actions);
+
+            var entries = templateCatalog().concat(templateDiscoveryEntries());
+            var blocked = entries.filter(function (e) { return e.available === false; });
+            if (blocked.length) {
+                var notice = el("div", "template-notice");
+                notice.appendChild(el("span", "template-notice-icon", "!"));
+                notice.appendChild(el("span", null,
+                    t("template_notice").replace("{n}", blocked.length)));
+                sec.appendChild(notice);
+            }
             var row = el("div", "template-cards");
             var recommended = recOrFirst("template", templateCatalog());
-            templateCatalog().forEach(function (entry) {
-                var card = el("div", "template-card");
-                card.appendChild(templatePreviewNode(entry));
-                var copy = el("div", "template-card-copy");
-                var nameRow = el("div", "template-card-name", optionLabel(entry));
-                if (entry.primary_color) {
-                    var dot = el("span", "template-color-dot");
-                    dot.style.background = entry.primary_color;
-                    nameRow.appendChild(dot);
-                }
-                copy.appendChild(nameRow);
-                var meta = [];
-                if (entry.canvas_format) meta.push(entry.canvas_format);
-                if (entry.page_count) meta.push(entry.page_count + "p");
-                if (meta.length) copy.appendChild(el("div", "template-card-meta", meta.join(" · ")));
-                var desc = optionDesc(entry);
-                if (desc) copy.appendChild(el("div", "template-card-desc", desc));
-                if (entry.id === recommended) {
-                    card.classList.add("recommended");
-                    copy.appendChild(el("span", "rec-badge", "★ " + t("recommended")));
-                }
-                card.appendChild(copy);
-                if ((STATE.template || "free") === entry.id) card.classList.add("selected");
-                card.addEventListener("click", function () { setTemplateSelection(entry.id); });
-                row.appendChild(card);
+            entries.forEach(function (entry) {
+                row.appendChild(templateCardNode(entry, recommended));
             });
             sec.appendChild(row);
+            sec.appendChild(templatePathEntryNode());
         }
         if (adherenceVisible()) {
             var adherenceField = el("div", "subfield");
@@ -1361,6 +1767,8 @@
         host.appendChild(sec);
     }
 
+    // Staged flow, Stage 1: mode + visual style are both direction anchors and
+    // are confirmed together, before any design-system candidate exists.
     function renderStyle(host) {
         var sec = section(4, "sec_style");
         sec.appendChild(el("div", "subfield-label", t("sub_mode")));
@@ -1373,6 +1781,340 @@
             { allowCustom: true, spectrum: REC && REC.visual_style_spectrum });
         sec.appendChild(sub2);
         host.appendChild(sec);
+    }
+
+    // Single-pass: the narrative mode is structure, not style, so it keeps its
+    // own section while visual style joins the scheme comparison below.
+    // Rendering policy for formulas. It used to ride as a subfield of the
+    // typography section; that section now lives inside the scheme drawer, so
+    // the policy gets its own visible section instead of being buried.
+    function renderFormulaPolicy(host) {
+        var sec = section(0, "formula_policy");
+        enumField(sec, CAT.formula_policy, recOrFirst("formula_policy", CAT.formula_policy),
+            function () { return STATE.formula_policy; }, function (v) { STATE.formula_policy = v; });
+        host.appendChild(sec);
+    }
+
+    function renderNarrativeMode(host) {
+        var sec = section(0, "sub_mode");
+        enumField(sec, CAT.modes, recOrFirst("mode", CAT.modes),
+            function () { return STATE.mode; }, function (v) { STATE.mode = v; }, { allowCustom: true });
+        host.appendChild(sec);
+    }
+
+    function renderVisualStyle(host) {
+        var sec = section(0, "sub_visual");
+        enumField(sec, CAT.visual_styles, recOrFirst("visual_style", CAT.visual_styles),
+            function () { return STATE.visual_style; },
+            function (v) {
+                STATE.visual_style = v;
+                refreshDirectionPreview();
+                refreshSchemeSelection();
+            },
+            { allowCustom: true, spectrum: REC && REC.visual_style_spectrum });
+        host.appendChild(sec);
+    }
+
+    // ---- design scheme cards --------------------------------------------
+    // The Strategist authors >=3 color candidates, >=3 typography candidates and
+    // a >=3-entry `visual_style_spectrum`. Index i of each is one coherent
+    // proposal, so scheme i zips them and a single click sets all three axes.
+    // The scheme view owns no schema field: everything it writes is the same
+    // `visual_style` / `color` / `typography` the per-field controls write, and
+    // those controls stay available in the drawer under the cards.
+    function visualStyleSpectrum() {
+        var list = (REC && REC.visual_style_spectrum) || [];
+        return list.filter(function (s) { return s && s.id; });
+    }
+
+    function schemeStyleAxisActive() {
+        // Staged flow: visual_style is confirmed in Stage 1, before the design
+        // system is derived — there it is context, not an axis of the scheme.
+        return STAGE === "all" && visualStyleSpectrum().length > 0;
+    }
+
+    function colorCandidates() { return (REC && REC.color && REC.color.candidates) || []; }
+    function typographyCandidates() { return (REC && REC.typography && REC.typography.candidates) || []; }
+
+    // arr[i], or arr[0] marked `shared` when a field carries a single
+    // hard-locked candidate (install-local font lock, template skin) that every
+    // scheme reuses — an honest shortfall, not a silent pairing.
+    function candidateAt(arr, i) {
+        if (arr[i]) return { value: arr[i], shared: false };
+        if (arr.length === 1) return { value: arr[0], shared: true };
+        return null;
+    }
+
+    function schemeList() {
+        var cc = colorCandidates();
+        var tc = typographyCandidates();
+        var sp = schemeStyleAxisActive() ? visualStyleSpectrum() : [];
+        var count = Math.max(cc.length, tc.length, sp.length);
+        var out = [];
+        for (var i = 0; i < count; i += 1) {
+            var typo = candidateAt(tc, i);
+            out.push({
+                index: i,
+                color: candidateAt(cc, i),
+                typography: typo && { value: normTypography(typo.value), shared: typo.shared },
+                style: candidateAt(sp, i)
+            });
+        }
+        return out;
+    }
+
+    function recommendedSchemeIndex() {
+        var idx = (REC && REC.color && REC.color.selected) ||
+            (REC && REC.typography && REC.typography.selected) || 0;
+        return Number(idx) || 0;
+    }
+
+    function schemeName(scheme) {
+        var name = scheme.color ? localized(scheme.color.value, "name") : "";
+        if (!name && scheme.typography) name = localized(scheme.typography.value, "name");
+        return name || (t("option_prefix") + " " + (scheme.index + 1));
+    }
+
+    function applyScheme(scheme) {
+        if (scheme.style) {
+            STATE.visual_style = normalizeRecId("visual_style", scheme.style.value.id);
+        }
+        if (scheme.color) {
+            var c = scheme.color.value || {};
+            STATE.color = { name: c.name || "", palette: Object.assign({}, normPalette(c)) };
+        }
+        if (scheme.typography) {
+            var typ = scheme.typography.value || {};
+            var prev = STATE.typography || {};
+            STATE.typography = {
+                name: typ.name || "",
+                heading: typ.heading || {},
+                body: typ.body || {},
+                body_size: typ.body_size || prev.body_size || "",
+                sizes: Object.assign({}, typ.sizes || {})
+            };
+            SIZE_RATIO_MEM = {};   // re-anchor role ratios to this scheme's sizes
+            if (!STATE.typography.body_size) {
+                STATE.typography.body_size =
+                    defaultBodySizeForCanvas(STATE.canvas, STATE.delivery_purpose);
+            }
+        }
+        renderAll();
+    }
+
+    // A scheme is "selected" only while every axis it carries still holds that
+    // proposal's value — a per-role HEX edit or a different font drops back to
+    // the Custom-mix card, so the page never claims a scheme the user has left.
+    function schemeMatches(scheme) {
+        if (scheme.style && STATE.visual_style !== scheme.style.value.id) return false;
+        if (scheme.color) {
+            var c = scheme.color.value || {};
+            if (!STATE.color || (STATE.color.name || "") !== (c.name || "")) return false;
+            var pal = normPalette(c);
+            var cur = STATE.color.palette || {};
+            for (var i = 0; i < PALETTE_ROLES.length; i += 1) {
+                var role = PALETTE_ROLES[i];
+                if ((normHex(cur[role]) || "") !== (normHex(pal[role]) || "")) return false;
+            }
+        }
+        if (scheme.typography) {
+            var typ = scheme.typography.value || {};
+            if (!STATE.typography || (STATE.typography.name || "") !== (typ.name || "")) return false;
+        }
+        return true;
+    }
+
+    // Mini slide impression: real sample copy in this scheme's own fonts and
+    // colors, so the three axes are judged together rather than as swatch rows.
+    function schemePreviewNode(pal, typ) {
+        var head = (typ && typ.heading) || {};
+        var body = (typ && typ.body) || {};
+        var bg = hexOr(pal.background, "#ffffff");
+        var pri = hexOr(pal.primary, "#1a3a6b");
+        var acc = hexOr(pal.accent, pri);
+        var sacc = hexOr(pal.secondary_accent, acc);
+        var sbg = hexOr(pal.secondary_bg, bg);
+        var txt = hexOr(pal.body_text, "#1d2430");
+        var box = el("div", "scheme-preview");
+        box.style.background = bg;
+        var title = el("div", "scheme-preview-title", t("preview_big_title"));
+        title.style.color = pri;
+        var headStack = previewFontStack(head.cjk, head.css);
+        if (headStack) title.style.fontFamily = headStack;
+        box.appendChild(title);
+        var rule = el("div", "scheme-preview-rule");
+        rule.style.background = acc;
+        box.appendChild(rule);
+        var copy = el("div", "scheme-preview-body", t("preview_point_1_text"));
+        copy.style.color = txt;
+        var bodyStack = previewFontStack(body.cjk, body.css);
+        if (bodyStack) copy.style.fontFamily = bodyStack;
+        box.appendChild(copy);
+        var row = el("div", "scheme-preview-row");
+        var icon = el("div", "scheme-preview-icon");
+        icon.style.color = pri;
+        icon.innerHTML = stylePreviewIconSamples(STATE.icons, 1)[0] || "";
+        row.appendChild(icon);
+        var chip = el("div", "scheme-preview-chip");
+        chip.style.background = sbg;
+        chip.style.color = txt;
+        var dot = el("span", "scheme-preview-dot");
+        dot.style.background = sacc;
+        chip.appendChild(dot);
+        chip.appendChild(el("span", null, t("role_secondary_bg")));
+        row.appendChild(chip);
+        box.appendChild(row);
+        return box;
+    }
+
+    function schemeSwatchesNode(pal) {
+        var strip = el("div", "scheme-swatches");
+        PALETTE_ROLES.forEach(function (role) {
+            if (!pal[role]) return;
+            var sw = el("div", "scheme-swatch");
+            sw.style.background = pal[role];
+            sw.title = t("role_" + role) + " " + pal[role];
+            strip.appendChild(sw);
+        });
+        return strip;
+    }
+
+    // Joins the descriptive fragments of one axis, dropping blanks and any
+    // fragment that merely repeats an earlier one (a spectrum tag is often the
+    // same words as the catalog label).
+    function dedupeParts(parts) {
+        var seen = {};
+        var kept = [];
+        parts.forEach(function (part) {
+            var text = (part || "").toString().trim();
+            if (!text) return;
+            var key = text.toLowerCase();
+            if (seen[key]) return;
+            seen[key] = true;
+            kept.push(text);
+        });
+        return kept.join(" · ");
+    }
+
+    function schemeAxisRow(parent, labelKey, text, shared) {
+        if (!text) return;
+        var row = el("div", "scheme-axis");
+        row.appendChild(el("span", "scheme-axis-key", t(labelKey)));
+        row.appendChild(el("span", "scheme-axis-val",
+            text + (shared ? " · " + t("scheme_shared") : "")));
+        parent.appendChild(row);
+    }
+
+    function schemeCardNode(scheme) {
+        var card = el("div", "scheme-card");
+        var pal = scheme.color
+            ? normPalette(scheme.color.value)
+            : ((STATE.color && STATE.color.palette) || {});
+        var typ = scheme.typography ? scheme.typography.value : (STATE.typography || {});
+        var head = el("div", "scheme-card-head");
+        head.appendChild(el("span", "scheme-kicker", t("scheme_kicker")));
+        head.appendChild(el("span", "scheme-name", schemeName(scheme)));
+        if (scheme.index === recommendedSchemeIndex()) {
+            head.appendChild(el("span", "rec-badge", "★ " + t("recommended")));
+        }
+        card.appendChild(head);
+        card.appendChild(schemePreviewNode(pal, typ));
+        if (scheme.style) {
+            var thumb = el("div", "scheme-style-thumb");
+            appendVisualStyleImage(thumb, scheme.style.value.id);
+            card.appendChild(thumb);
+        }
+        card.appendChild(schemeSwatchesNode(pal));
+        var axes = el("div", "scheme-axes");
+        if (scheme.style) {
+            var styleOpt = findCatalogOption(CAT.visual_styles, scheme.style.value.id);
+            schemeAxisRow(axes, "scheme_axis_style", dedupeParts([
+                styleOpt ? optionLabel(styleOpt) : scheme.style.value.id,
+                localized(scheme.style.value, "tag"),
+                localized(scheme.style.value, "note")
+            ]), scheme.style.shared);
+        }
+        if (scheme.color) {
+            schemeAxisRow(axes, "scheme_axis_color",
+                localized(scheme.color.value, "name") || scheme.color.value.name || "",
+                scheme.color.shared);
+        }
+        if (scheme.typography) {
+            var tv = scheme.typography.value;
+            schemeAxisRow(axes, "scheme_axis_type", dedupeParts([
+                localized(tv, "name") || tv.name,
+                (tv.heading || {}).cjk,
+                (tv.body || {}).cjk
+            ]), scheme.typography.shared);
+        }
+        card.appendChild(axes);
+        card.addEventListener("click", function () { applyScheme(scheme); });
+        return card;
+    }
+
+    function schemeMixedCardNode(drawer) {
+        var card = el("div", "scheme-card scheme-card-mixed");
+        var head = el("div", "scheme-card-head");
+        head.appendChild(el("span", "scheme-kicker", t("scheme_kicker")));
+        head.appendChild(el("span", "scheme-name", t("scheme_mixed")));
+        card.appendChild(head);
+        var box = el("div", "scheme-preview");
+        box.appendChild(el("div", "scheme-mixed-desc", t("scheme_mixed_desc")));
+        card.appendChild(box);
+        card.appendChild(schemeSwatchesNode((STATE.color && STATE.color.palette) || {}));
+        card.addEventListener("click", function () {
+            drawer.open = true;
+            drawer.scrollIntoView({ block: "nearest" });
+        });
+        return card;
+    }
+
+    function renderSchemes(host) {
+        var sec = section(0, "sec_scheme", t("scheme_hint"));
+        var schemes = schemeList();
+        var grid = el("div", "scheme-grid");
+        var cards = [];
+        var drawer = el("details", "fine-tune");
+        schemes.forEach(function (scheme) {
+            var card = schemeCardNode(scheme);
+            cards.push({ card: card, scheme: scheme });
+            grid.appendChild(card);
+        });
+        var mixedCard = schemeMixedCardNode(drawer);
+        grid.appendChild(mixedCard);
+        sec.appendChild(grid);
+        if (STAGE !== "all") {
+            sec.appendChild(el("div", "toggle-desc", t("scheme_style_locked")));
+        }
+        var summary = el("summary");
+        summary.appendChild(el("span", null, t("scheme_fine_tune")));
+        summary.appendChild(el("span", "fine-tune-note", t("scheme_fine_tune_note")));
+        drawer.appendChild(summary);
+        var body = el("div", "fine-tune-body");
+        drawer.appendChild(body);
+        var prevNumbering = _secNumbering;
+        _secNumbering = false;
+        if (STAGE === "all") renderVisualStyle(body);
+        renderColor(body);
+        renderIcons(body);
+        renderTypography(body);
+        _secNumbering = prevNumbering;
+        sec.appendChild(drawer);
+        host.appendChild(sec);
+
+        refreshSchemeSelection = function () {
+            var matched = false;
+            cards.forEach(function (item) {
+                var on = schemeMatches(item.scheme);
+                if (on) matched = true;
+                item.card.classList.toggle("selected", on);
+            });
+            mixedCard.classList.toggle("selected", !matched);
+        };
+        refreshSchemeSelection();
+        // Already off every proposal (reopen, edited palette): put the controls
+        // that produced the current combination in reach straight away.
+        if (mixedCard.classList.contains("selected")) drawer.open = true;
     }
 
     var PALETTE_ROLES = [
@@ -1397,6 +2139,9 @@
     var refreshStylePreview = function () {};
     // Replaced when the Stage-1 visual-style preview mounts.
     var refreshDirectionPreview = function () {};
+    // Replaced when the scheme cards mount; the per-field controls call it so a
+    // manual edit drops the highlight to the Custom-mix card without a re-render.
+    var refreshSchemeSelection = function () {};
     // Replaced when the Stage-3 generated-image preview mounts.
     var refreshImageStrategyPreview = function () {};
     // Replaced when the typography section mounts; the canvas section calls it so
@@ -1900,11 +2645,6 @@
         };
         refreshSizeInputs();
 
-        var subfp = el("div", "subfield");
-        subfp.appendChild(el("div", "subfield-label", t("formula_policy")));
-        enumField(subfp, CAT.formula_policy, recOrFirst("formula_policy", CAT.formula_policy),
-            function () { return STATE.formula_policy; }, function (v) { STATE.formula_policy = v; });
-        sec.appendChild(subfp);
         host.appendChild(sec);
 
         var selIdx = -1;
@@ -1996,6 +2736,10 @@
             chipDot.style.background = sacc;
             chipLabel.textContent = t("role_secondary_bg");
             chipLabel.style.color = txt;
+            // Every color / typography / size control already repaints this
+            // strip, so the scheme highlight is refreshed from here instead of
+            // from each setter: one hook, no missed call site.
+            refreshSchemeSelection();
         }
         refreshStylePreview = paint;
         paint();
@@ -2352,17 +3096,40 @@
         return t("page_title");
     }
 
+    // Staged flow only: a three-step strip so the user can see where the
+    // wizard is. Single-pass has one page and shows nothing.
+    function renderStageStrip(stage) {
+        var strip = document.getElementById("stage-strip");
+        if (!strip) return;
+        strip.innerHTML = "";
+        if (typeof stage !== "number") {
+            strip.hidden = true;
+            return;
+        }
+        strip.hidden = false;
+        [1, 2, 3].forEach(function (n) {
+            var li = el("li", "stage-step" +
+                (n < stage ? " done" : (n === stage ? " current" : "")));
+            li.appendChild(el("span", "stage-step-num", n < stage ? "✓" : String(n)));
+            li.appendChild(el("span", "stage-step-label", t("stage_short_" + n)));
+            strip.appendChild(li);
+        });
+    }
+
     function renderForStage(stage) {
         var host = document.getElementById("sections");
         host.innerHTML = "";
         _secCounter = 0;
+        _secNumbering = true;
         var heading = document.querySelector("#topbar .topbar-titles h1");
         if (heading) heading.textContent = stageTitle(stage);
+        renderStageStrip(stage);
         // Detach the previous preview's repaint closures before the sections
         // re-render: color/typography auto-select would otherwise call them and
         // write to now-detached nodes until renderStylePreview remounts them.
         refreshStylePreview = function () {};
         refreshDirectionPreview = function () {};
+        refreshSchemeSelection = function () {};
         refreshImageStrategyPreview = function () {};
         refreshBodySizeHint = function () {};
         refreshSizeInputs = function () {};
@@ -2380,30 +3147,26 @@
         } else if (stage === 2) {
             if (previewHost) renderStylePreview(previewHost);
             renderPages(host);
-            // Group the three sections reflected by the fixed preview strip.
-            var styleGroup = el("div", "style-group");
-            renderColor(styleGroup);
-            renderIcons(styleGroup);
-            renderTypography(styleGroup);
-            host.appendChild(styleGroup);
+            // Color + typography compared as whole schemes; the per-field
+            // controls live in the drawer the scheme section owns.
+            renderSchemes(host);
+            renderFormulaPolicy(host);
         } else if (stage === 3) {
             if (previewHost) renderImageStrategyPreview(previewHost);
             renderImages(host);
             renderMode(host);
             renderRefine(host);
         } else {
-            // Legacy single-pass: show every section on one page.
+            // Single-pass (the pipeline default): every section on one page,
+            // with visual style folded into the scheme comparison.
             if (previewHost) renderStylePreview(previewHost);
             renderTemplate(host);
             renderCanvas(host);
             renderAudience(host);
-            renderStyle(host);
+            renderNarrativeMode(host);
             renderPages(host);
-            var legacyStyleGroup = el("div", "style-group");
-            renderColor(legacyStyleGroup);
-            renderIcons(legacyStyleGroup);
-            renderTypography(legacyStyleGroup);
-            host.appendChild(legacyStyleGroup);
+            renderSchemes(host);
+            renderFormulaPolicy(host);
             renderImages(host);
             renderMode(host);
             renderRefine(host);
@@ -2418,6 +3181,14 @@
         btn.disabled = false;
         // Stage 1/2 advance; Stage 3 / single-pass confirm.
         btn.textContent = (stage === 1 || stage === 2) ? t("btn_next") : t("btn_confirm");
+        var handoff = document.getElementById("btn-chat-handoff");
+        if (handoff) {
+            handoff.disabled = false;
+            handoff.textContent = t("btn_chat_handoff");
+        }
+        // The page and the chat are both valid ways out of the gate; say so
+        // where the buttons are instead of only in the skill's own docs.
+        document.getElementById("confirm-status").textContent = t("handoff_note");
     }
 
     // ---- state init (once) ----------------------------------------------
@@ -2441,7 +3212,18 @@
             STATE.template = templateField.name || templateField.kind || "installed";
         } else {
             STATE.template = recOrFirst("template", templateCatalog()) || "free";
+            // A recommended deck whose roster shells are not in this checkout
+            // must never become the initial selection — the card still shows the
+            // ★ plus the reason, but the page starts on free design.
+            var recommendedEntry = templateEntry(STATE.template);
+            if (recommendedEntry && recommendedEntry.available === false) {
+                STATE.template = "free";
+            }
         }
+        // A workspace picked by path (or an unindexed deck) is not a catalog id,
+        // so the server folds its provenance back in on a later-stage reopen.
+        if (REC && REC._template_source) STATE.template_source = REC._template_source;
+        else delete STATE.template_source;
         if (adherenceVisible()) {
             STATE.template_adherence = pick("template_adherence", CAT.template_adherence);
         } else {
@@ -2524,6 +3306,157 @@
         ov.style.display = "flex";
     }
 
+    // ---- chat handoff ----------------------------------------------------
+    // The page is a convenience surface over the canonical chat channel, so it
+    // offers a way back: the current draft is written to result.json with
+    // `status: "chat-handoff"` (never `confirmed`), the server shuts down so the
+    // AI's wait returns, and the same bundle is shown as text to paste into the
+    // chat. See scripts/docs/confirm_ui.md for the contract.
+    function handoffFromStage() {
+        if (STAGE === 1) return "stage1";
+        if (STAGE === 2) return "stage2";
+        if (STAGE === 3) return "stage3";
+        return "single_pass";
+    }
+
+    function isEmptyValue(value) {
+        if (value == null || value === "") return true;
+        if (Array.isArray(value)) return value.length === 0;
+        if (typeof value === "object") {
+            return !Object.keys(value).some(function (key) {
+                return !isEmptyValue(value[key]);
+            });
+        }
+        return false;
+    }
+
+    function handoffPayload() {
+        var payload = JSON.parse(JSON.stringify(STATE));
+        normalizeTypographyForSubmit(payload);
+        payload.image_usage = selectedImageUsageIds(payload.image_usage);
+        if (!needsGeneratedImagesForUsage(payload.image_usage)) {
+            delete payload.image_ai_path;
+            delete payload.image_strategy;
+        }
+        // A handoff from an early stage carries only what the user actually saw;
+        // an untouched downstream field would otherwise read as a real choice.
+        Object.keys(payload).forEach(function (key) {
+            if (isEmptyValue(payload[key])) delete payload[key];
+        });
+        payload.handoff = { mode: "chat", from_stage: handoffFromStage() };
+        return payload;
+    }
+
+    function bundleLine(label, value) {
+        return (value == null || value === "") ? null : label + ": " + value;
+    }
+
+    // Human-readable mirror of the draft, for the user to paste into the chat.
+    function handoffBundleText(payload) {
+        var lines = ["[PPT Master] " + t("handoff_bundle_label"),
+            "stage: " + payload.handoff.from_stage, ""];
+        var canvasOpt = findCatalogOption(CAT.canvas, payload.canvas);
+        var modeOpt = findCatalogOption(CAT.modes, payload.mode);
+        var styleOpt = findCatalogOption(CAT.visual_styles, payload.visual_style);
+        var iconOpt = findCatalogOption(CAT.icons, payload.icons);
+        function label(opt, raw) { return opt ? optionLabel(opt) + " (" + raw + ")" : raw; }
+        [
+            bundleLine(t("sec_template"), payload.template),
+            bundleLine(t("sub_template_adherence"), payload.template_adherence),
+            bundleLine(t("template_path_card"),
+                payload.template_source && payload.template_source.path),
+            bundleLine(t("sec_canvas"), label(canvasOpt, payload.canvas)),
+            bundleLine(t("sec_pages"), payload.page_count),
+            bundleLine(t("sec_audience"), payload.audience),
+            bundleLine(t("sub_divergence"), payload.content_divergence),
+            bundleLine(t("delivery_purpose"), payload.delivery_purpose),
+            bundleLine(t("sub_mode"), label(modeOpt, payload.mode)),
+            bundleLine(t("sub_visual"), label(styleOpt, payload.visual_style)),
+            bundleLine(t("sec_color"), colorBundleText(payload.color)),
+            bundleLine(t("sec_icons"), label(iconOpt, payload.icons)),
+            bundleLine(t("sec_type"), typographyBundleText(payload.typography)),
+            bundleLine(t("formula_policy"), payload.formula_policy),
+            bundleLine(t("sec_images"), (payload.image_usage || []).join(", ")),
+            bundleLine(t("image_usage_notes"), payload.image_notes),
+            bundleLine(t("image_ai_path"), payload.image_ai_path),
+            bundleLine(t("image_strategy"),
+                payload.image_strategy && [payload.image_strategy.name,
+                    payload.image_strategy.rendering, payload.image_strategy.palette,
+                    payload.image_strategy.custom].filter(Boolean).join(" · ")),
+            bundleLine(t("sec_mode"), payload.generation_mode),
+            bundleLine(t("sec_refine"), payload.refine_spec ? t("on") : t("off_default"))
+        ].forEach(function (line) { if (line) lines.push(line); });
+        return lines.join("\n");
+    }
+
+    function colorBundleText(color) {
+        if (!color) return "";
+        if (color.name === "custom") return "custom — " + (color.custom || "");
+        var pal = color.palette || {};
+        var parts = PALETTE_ROLES.filter(function (role) { return pal[role]; })
+            .map(function (role) { return t("role_" + role) + " " + pal[role]; });
+        return [color.name].concat(parts).filter(Boolean).join(" · ");
+    }
+
+    function typographyBundleText(typ) {
+        if (!typ) return "";
+        if (typ.name === "custom") return "custom — " + (typ.custom || "");
+        var sizes = typ.sizes || {};
+        var sizeText = SIZE_ROLES.filter(function (role) { return sizes[role]; })
+            .map(function (role) { return t("size_role_" + role) + " " + sizes[role] + "px"; });
+        return [typ.name,
+            (typ.heading || {}).cjk, (typ.heading || {}).latin,
+            (typ.body || {}).cjk, (typ.body || {}).latin,
+            typ.body_size ? t("font_body_size") + " " + typ.body_size + "px" : ""
+        ].concat(sizeText).filter(Boolean).join(" · ");
+    }
+
+    function showHandoffOverlay(text) {
+        document.getElementById("handoff-title").textContent = t("handoff_title");
+        document.getElementById("handoff-hint").textContent = t("handoff_hint");
+        document.getElementById("handoff-bundle-label").textContent = t("handoff_bundle_label");
+        var copyBtn = document.getElementById("btn-handoff-copy");
+        copyBtn.textContent = t("handoff_copy");
+        var area = document.getElementById("handoff-bundle");
+        area.value = text;
+        copyBtn.addEventListener("click", function () {
+            area.focus();
+            area.select();
+            var done = false;
+            try { done = document.execCommand("copy"); } catch (e) { done = false; }
+            if (!done && navigator.clipboard) navigator.clipboard.writeText(text);
+            copyBtn.textContent = t("handoff_copied");
+        });
+        document.getElementById("handoff-overlay").style.display = "flex";
+    }
+
+    function handoffToChat() {
+        var btn = document.getElementById("btn-chat-handoff");
+        var confirmBtn = document.getElementById("btn-confirm");
+        var payload = handoffPayload();
+        btn.disabled = true;
+        confirmBtn.disabled = true;
+        fetch("/api/confirm", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+        }).then(function (r) {
+            if (!r.ok) throw new Error("handoff failed");
+            // Render the bundle BEFORE the shutdown — once the server is gone
+            // the page can no longer fetch anything.
+            showHandoffOverlay(handoffBundleText(payload));
+            fetch("/api/shutdown", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ reason: "chat-handoff" })
+            }).catch(function () { /* server already gone — fine */ });
+        }).catch(function () {
+            btn.disabled = false;
+            confirmBtn.disabled = false;
+            document.getElementById("confirm-status").textContent = t("error_retry");
+        });
+    }
+
     // ---- staged submit + re-derive transitions --------------------------
     function stage1Payload() {
         var payload = {
@@ -2535,6 +3468,7 @@
             visual_style: STATE.visual_style
         };
         if (STATE.template) payload.template = STATE.template;
+        if (STATE.template_source) payload.template_source = STATE.template_source;
         if (STATE.template_adherence) payload.template_adherence = STATE.template_adherence;
         // Delivery purpose is PPT-only and rendered only on PPT canvases (§c).
         if (isPptCanvas(STATE.canvas)) payload.delivery_purpose = STATE.delivery_purpose;
@@ -2556,6 +3490,7 @@
             formula_policy: STATE.formula_policy
         };
         if (STATE.template) payload.template = STATE.template;
+        if (STATE.template_source) payload.template_source = STATE.template_source;
         if (STATE.template_adherence) payload.template_adherence = STATE.template_adherence;
         if (isPptCanvas(STATE.canvas)) payload.delivery_purpose = STATE.delivery_purpose;
         normalizeTypographyForSubmit(payload);
@@ -2710,6 +3645,22 @@
             .catch(function () { return {}; });
     }
 
+    function loadTemplateSources() {
+        return fetchJson("/api/template_sources", "template sources")
+            .catch(function () { return { other_ref: [] }; });
+    }
+
+    // Re-read the deck library and the other-branch scan — the recovery loop for
+    // a deck the user restores while the page is open ("Rescan").
+    function reloadTemplateSources() {
+        return Promise.all([loadCatalogs(), loadTemplateSources()])
+            .then(function (res) {
+                if (res[0]) CAT = res[0];
+                TEMPLATE_SOURCES = res[1] || { other_ref: [] };
+                return null;
+            }).catch(function () { return null; });
+    }
+
     function boot() {
         applyStaticTranslations();
         var toggleBtn = document.getElementById("btn-lang-toggle");
@@ -2791,6 +3742,7 @@
             else if (STAGE === 2) submitStage2();
             else confirm();
         });
+        document.getElementById("btn-chat-handoff").addEventListener("click", handoffToChat);
 
         Promise.all([
             loadCatalogs(),
@@ -2813,10 +3765,21 @@
             document.getElementById("loading").style.display = "none";
             document.getElementById("sections").style.display = "block";
             document.getElementById("actionbar").style.display = "flex";
+            var markAlreadyConfirmed = function () {
+                if (REC._already_confirmed) {
+                    document.getElementById("confirm-status").textContent = t("already_confirmed");
+                }
+            };
             renderAll();
-            if (REC._already_confirmed) {
-                document.getElementById("confirm-status").textContent = t("already_confirmed");
-            }
+            markAlreadyConfirmed();
+            // Deferred: the other-branch deck scan shells out to git, so it runs
+            // after the first paint and re-renders only if it found something.
+            loadTemplateSources().then(function (sources) {
+                TEMPLATE_SOURCES = sources || { other_ref: [] };
+                if (!(TEMPLATE_SOURCES.other_ref || []).length) return;
+                renderAll();
+                markAlreadyConfirmed();
+            });
         }).catch(function (err) {
             showError(t("load_error") + " " + (err && err.message ? err.message : ""));
         });
