@@ -64,6 +64,7 @@
 |---|---|
 | `lang` | `zh` / `en` / `ja` / `ko`. For `ja` / `ko`, always add the matching `name_*` / `note_*` / `tag_*` variants — missing ones render in English. |
 | `recommend.*` | Canonical catalog ids (`static/catalogs.json`). `canvas` / `mode` / `visual_style` / `icons` also accept a free custom string. |
+| `copy_mode` | Korean body only. `rewrite` (default), `review` or `skip`. Persist across stages and gallery handoff. |
 | `pack_route` | For a pack selection, P1 = native fill, P2 = style, ask = return to the discriminator. See [gallery routing](../../workflows/routing.md#gallery). |
 | `recommend.template` | A selected design-pack slug or deck id from `templates/decks/decks_index.json` only when the content genuinely fits that deck; otherwise `"free"`. Omit when a template is already installed (locked card). |
 | `recommend.template_adherence` | `adaptive` / `strict` only when Step 3 loaded a deck/layout template; omit otherwise. |

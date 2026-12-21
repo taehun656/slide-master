@@ -23,6 +23,7 @@ For browsing templates (템플릿 선택, 양식 미리보기), launch `python .
 
 - A built-in ID from `templates/decks/decks_index.json` selects that explicit directory for Step 3, including its canvas. Use Full. Free design keeps existing rules. Never replace a locked template.
 - A `ppt-` ID from the pack index is a user-initiated return to this router. Its `pack_route` P1 or P2 answers the discriminator. If missing or `ask`, ask §1. Never install it as a deck directory. For P1, ignore SVG settings and hand off to the native owner with the selected slug, material and topic. For P2, use Full, read Strategist §d, run the brand step and reconcile the pack palette and type before the spec. Keep `visual_style: pack:<slug>`. A gallery-only session carries design intent, not content approval.
+- Carry confirmed `copy_mode` into the destination project and any new confirmation, including P1/P2. Explicit chat choice wins.
 - A supplied raw PPTX or explicit directory retains its original route. No gallery is required. Resolve exact built-in IDs as explicit deck paths when the user asks to use one.
 
 ### Route-Family Load Contract

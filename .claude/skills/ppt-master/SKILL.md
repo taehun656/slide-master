@@ -205,6 +205,8 @@ For the unified gallery, follow [routing](workflows/routing.md#gallery). Use Ful
 
 **Source facts**: the content contract is the content-type files in `sources/`. When `analysis/` holds `source_profile.json` (PPTX intake), read it before the confirmation stage — channel ownership rules: [`sections/source-intake.md`](sections/source-intake.md). Artifact ownership: [`references/artifact-ownership.md`](references/artifact-ownership.md).
 
+Include Korean body choice in the existing confirmation (both lanes and chat): 윤문 (default), 검토만, 건너뛰기. Preserve gallery choice.
+
 **Strategist confirmation stage** — ⛔ **BLOCKING**: present the confirmation fields and **wait for explicit user confirmation or modification** before outputting Design Specification & Content Outline. This is the single core confirmation gate — once it lands, all subsequent steps proceed automatically.
 
 1. Canvas format
@@ -256,6 +258,10 @@ python3 ${SKILL_DIR}/scripts/validate_spec.py <project_path>
 ```
 
 ---
+
+### Step 4a: Korean body copy (both lanes)
+
+After drafting page text and before authoring SVGs, run [the local copy handoff](../../../docs/slide-copy.md). Use the returned slide text verbatim in Step 6. Strict preservation routes always skip.
 
 ### Step 5: Image Acquisition Phase (Conditional)
 

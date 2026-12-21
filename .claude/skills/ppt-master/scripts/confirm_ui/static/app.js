@@ -2411,6 +2411,24 @@
         return t("page_title");
     }
 
+    function renderCopyMode(host) {
+        var labels = {
+            ko: ["한국어 본문", "윤문 (기본)", "검토만", "건너뛰기"],
+            en: ["Korean body text", "Polish (default)", "Review only", "Skip"],
+            ja: ["韓国語本文", "推敲（既定）", "確認のみ", "スキップ"],
+            zh: ["韩语正文", "润色（默认）", "仅审阅", "跳过"]
+        }[LANG];
+        var label = el("label", "subfield-label", labels[0] + " ");
+        var select = el("select", "copy-mode");
+        ["rewrite", "review", "skip"].forEach(function (value, i) {
+            select.add(new Option(labels[i + 1], value));
+        });
+        select.value = STATE.copy_mode;
+        select.onchange = function () { STATE.copy_mode = select.value; };
+        label.appendChild(select);
+        host.appendChild(label);
+    }
+
     function renderForStage(stage) {
         var host = document.getElementById("sections");
         host.innerHTML = "";
@@ -2427,6 +2445,7 @@
         refreshSizeInputs = function () {};
         var previewHost = document.getElementById("topbar-preview");
         if (previewHost) previewHost.innerHTML = "";
+        if (REC.gallery || (stage !== 2 && stage !== 3)) renderCopyMode(host);
         if (REC.gallery) {
             var chosen = templateEntry(STATE.template);
             if (previewHost && chosen) {
@@ -2501,6 +2520,7 @@
     }
 
     function initStage1State() {
+        STATE.copy_mode = recId("copy_mode") || "rewrite";
         STATE.pack_route = recId("pack_route") || "";
         STATE.canvas = pick("canvas", CAT.canvas);
         STATE.audience = (REC.audience && REC.audience.value) || "";
@@ -2599,6 +2619,7 @@
     function stage1Payload() {
         var payload = {
             stage: "stage1",
+            copy_mode: STATE.copy_mode,
             canvas: STATE.canvas,
             audience: STATE.audience,
             content_divergence: STATE.content_divergence,
@@ -2619,6 +2640,7 @@
     function stage2Payload() {
         var payload = {
             stage: "stage2",
+            copy_mode: STATE.copy_mode,
             canvas: STATE.canvas,
             audience: STATE.audience,
             content_divergence: STATE.content_divergence,

@@ -39,6 +39,8 @@ If any required artifact is missing → report which one(s) and stop. Do NOT aut
 
 ---
 
+Reuse the Step 4a verified text from the handoff. If missing, run [the copy handoff](../../../../docs/slide-copy.md) before SVG authoring.
+
 ## Step 2: Load SKILL.md, proceed from Step 6
 
 ```

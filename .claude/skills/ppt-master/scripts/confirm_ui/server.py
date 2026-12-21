@@ -522,6 +522,7 @@ _ANCHOR_RECOMMEND_KEYS = (
     'template',
     'template_adherence',
     'pack_route',
+    'copy_mode',
 )
 _ANCHOR_VALUE_KEYS = ('audience', 'content_divergence')
 _DESIGN_RECOMMEND_KEYS = ('icons', 'formula_policy')

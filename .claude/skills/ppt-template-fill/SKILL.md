@@ -300,6 +300,8 @@ Example `notes` value for a Chinese content slide:
 
 ---
 
+For new Korean body copy, honor the gallery/chat choice (윤문 by default, 검토만, 건너뛰기). After drafting the fill plan run [the local copy handoff](../../../docs/slide-copy.md) and use the returned text for the corresponding editable replacements before Step 5. Skip exact replacements, locked material and preservation requests.
+
 ## Step 5: Check Text Capacity
 
 Run the data-based capacity check before applying the plan:
