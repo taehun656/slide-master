@@ -23,10 +23,20 @@ def check(project):
     assert {k: len(v) for k, v in presets.items()} == {"default": 4, "ppt": 9, "report": 9}
     assert presets["ppt"][7]["title_weight"] == 400
     assert presets["report"][1]["body_weight"] == 300
-    with patch("font_pair.families", return_value=[
-        "SUITE", "SUIT", "프리젠테이션 7 Bold", "KoPubWorld Batang Light",
-        "나눔스퀘어 네오 OTF Bold", "에스코어 드림 4 Regular",
-    ]):
+    cuts = {"SUITE": (700,), "SUIT": (400,), "프리젠테이션 7 Bold": (700,),
+            "KoPubWorld Batang Light": (300,), "나눔스퀘어 네오 OTF Bold": (700,),
+            "에스코어 드림 4 Regular": (200,), "G마켓 산스 TTF Bold": (700,),
+            "세방고딕 2.0 Bold": (700,), "Pretendard": (400,), "ChosunGu": (400,),
+            "EBS 훈민정음 새론 SB": (400,)}
+    with patch("font_pair.families", return_value=list(cuts)), patch(
+            "font_pair._windows_faces", side_effect=cuts.get), patch("font_pair.sys.platform", "win32"):
+        assert resolve("G마켓 산스", 700) == "G마켓 산스 TTF Bold"
+        assert resolve("세방고딕", 700) == "세방고딕 2.0 Bold"
+        assert resolve("조선굵은고딕", 400) is None
+        assert resolve("Pretendard", 700) is None
+        assert client.post(api, json={"font_pair": dict(title="Pretendard", body="SUIT",
+                                                        title_weight=700, body_weight=400)}).status_code == 400
+        assert resolve("EBS 훈민정음 새론", 600) == "EBS 훈민정음 새론 SB"
         assert resolve("수트") == "SUIT" and resolve("스위트") == "SUITE"
         named = catalog()
         assert named["ppt"][1]["installed_title"] == "나눔스퀘어 네오 OTF Bold"
@@ -55,6 +65,13 @@ def check(project):
     title, fixed = ET.parse(svg).getroot()
     assert title[0].get("font-family") == pair["title"] and title.get("font-weight") == "700"
     assert fixed.get("font-family") == "Original" and fixed.text == "123"
+
+    sb = dict(title="EBS 훈민정음 새론 SB", body="SUIT", title_weight=600, body_weight=400)
+    style_svg([svg], sb)
+    title = ET.parse(svg).getroot()[0]
+    assert title.get("data-design-weight") == "600" and title.get("font-weight") == "400"
+    assert title.get("data-pptx-face") == sb["title"]
+    assert title.get("font-family") == '"EBS HMJE Saeron SB"'
 
     source = project / "source.pptx"
     output = project / "filled.pptx"

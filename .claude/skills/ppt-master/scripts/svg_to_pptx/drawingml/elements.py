@@ -2324,7 +2324,7 @@ def convert_text(elem: ET.Element, ctx: ConvertContext) -> ShapeResult | None:
 
     if elem.get("data-font-paired") == "true" and font_family_str:
         for run in runs:
-            run["paired_family"] = font_family_str
+            run["paired_family"] = elem.get("data-pptx-face") or font_family_str
     full_text = ''.join(r['text'] for r in runs)
     if not full_text.strip():
         return None
