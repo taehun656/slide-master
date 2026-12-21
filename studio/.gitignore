@@ -1,0 +1,12 @@
+/env/
+/nsis/
+/nsis.7z
+/build/
+/dist/
+/licenses/
+/*.spec
+/Setup.exe
+/src/remove.nsh
+/qa/
+/outputs/
+__pycache__/

@@ -9,6 +9,12 @@
 
 ---
 
+## Windows용 Slide Master Studio 1.2.0
+
+[Windows x64 Setup.exe 다운로드](https://github.com/taehun656/slide-master/releases/download/studio-v1.2.0/Setup.exe) · [샘플과 SHA256SUMS](https://github.com/taehun656/slide-master/releases/tag/studio-v1.2.0) · [사용법과 소스](studio/README.md)
+
+**미서명 설치 파일**입니다. 로컬에서 Excel과 텍스트로 편집 가능한 PPTX를 만들 수 있습니다. 전략 차트 12종 중 9종은 내장 Excel 차트이고, 나머지는 도형 또는 표입니다. 66개 스타일은 6개 구조 계열을 사용합니다. 구독 초안에는 별도 공식 도구와 로그인, 자료 전송 동의가 필요합니다. Claude Code는 수동 연동입니다. Office 연속 편집 검증 중 두 번째 차트에서 COM 연결이 끊겼습니다. [검증 범위와 제한](studio/README.md#결과와-검증-범위)을 확인하세요.
+
 ## PPT 양식 66개에서 고르기
 
 양식을 고른 뒤 제목과 본문·표의 글꼴을 기본 추천 4종, 디자인뉴스 PPT 9종과 보고서 9종 중에서 고르거나 직접 조합할 수 있습니다. 기본값은 원본 유지입니다. Windows 갤러리는 누락된 추천 글꼴만 확인하고, 사용자가 선택하면 공식 배포처에서 현재 사용자에게 설치합니다. 다음 실행부터 자동 설치하는 옵션은 기본적으로 꺼져 있습니다. [설치·미리보기·생성 방법](docs/font-pairing.md)
