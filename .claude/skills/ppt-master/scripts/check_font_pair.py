@@ -12,13 +12,32 @@ from pptx.enum.chart import XL_CHART_TYPE
 from pptx.util import Inches
 
 from confirm_ui.server import create_app
-from font_pair import confirmed, style_svg
+from font_pair import bold_flag, catalog, confirmed, resolve, style_svg, validate
 from template_fill_pptx.applier import apply_plan
 
 
 def check(project):
     client = create_app(str(project), idle_timeout=0).test_client()
     api = "/api/confirm"
+    presets = client.get("/api/fonts").get_json()["presets"]
+    assert {k: len(v) for k, v in presets.items()} == {"default": 4, "ppt": 9, "report": 9}
+    assert presets["ppt"][7]["title_weight"] == 400
+    assert presets["report"][1]["body_weight"] == 300
+    with patch("font_pair.families", return_value=[
+        "SUITE", "SUIT", "프리젠테이션 7 Bold", "KoPubWorld Batang Light",
+        "나눔스퀘어 네오 OTF Bold", "에스코어 드림 4 Regular",
+    ]):
+        assert resolve("수트") == "SUIT" and resolve("스위트") == "SUITE"
+        named = catalog()
+        assert named["ppt"][1]["installed_title"] == "나눔스퀘어 네오 OTF Bold"
+        assert named["ppt"][1]["installed_body"] == "에스코어 드림 4 Regular"
+        assert named["report"][5]["installed_body"] == "KoPubWorld Batang Light"
+        assert not bold_flag(named["report"][5]["installed_title"], 700)
+        assert not bold_flag("조선견고딕", 400)
+        assert validate(dict(title="Freesentation", body="KoPub 월드 바탕",
+                             title_weight=700, body_weight=300))["title"] == "프리젠테이션 7 Bold"
+    assert client.post(api, json={"font_pair": dict(title="본명조", body="맑은 고딕",
+                                                    title_weight=999, body_weight=400)}).status_code == 400
     assert client.post(api, json={"font_pair": {"title": "Unknown", "body": "Sample"}}).status_code == 400
     choice = {"title": "본명조", "body": "Malgun Gothic"}
     pair = {"title": "Source Han Serif K", "body": "맑은 고딕"}

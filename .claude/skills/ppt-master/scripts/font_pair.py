@@ -39,7 +39,63 @@ def families():
                    for n in line.split(",") if n.strip()}, key=str.casefold)
 
 
+# Ordered by the collection headings. Numeric weights are the selected defaults.
+# https://designnews.kr/collections/ppt-presentation-pairings
+# https://designnews.kr/collections/resume-report-pairings
+PRESETS = {
+    "default": [
+        ("Pretendard", 700, "Pretendard", 400),
+        ("Noto Serif KR", 700, "Noto Sans KR", 400),
+        ("G마켓 산스", 700, "Pretendard", 400),
+        ("본명조", 700, "본고딕", 400),
+    ],
+    "ppt": [
+        ("고딕 A1", 800, "프리텐다드", 400),
+        ("나눔스퀘어 네오", 700, "에스코어 드림", 400),
+        ("노토 산스 KR", 700, "수트", 400),
+        ("프리텐다드", 700, "나눔스퀘어", 400),
+        ("에스코어 드림", 800, "나눔스퀘어", 400),
+        ("수트", 800, "나눔바른고딕", 400),
+        ("Asta Sans", 700, "프리텐다드", 400),
+        ("카페24 아네모네", 400, "노토 산스 KR", 400),
+        ("IBM 플렉스 산스 KR", 700, "에스코어 드림", 400),
+    ],
+    "report": [
+        ("EBS 훈민정음 새론", 600, "IBM 플렉스 산스 KR", 400),
+        ("세방고딕", 700, "KoPub 월드 바탕", 300),
+        ("조선굵은고딕", 400, "프리텐다드", 400),
+        ("조선견고딕", 400, "프리텐다드", 400),
+        ("코트라 볼드", 700, "본명조", 400),
+        ("프리젠테이션", 700, "KoPub 월드 바탕", 300),
+        ("코트라 도약", 400, "아리따 돋움", 300),
+        ("프리텐다드", 700, "아리따 돋움", 300),
+        ("스위트", 700, "노토 세리프 KR", 400),
+    ],
+}
+
+
 ALIASES = {
+    "고딕 A1": ["Gothic A1"],
+    "나눔스퀘어 네오": ["Nanum Square Neo", "NanumSquareNeoOTF", "나눔스퀘어 네오 OTF",
+                  "NanumSquareNeo Variable", "NanumSquareNeo-cBd", "나눔스퀘어 네오 Bold"],
+    "에스코어 드림": ["S-Core Dream", "SCoreDream"],
+    "수트": ["SUIT", "SUIT Variable"],
+    "나눔스퀘어": ["Nanum Square", "나눔스퀘어OTF", "NanumSquareOTF"],
+    "나눔바른고딕": ["Nanum Barun Gothic", "나눔바른고딕OTF", "NanumBarunGothicOTF"],
+    "Asta Sans": ["아스타 산스", "Asta Sans Variable"],
+    "카페24 아네모네": ["Cafe24 Ohsquare", "Cafe24 아네모네"],
+    "IBM 플렉스 산스 KR": ["IBM Plex Sans KR"],
+    "EBS 훈민정음 새론": ["EBS Hunmin Saereon", "EBSHunminjeongeumSaeron", "EBS훈민정음새론체", "EBS훈민정음새론SB"],
+    "세방고딕": ["SEBANG Gothic", "SEBANGGothicOTF", "세방고딕 OTF"],
+    "KoPub 월드 바탕": ["KoPub World Batang", "KoPubWorld바탕체", "KoPubWorld바탕체_Pro",
+                     "KoPubWorld Batang Pro", "KoPubWorldBatang_Pro"],
+    "조선굵은고딕": ["Chosun Gulgeun Gothic", "ChosunGu", "조선굵은고딕체"],
+    "조선견고딕": ["Chosun Gyeon Gothic", "ChosunKg", "조선견고딕체"],
+    "코트라 볼드": ["KOTRA Bold", "KOTRA 볼드체", "코트라 볼드체", "KOTRA_BOLD"],
+    "프리젠테이션": ["Freesentation"],
+    "코트라 도약": ["KOTRA Doyak", "KOTRA 도약체", "코트라 도약체", "KOTRA Leap"],
+    "아리따 돋움": ["Arita Dotum KR", "Arita Dotum", "아리따 돋움 KR", "아리따-돋움"],
+    "스위트": ["SUITE", "SUITE Variable"],
     "바탕": ["Batang"],
     "굴림": ["Gulim"],
     "돋움": ["Dotum"],
@@ -53,26 +109,63 @@ ALIASES = {
 }
 
 
-def resolve(name):
-    def key(s):
-        return "".join(s.split()).casefold()
+def _key(name):
+    return "".join(name.split()).casefold()
 
-    installed = {key(n): n for n in families()}
+
+def resolve(name, weight=None):
+    installed = {_key(n): n for n in families()}
+    variants = [name]
     for group, aliases in ALIASES.items():
-        variants = [group, *aliases]
-        if key(name) in map(key, variants):
-            return next((installed[key(n)] for n in [name, *variants] if key(n) in installed), None)
-    return installed.get(key(name))
+        if _key(name) in map(_key, [group, *aliases]):
+            variants.extend([group, *aliases])
+            break
+    # Windows often exposes individual weights as separate family names.
+    if weight:
+        cuts = {
+            300: ("Light", "3 Light", "2 Light", "L"),
+            400: ("Regular", "4 Regular"),
+            600: ("SemiBold", "6 SemiBold", "SB"),
+            700: ("Bold", "7 Bold", "B"),
+            800: ("ExtraBold", "8 ExtraBold", "8 Heavy", "Heavy"),
+        }[weight]
+        named = [f"{base} {cut}" for base in variants for cut in cuts]
+        variants = named + variants if weight != 400 else variants + named
+    return next((installed[_key(n)] for n in variants if _key(n) in installed), None)
+
+
+def catalog():
+    return {group: [
+        dict(title=t, body=b, title_weight=tw, body_weight=bw,
+             installed_title=resolve(t, tw), installed_body=resolve(b, bw))
+        for t, tw, b, bw in rows
+    ] for group, rows in PRESETS.items()}
+
+
+def bold_flag(family, weight):
+    # DrawingML exposes only b=0/1. Avoid emboldening named cuts twice.
+    return weight >= 600 and not _key(family).endswith(
+        ("bold", "heavy", "black", "굵게", "볼드체", "새론sb", "-cbd", "산스b"))
 
 
 def validate(pair):
     if pair is None:
         return None
-    if not isinstance(pair, dict) or set(pair) != {"title", "body"}:
+    roles = {"title", "body"}
+    if not isinstance(pair, dict) or set(pair) not in (roles, roles | {"title_weight", "body_weight"}):
         raise ValueError("Expected title and body fonts")
     result = {}
-    for role, name in pair.items():
-        if not isinstance(name, str) or not (family := resolve(name)):
+    for role in ("title", "body"):
+        name = pair[role]
+        key = role + "_weight"
+        if key in pair:
+            if type(pair[key]) is not int or pair[key] not in (300, 400, 600, 700, 800):
+                raise ValueError("Unsupported font weight")
+            result[key] = pair[key]
+        if not isinstance(name, str):
+            raise ValueError(f"Invalid {role} family")
+        family = name if name in families() else resolve(name, pair.get(key))
+        if not family:
             raise ValueError(f"Font unavailable for {role}. Choose another or restore original.")
         result[role] = family
     return result
@@ -103,8 +196,9 @@ def style_svg(files, pair, *, check=False):
                 continue
             count += 1
             attrs = {"font-family": pair["title" if role == "title" else "body"], "data-font-paired": "true"}
-            if role == "title":
-                attrs["font-weight"] = "700"
+            key = "title_weight" if role == "title" else "body_weight"
+            if role == "title" or key in pair:
+                attrs["font-weight"] = str(pair.get(key, 700))
             for node in [text, *text.iterdescendants("{http://www.w3.org/2000/svg}tspan")]:
                 if "font" in node.get("style", "").lower():
                     raise ValueError(f"{path}: use font attributes instead of inline font styles")

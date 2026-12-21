@@ -1,21 +1,16 @@
 /* Gallery and full confirmation share the same local-only font choices. */
 const fontPicker = (() => {
-    const catalog = fetch("/api/fonts").then(r => r.json()).catch(() => ({names: [], aliases: {}}));
+    const catalog = fetch("/api/fonts").then(r => r.json()).catch(() => ({names: [], aliases: {}, presets: {}}));
     let ready = () => true;
 
     function mount(host, state, lang) {
         const ko = lang === "ko";
-        const presets = [
-            [ko ? "PE 재무" : "PE finance", "Pretendard", "Pretendard"],
-            [ko ? "이사회" : "Board", "Noto Serif KR", "Noto Sans KR"],
-            [ko ? "경영진 발표" : "Executive", "G마켓 산스", "Pretendard"],
-            [ko ? "공식 보고" : "Formal report", "본명조", "본고딕"]
-        ];
         const panel = document.createElement("section");
         panel.className = "section font-picker";
         panel.innerHTML = `
             <header><strong>${ko ? "글꼴 조합" : "Font pairing"}</strong>
             <button type="button" class="restore">${ko ? "원본 글꼴 유지" : "Use original fonts"}</button></header>
+            <nav class="pair-groups" aria-label="${ko ? "추천 모음" : "Collections"}"></nav>
             <div class="pair-options"></div>
             <div class="pair-custom"><b>${ko ? "직접 조합" : "Custom"}</b>
             <label>${ko ? "제목" : "Title"} <select></select></label>
@@ -29,42 +24,84 @@ const fontPicker = (() => {
                 <tr><td>영업이익 EBIT</td><td>120</td><td>144</td><td>+20.0%</td></tr></tbody></table>
             </article>
             <small>${ko ? "배포·임베딩 전 라이선스와 수신자 PC의 설치 여부를 확인하세요." : "Check licenses and recipient fonts before distribution or embedding."}
+            <br><a href="https://designnews.kr/collections/ppt-presentation-pairings" target="_blank" rel="noreferrer">Designnews PPT</a> ·
+            <a href="https://designnews.kr/collections/resume-report-pairings" target="_blank" rel="noreferrer">${ko ? "디자인뉴스 보고서" : "Designnews reports"}</a> ·
             <a href="https://designnews.kr/fonts" target="_blank" rel="noreferrer">Designnews</a> ·
             <a href="https://designnews.kr/collections/resume-report-fonts" target="_blank" rel="noreferrer">${ko ? "보고서 글꼴" : "Report fonts"}</a></small>`;
         host.append(panel);
         ready = () => !state.font_pair;
-        catalog.then(({names, aliases}) => {
+        catalog.then(({names, aliases, presets}) => {
             if (!panel.isConnected) return;
             const [title, body] = panel.querySelectorAll("select");
             const restore = panel.querySelector(".restore");
             const status = panel.querySelector(".pair-status");
             const preview = panel.querySelector("article");
             const options = panel.querySelector(".pair-options");
-            const resolve = name => aliases[name] || (names.includes(name) && name);
-            const buttons = presets.map(([label, t, b]) => {
-                const button = document.createElement("button");
-                button.type = "button";
-                const heading = document.createElement("b");
-                heading.textContent = label;
-                button.append(heading, t + " Bold", document.createElement("br"), b);
-                button.onclick = () => choose(resolve(t) || t, resolve(b) || b, button);
-                options.append(button);
-                return button;
+            const groups = panel.querySelector(".pair-groups");
+            const buttons = [];
+            const tabs = [];
+            const labels = ko ? ["기본 추천", "디자인뉴스 PPT", "디자인뉴스 보고서"] :
+                ["Recommended", "Designnews PPT", "Designnews reports"];
+            const defaults = ko ? ["PE 재무", "이사회", "경영진 발표", "공식 보고"] :
+                ["PE finance", "Board", "Executive", "Formal report"];
+            const resolve = name => names.includes(name) ? name : aliases[name] || name;
+            const rows = Object.entries(presets);
+            function show(group) {
+                options.dataset.group = group;
+                tabs.forEach(tab => tab.setAttribute("aria-pressed", tab.dataset.group === group));
+                buttons.forEach(button => { button.hidden = button.dataset.group !== group; });
+            }
+            rows.forEach(([group, list], i) => {
+                const tab = document.createElement("button");
+                tab.type = "button";
+                tab.dataset.group = group;
+                tab.textContent = labels[i] + "  " + list.length;
+                tab.onclick = () => show(group);
+                tabs.push(tab);
+                groups.append(tab);
+                list.forEach((item, j) => {
+                    const button = document.createElement("button");
+                    button.type = "button";
+                    button.dataset.group = group;
+                    const heading = document.createElement("b");
+                    const titleLine = item.title + " " + item.title_weight;
+                    heading.textContent = i ? String(j + 1).padStart(2, "0") + "  " + titleLine : defaults[j];
+                    button.append(heading);
+                    if (!i) button.append(titleLine, document.createElement("br"));
+                    button.append(item.body + " " + item.body_weight);
+                    const t = item.installed_title || item.title;
+                    const b = item.installed_body || item.body;
+                    button.title = t + " / " + b;
+                    if (!item.installed_title || !item.installed_body) {
+                        button.title += ko ? " · 미설치 글꼴 포함" : " · Missing font";
+                    }
+                    button.onclick = () => choose(t, b, button, item);
+                    buttons.push(button);
+                    options.append(button);
+                });
             });
+            show("default");
             for (const select of [title, body]) {
                 select.add(new Option(ko ? "설치 글꼴 선택" : "Select installed font", ""));
                 names.forEach(name => select.add(new Option(name, name)));
-                select.onchange = () => choose(title.value, body.value);
+                select.onchange = () => choose(title.value, body.value, null, state.font_pair || {});
             }
-            function choose(t, b, active) {
+            function choose(t, b, active, weights = {}) {
+                const tw = weights.title_weight || 700;
+                const bw = weights.body_weight || 400;
                 const original = active === restore;
                 const missing = [...new Set([t, b].filter(n => n && !names.includes(n)))];
                 const valid = original || (!!t && !!b && !missing.length);
                 title.value = names.includes(t) ? t : "";
                 body.value = names.includes(b) ? b : "";
                 state.font_pair = original ? null : {title: t, body: b};
+                if (!original && weights.title_weight) {
+                    Object.assign(state.font_pair, {title_weight: tw, body_weight: bw});
+                }
                 [restore, ...buttons].forEach(btn => btn.setAttribute("aria-pressed", btn === active));
                 preview.hidden = original || !valid;
+                preview.style.fontWeight = bw;
+                preview.querySelector("strong").style.fontWeight = tw;
                 preview.style.fontFamily = JSON.stringify(b);
                 preview.querySelector("strong").style.fontFamily = JSON.stringify(t);
                 status.classList.toggle("warning", !valid);
@@ -75,7 +112,7 @@ const fontPicker = (() => {
                     status.textContent = (missing.length ? (ko ? "미설치 · " : "Unavailable · ") + missing.join(", ") : "") +
                         (ko ? "  직접 조합에서 두 글꼴을 선택하거나 원본으로 복귀하세요." : " Select both installed fonts or restore originals.");
                 } else {
-                    status.textContent = (ko ? "미리보기  ·  " : "Preview  ·  ") + t + " Bold  /  " + b;
+                    status.textContent = (ko ? "미리보기  ·  " : "Preview  ·  ") + t + " " + tw + "  /  " + b + " " + bw;
                 }
                 ready = () => {
                     if (!valid) panel.scrollIntoView({block: "center"});
@@ -85,7 +122,7 @@ const fontPicker = (() => {
             restore.onclick = () => choose("", "", restore);
             if (state.font_pair) {
                 const {title, body} = state.font_pair;
-                choose(resolve(title) || title, resolve(body) || body);
+                choose(resolve(title), resolve(body), null, state.font_pair);
             }
             else restore.onclick();
         });

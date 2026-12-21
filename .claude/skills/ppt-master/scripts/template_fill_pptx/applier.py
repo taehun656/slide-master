@@ -56,7 +56,7 @@ def apply_plan(
     plan: dict[str, Any],
     output_path: Path,
     *,
-    font_pair: dict[str, str] | None = None,
+    font_pair: dict[str, Any] | None = None,
     transition: str | None = DEFAULT_TRANSITION,
     transition_duration: float = DEFAULT_TRANSITION_DURATION,
 ) -> None:

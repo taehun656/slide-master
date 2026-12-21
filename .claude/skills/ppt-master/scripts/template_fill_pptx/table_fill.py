@@ -30,7 +30,7 @@ def _apply_table_edits_to_slide(
     *,
     source_slide: int,
     table_edits: list[dict[str, Any]],
-    font_pair: dict[str, str] | None = None,
+    font_pair: dict[str, Any] | None = None,
 ) -> None:
     maps = _table_key_maps(slide_root, source_slide)
     errors: list[str] = []
@@ -74,4 +74,4 @@ def _apply_table_edits_to_slide(
     for target_cell, text in pending_edits:
         _set_container_text(target_cell, text)
         if font_pair:
-            _style_runs(target_cell, font_pair["body"])
+            _style_runs(target_cell, font_pair["body"], font_pair.get("body_weight"))

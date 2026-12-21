@@ -2173,7 +2173,10 @@ def _build_run_xml(
         ctx.theme_font_spec if ctx is not None else None,
     ) or resolve_text_run_fonts(text, fonts)
     if run.get("paired_family"):
+        from font_pair import bold_flag
         run_fonts = dict.fromkeys(("latin", "ea", "cs"), run["paired_family"])
+        if fw in ("300", "400", "600", "700", "800"):
+            b_attr = ' b="1"' if bold_flag(run["paired_family"], int(fw)) else ' b="0"'
     lang = detect_text_lang(text)
 
     fill_xml = _build_text_fill_xml(fill, fill_raw, opacity, ctx)
