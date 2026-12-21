@@ -911,3 +911,16 @@ body {
 .pair-options:not([data-group="default"]) b { font-size:14px; margin-bottom:1px; }
 .pair-options button[hidden] { display:none; }
 .font-picker small { line-height:1.6; }
+
+.font-setup { margin:14px 0; padding:14px 18px; background:#f5f9ff; color:#163858; border:1px solid #bfd4e8; border-radius:10px; font-size:13px; line-height:1.6; }
+.font-setup summary { cursor:pointer; font-weight:700; font-size:16px; }
+.font-setup > div { display:flex; gap:7px; flex-wrap:wrap; }
+.font-setup button, .font-setup select { background:white; color:#174772; padding:8px 11px; border:1px solid #b4cbe0; border-radius:6px; max-width:100%; cursor:pointer; }
+.font-setup .primary { background:#175a92; color:white; }
+.font-setup label { display:block; margin:14px 0; }
+.font-setup section { max-height:320px; overflow:auto; background:white; border-radius:6px; margin-bottom:8px; }
+.font-setup section div { display:grid; grid-template-columns:1.2fr 80px 1.4fr 2fr; gap:10px; padding:9px 12px; border-bottom:1px solid #e1eaf4; overflow-wrap:anywhere; }
+.font-setup a { color:#146698; }
+.font-setup progress { width:100%; }
+.font-setup .setup-error { color:#a13c0e; }
+@media(max-width:850px) { .font-setup section div { grid-template-columns:1fr 1fr; } }

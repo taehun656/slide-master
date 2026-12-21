@@ -1,6 +1,8 @@
 /* Gallery and full confirmation share the same local-only font choices. */
 const fontPicker = (() => {
-    const catalog = fetch("/api/fonts").then(r => r.json()).catch(() => ({names: [], aliases: {}, presets: {}}));
+    const load = () => fetch("/api/fonts").then(r => r.json()).catch(() => ({names: [], aliases: {}, presets: {}}));
+    let catalog = load();
+    let chosenPreset, faceId = 0;
     let ready = () => true;
     const localFaces = new Map();
     async function previewFamily(name, weight, faces) {
@@ -8,7 +10,7 @@ const fontPicker = (() => {
         const [, postscript] = faces[name];
         const id = postscript + "-" + weight;
         if (!localFaces.has(id)) {
-            const alias = "SlideFace" + localFaces.size;
+            const alias = "SlideFace" + faceId++;
             const face = new FontFace(alias, "local(" + JSON.stringify(postscript) + ")", {weight: String(weight)});
             localFaces.set(id, face.load().then(loaded => {
                 document.fonts.add(loaded);
@@ -91,6 +93,7 @@ const fontPicker = (() => {
                     if (!item.installed_title || !item.installed_body) {
                         button.title += ko ? " · 미설치 글꼴 포함" : " · Missing font";
                     }
+                    button.dataset.pair = group + "-" + (j + 1);
                     button.onclick = () => choose(t, b, button, item);
                     buttons.push(button);
                     options.append(button);
@@ -107,6 +110,8 @@ const fontPicker = (() => {
                 const tw = weights.title_weight || 700;
                 const bw = weights.body_weight || 400;
                 const original = active === restore;
+                chosenPreset = active?.dataset.pair;
+                if (chosenPreset) fontSetup.select(chosenPreset);
                 const missing = [...new Set([t, b].filter(n => n && !names.includes(n)))];
                 if (weights.title_weight) {
                     for (const [name, weight] of [[t, tw], [b, bw]]) {
@@ -162,12 +167,20 @@ const fontPicker = (() => {
                 };
             }
             restore.onclick = () => choose("", "", restore);
-            if (state.font_pair) {
+            const previous = buttons.find(btn => btn.dataset.pair === chosenPreset);
+            if (previous && state.font_pair) {
+                show(previous.dataset.group);
+                previous.onclick();
+            } else if (state.font_pair) {
                 const {title, body} = state.font_pair;
                 choose(resolve(title), resolve(body), null, state.font_pair);
             }
             else restore.onclick();
         });
     }
-    return {mount, ready: () => ready()};
+    function reload() {
+        catalog = load();
+        localFaces.clear();
+    }
+    return {mount, reload, ready: () => ready()};
 })();

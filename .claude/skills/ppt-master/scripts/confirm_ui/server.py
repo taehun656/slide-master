@@ -949,6 +949,13 @@ def create_app(
 
     @app.before_request
     def _update_activity():
+        # Reject cross-site browser writes, including attempts to end a running
+        # install. The local CLI has no browser Origin or Fetch Metadata.
+        if request.method == 'POST':
+            origin = request.headers.get('Origin')
+            if ((origin and origin != 'http://' + request.host)
+                    or request.headers.get('Sec-Fetch-Site') == 'cross-site'):
+                return '', 403
         app.config['LAST_REQUEST_TIME'] = time.time()
 
     def _exit_with_lock_release(code: int = 0) -> None:
@@ -985,6 +992,12 @@ def create_app(
     @app.route('/')
     def index():
         return send_from_directory(app.static_folder, 'index.html')
+
+    @app.after_request
+    def prevent_framing(response):
+        if response.mimetype == 'text/html':
+            response.headers['X-Frame-Options'] = 'DENY'
+        return response
 
     @app.route('/api/health')
     def health():
@@ -1023,6 +1036,38 @@ def create_app(
         resp = jsonify(session)
         resp.headers['Cache-Control'] = 'no-store'
         return resp
+
+    from font_setup import Setup
+    setup = Setup()
+
+    @app.post('/api/font-setup')
+    def font_setup():
+        expected = '127.0.0.1:' + str(request.environ['SERVER_PORT'])
+        if (request.remote_addr != '127.0.0.1' or request.host != expected
+                or request.headers.get('Origin') != 'http://' + expected
+                or request.headers.get('X-Slide-Setup') != '1' or not request.is_json
+                or request.headers.get('Sec-Fetch-Site', 'same-origin') != 'same-origin'):
+            return '', 403
+        try:
+            if _read_json_object(confirm_dir / RECOMMENDATIONS_NAME, retries=0).get("gallery") is not True:
+                return '', 403
+        except (ValueError, OSError):
+            return '', 403
+        if request.content_length is None or request.content_length > 256:
+            return '', 413
+        data = request.get_json(silent=True)
+        if not isinstance(data, dict) or data.get('action') not in (
+                'open', 'scan', 'status', 'install', 'enable', 'disable'):
+            return '', 400
+        if set(data) != ({'action', 'pair'} if data['action'] == 'install' else {'action'}):
+            return '', 400
+        if 'pair' in data and data['pair'] is not None and (
+                not isinstance(data['pair'], str) or not re.fullmatch(r'default-[1-4]|(?:ppt|report)-[1-9]', data['pair'])):
+            return '', 400
+        try:
+            return jsonify(setup.handle(data))
+        except (ValueError, OSError):
+            return jsonify(error='Setup unavailable'), 409
 
     @app.route('/api/fonts')
     def local_fonts():

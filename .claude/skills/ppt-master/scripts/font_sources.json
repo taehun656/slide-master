@@ -1,0 +1,723 @@
+[
+  {
+    "url": "https://github.com/orioncactus/pretendard/releases/download/v1.3.9/Pretendard-1.3.9.zip",
+    "bytes": 47304526,
+    "sha256": "04be351a74d6bf7d60c480a3087e51d185485d35a52023142af1df19eb8c428a",
+    "license": "https://raw.githubusercontent.com/orioncactus/pretendard/main/LICENSE",
+    "terms": "SIL OFL 1.1. 업무 문서 허용. 글꼴 단독 판매 금지, 재배포 시 라이선스 등 조건 확인.",
+    "files": [
+      {
+        "name": "Pretendard-Regular.otf",
+        "member": "public/static/Pretendard-Regular.otf",
+        "sha256": "3ffbacde6ab8411f1d2db54bb9b1f0b3ee2a738932033722cf0388c06aed1c93",
+        "bytes": 1574352,
+        "full": "Pretendard Regular",
+        "ps": "Pretendard-Regular",
+        "needs": [
+          [
+            "Pretendard",
+            400
+          ],
+          [
+            "프리텐다드",
+            400
+          ]
+        ]
+      },
+      {
+        "name": "Pretendard-Bold.otf",
+        "member": "public/static/Pretendard-Bold.otf",
+        "sha256": "2e91915fab54df71cc9598ebf608b2bdb54c6fe3c066ac61dff0bc44fca71cc7",
+        "bytes": 1576660,
+        "full": "Pretendard Bold",
+        "ps": "Pretendard-Bold",
+        "needs": [
+          [
+            "Pretendard",
+            700
+          ],
+          [
+            "프리텐다드",
+            700
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "url": "https://github.com/sun-typeface/SUIT/releases/download/v2.0.5/SUIT-ttf.zip",
+    "bytes": 2343273,
+    "sha256": "9e2ac954cb59f0e6cba0cb811b70877eedde9a9364be4cd17181e93878cf133d",
+    "license": "https://raw.githubusercontent.com/sun-typeface/SUIT/main/LICENSE",
+    "terms": "SIL OFL 1.1. 업무 문서 허용. 글꼴 단독 판매 금지, 재배포 시 라이선스 등 조건 확인.",
+    "files": [
+      {
+        "name": "SUIT-ExtraBold.ttf",
+        "member": "SUIT-ExtraBold.ttf",
+        "sha256": "4603d335820213dd248c545c2f5d54041d047022039932e6133a9032027e3862",
+        "bytes": 586272,
+        "full": "SUIT ExtraBold",
+        "ps": "SUIT-ExtraBold",
+        "needs": [
+          [
+            "수트",
+            800
+          ]
+        ]
+      },
+      {
+        "name": "SUIT-Regular.ttf",
+        "member": "SUIT-Regular.ttf",
+        "sha256": "88c94c990b9996c558666ef07c11664ab177c3be191e2846950b48f245d02274",
+        "bytes": 594324,
+        "full": "SUIT Regular",
+        "ps": "SUIT-Regular",
+        "needs": [
+          [
+            "수트",
+            400
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "url": "https://github.com/sun-typeface/SUITE/releases/download/v2.0.4/SUITE-ttf.zip",
+    "bytes": 1629295,
+    "sha256": "f13594d7d1f9f82c7294c4bafb87385613d050cfcb8bdbc6bea8679cef292111",
+    "license": "https://raw.githubusercontent.com/sun-typeface/SUITE/main/LICENSE",
+    "terms": "SIL OFL 1.1. 업무 문서 허용. 글꼴 단독 판매 금지, 재배포 시 라이선스 등 조건 확인.",
+    "files": [
+      {
+        "name": "SUITE-Bold.ttf",
+        "member": "SUITE-Bold.ttf",
+        "sha256": "3361fbf4606be2e92b511ae22b6b1071248f68cada68ddbf11c601fc6e16bf20",
+        "bytes": 568888,
+        "full": "SUITE Bold",
+        "ps": "SUITE-Bold",
+        "needs": [
+          [
+            "스위트",
+            700
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "url": "https://corp.gmarket.com/fonts/GmarketSansTTF.zip",
+    "bytes": 2640278,
+    "sha256": "a2cc0ab9eb3bc868a6f2affd89fa1d4718cb6e1226dcb695b05d0d2ff417ae02",
+    "license": "https://corp.gmarket.com/fonts/",
+    "terms": "G마켓 산스 · 개인·기업 영리 및 비영리 사용 가능.",
+    "files": [
+      {
+        "name": "GmarketSansTTFBold.ttf",
+        "member": "GmarketSansTTFBold.ttf",
+        "sha256": "ff7c354dd1a324e4cecc1223c4f71e74fa81be7027e0c7f6324c475909cacefc",
+        "bytes": 2511976,
+        "full": "Gmarket Sans TTF Bold",
+        "ps": "GmarketSansTTFBold",
+        "needs": [
+          [
+            "G마켓 산스",
+            700
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "url": "https://cbox.ebs.co.kr/about/files/pr/ci/TTF_saeron.zip",
+    "bytes": 1726331,
+    "sha256": "4a4932b67af9d11c66481f61254a5a30bf80b2f52e435fff22036814bdfd430a",
+    "license": "https://about.ebs.co.kr/kor/organization/font?tabVal=hunminsaeron",
+    "terms": "상업 문서 허용. 무단 개작·개명 후 재배포·재판매 금지.",
+    "files": [
+      {
+        "name": "EBS훈민정음새론SB.ttf",
+        "member": "TTF/EBS훈민정음새론SB.ttf",
+        "sha256": "7b1a71a1d412d77f4846d117cf411372653512e66ceffe3818b687d6e544dab4",
+        "bytes": 1908420,
+        "full": "EBS HMJE Saeron SB",
+        "ps": "EBSHMJESaeronSB",
+        "needs": [
+          [
+            "EBS 훈민정음 새론",
+            600
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "url": "https://www.apgroup.com/int/ko/resource/attach/dam/about-us/visual-identity/Arita_Dotum_KR.zip",
+    "bytes": 7255972,
+    "sha256": "388f57eadd130f250ce020b00f455e15cf60a5f22382bd2ab3e2fdc8a27fd947",
+    "license": "https://www.apgroup.com/int/ko/about-us/visual-identity/arita-typeface/arita-typeface.html",
+    "terms": "공식 페이지는 누구나 무료 사용으로 안내. 사내 문서 기준. 배포·임베딩 권한은 별도 확인.",
+    "files": [
+      {
+        "name": "AritaDotumKR-Light.ttf",
+        "member": "Arita Dotum KR/AritaDotumKR-Light.ttf",
+        "sha256": "e72205797507dd2c17befdad497552b733f346546c97d0710393bca5dde3f347",
+        "bytes": 5951936,
+        "full": "Arita Dotum KR Light",
+        "ps": "AritaDotumKRLight",
+        "needs": [
+          [
+            "아리따 돋움",
+            300
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "url": "https://s-core.co.kr/wp-content/uploads/2020/03/S-Core_Dream_OTF.zip",
+    "bytes": 3143038,
+    "sha256": "ab2d18f0f142e46ba0f4c7c2890ea4f2e604d85256781c28953136205e1d0e5e",
+    "license": "https://s-core.co.kr/company/font2/",
+    "terms": "기업·상업 문서 가능. 원본 유지, 글꼴 수정·판매 금지. 출처 표기 권장.",
+    "files": [
+      {
+        "name": "SCDream4.otf",
+        "member": "SCDream4.otf",
+        "sha256": "1dc288e8cfdf96eb083c0b016fb5f107bc83208e748b6a61422404b9e42a95a4",
+        "bytes": 729724,
+        "full": "S-Core Dream 4 Regular",
+        "ps": "S-CoreDream-4Regular",
+        "needs": [
+          [
+            "에스코어 드림",
+            400
+          ]
+        ]
+      },
+      {
+        "name": "SCDream8.otf",
+        "member": "SCDream8.otf",
+        "sha256": "0e9fea8be9d6abcc012738befb967c3b26e1ea02da41189322e69e958cf862e2",
+        "bytes": 743788,
+        "full": "S-Core Dream 8 Heavy",
+        "ps": "S-CoreDream-8Heavy",
+        "needs": [
+          [
+            "에스코어 드림",
+            800
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "url": "https://www.sebang.com/contents/ci/sebang_font.zip?v=202610231",
+    "bytes": 20504186,
+    "sha256": "4e0d846e432647d366be9b195b20e0952179c53bf2931cc07f05613863dd30b4",
+    "license": "https://www.sebang.com/contents/01_03.asp",
+    "terms": "개인·기업 무료. 상업적 사용 가능. 공식 현행판 2.0.",
+    "files": [
+      {
+        "name": "세방고딕 2.0_Bold.ttf",
+        "member": "TTF/세방고딕 2.0_Bold.ttf",
+        "sha256": "ef1988571d5898dbcc625972bd3cdff94313959d2c30b1e1880522c13c5c72bc",
+        "bytes": 1972480,
+        "full": "SEBANG GOTHIC 2.0 Bold",
+        "ps": "SEBANGGOTHIC2.0B",
+        "needs": [
+          [
+            "세방고딕",
+            700
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "url": "https://fontdown.chosun.com/100/ChosunBg.zip",
+    "bytes": 1855718,
+    "sha256": "51946fde47873e2c94cb0018c207f2ca28602eeb7b7dc944daccb5b117e3d7a6",
+    "license": "https://event.chosun.com/100/100font.html",
+    "terms": "기업 문서 무료. 글꼴 자체 판매 및 무단 변형 금지.",
+    "files": [
+      {
+        "name": "ChosunBg.TTF",
+        "member": "ChosunBg.TTF",
+        "sha256": "458362f83d1de85ad687fa07b472375103a84e4e6ddbf49a48dd80e500ea5f71",
+        "bytes": 3904176,
+        "full": "조선견고딕",
+        "ps": "ChosunBg",
+        "needs": [
+          [
+            "조선견고딕",
+            400
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "url": "https://www.kogl.or.kr/freeFontFileDown.do?idx=188",
+    "bytes": 1039973,
+    "sha256": "41323e4ba80f594785eaba154758e7fcee154c0240569b66364ed1d7bdc7ea0e",
+    "license": "https://www.kogl.or.kr/recommend/recommendDivView.do?division=font&recommendIdx=34221",
+    "terms": "공공누리 제1유형 · 대한무역투자진흥공사와 글꼴 출처 표시.",
+    "files": [
+      {
+        "name": "KOTRA LEAP.ttf",
+        "member": "KOTRA LEAP.ttf",
+        "sha256": "72cd05206d88de397405a12fc5fa81c4d5a4fd300c1af40e2ac99cabd2719982",
+        "bytes": 1728696,
+        "full": "KOTRA LEAP",
+        "ps": "KOTRA LEAP",
+        "needs": [
+          [
+            "코트라 도약",
+            400
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "url": "https://www.kogl.or.kr/freeFontFileDown.do?idx=189",
+    "bytes": 545483,
+    "sha256": "55e101fa75b7751c2837e67c3704ec7d8eb898d45ef262c3fef98f88a877f825",
+    "license": "https://www.kogl.or.kr/recommend/recommendDivView.do?division=font&recommendIdx=34222",
+    "terms": "공공누리 제1유형 · 대한무역투자진흥공사와 글꼴 출처 표시.",
+    "files": [
+      {
+        "name": "KOTRA_BOLD.ttf",
+        "member": "KOTRA_BOLD.ttf",
+        "sha256": "51aebb3e7178da86348ae9595dbd1bcbe59b87dbb87feb18171844bd1e64f25d",
+        "bytes": 642780,
+        "full": "KOTRA_BOLD Bold",
+        "ps": "KOTRA_BOLD-Bold",
+        "needs": [
+          [
+            "코트라 볼드",
+            700
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "url": "https://www.kogl.or.kr/freeFontFileDown.do?idx=138",
+    "bytes": 4470529,
+    "sha256": "a8fb7ae0513c5f8b83b851a822cf4c49c7f16fdfbe277141b5d52a8bb2323d60",
+    "license": "https://www.kogl.or.kr/recommend/recommendDivView.do?division=font&recommendIdx=41232",
+    "terms": "공공누리 제1유형 · 문화체육관광부·한국출판인회의 및 글꼴 출처 표시.",
+    "files": [
+      {
+        "name": "KoPubWorld Batang Light.ttf",
+        "member": "KoPubWorld Batang Light.ttf",
+        "sha256": "e3ee21a86b6a6728c567a95aaebd8883480f27ce4f230207b0d7266b5cb3fb18",
+        "bytes": 12301272,
+        "full": "KoPubWorldBatang Light",
+        "ps": "KoPubWorldBatangLight",
+        "needs": [
+          [
+            "KoPub 월드 바탕",
+            300
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "url": "https://fontdown.chosun.com/100/ChosunKg.zip",
+    "bytes": 1895062,
+    "sha256": "7ad1c85822102643d107f693e1954f1fbb195eb89c8695512a05ea0bee604dde",
+    "license": "https://event.chosun.com/100/100font.html",
+    "terms": "기업 문서 무료. 글꼴 자체 판매 및 무단 변형 금지.",
+    "files": [
+      {
+        "name": "ChosunKg.TTF",
+        "member": "ChosunKg.TTF",
+        "sha256": "14fbee5825d9f1cef93aac2ab86794eeb80b1a941b4df9dd2b870155d64e923c",
+        "bytes": 4072808,
+        "full": "조선굵은고딕",
+        "ps": "ChosunKg",
+        "needs": [
+          [
+            "조선굵은고딕",
+            400
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "url": "https://img.cafe24.com/csdstatic/freefonts/download/kr/Cafe24Ohsquare-v2.0.zip",
+    "bytes": 2575325,
+    "sha256": "393ca34fea52d301153d4145fc54f7e5882ba00e0a86768b7b556523f1d865c4",
+    "license": "https://fonts.cafe24.com/",
+    "terms": "SIL OFL 1.1. 업무 문서 허용. 글꼴 단독 판매 금지, 재배포 시 라이선스 등 조건 확인. 동봉 License-Ohsquare.pdf 참고.",
+    "files": [
+      {
+        "name": "Cafe24Ohsquare-v2.0.ttf",
+        "member": "Cafe24Ohsquare-v2.0/Cafe24Ohsquare-v2.0.ttf",
+        "sha256": "873eda89c8b36e3b35fa21f16c20579ed61494eb75aadb7eb1929dac60454780",
+        "bytes": 1733404,
+        "full": "카페24 아네모네 Regular",
+        "ps": "Cafe24Ohsquare",
+        "needs": [
+          [
+            "카페24 아네모네",
+            400
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "url": "https://hangeul.naver.com/hangeul_static/webfont/zips/nanum-barun-gothic.zip",
+    "bytes": 15416063,
+    "sha256": "950975a416c20ff7aabfeaf549d741a95f69eaf4a86dce2d7845fab909df6b68",
+    "license": "https://hangeul.naver.com/download",
+    "terms": "개인·기업 무료. 글꼴 자체 유료 판매 금지.",
+    "files": [
+      {
+        "name": "NanumBarunGothic.ttf",
+        "member": "NanumBarunGothic.ttf",
+        "sha256": "9b872773134e2e4d8c0b17021266786576db06c843ede0d0b523b214a450756c",
+        "bytes": 4186060,
+        "full": "NanumBarunGothic",
+        "ps": "NanumBarunGothic",
+        "needs": [
+          [
+            "나눔바른고딕",
+            400
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "url": "https://raw.githubusercontent.com/adobe-fonts/source-han-serif/release/OTF/Korean/SourceHanSerifK-Regular.otf",
+    "bytes": 24539840,
+    "sha256": "04060f03c5e998bfce5bc46896bf996974a3b4186aa30c434f8d84ac98afb6db",
+    "license": "https://raw.githubusercontent.com/adobe-fonts/source-han-serif/release/LICENSE.txt",
+    "terms": "SIL OFL 1.1. 업무 문서 허용. 글꼴 단독 판매 금지, 재배포 시 라이선스 등 조건 확인.",
+    "files": [
+      {
+        "name": "SourceHanSerifK-Regular.otf",
+        "member": "",
+        "sha256": "04060f03c5e998bfce5bc46896bf996974a3b4186aa30c434f8d84ac98afb6db",
+        "bytes": 24539840,
+        "full": "Source Han Serif K",
+        "ps": "SourceHanSerifK-Regular",
+        "needs": [
+          [
+            "본명조",
+            400
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "url": "https://raw.githubusercontent.com/adobe-fonts/source-han-serif/release/OTF/Korean/SourceHanSerifK-Bold.otf",
+    "bytes": 25518236,
+    "sha256": "50f79d398c0f895bcd3c84c4aad294c792659036f1ac9fcef5f2aac8784cb494",
+    "license": "https://raw.githubusercontent.com/adobe-fonts/source-han-serif/release/LICENSE.txt",
+    "terms": "SIL OFL 1.1. 업무 문서 허용. 글꼴 단독 판매 금지, 재배포 시 라이선스 등 조건 확인.",
+    "files": [
+      {
+        "name": "SourceHanSerifK-Bold.otf",
+        "member": "",
+        "sha256": "50f79d398c0f895bcd3c84c4aad294c792659036f1ac9fcef5f2aac8784cb494",
+        "bytes": 25518236,
+        "full": "Source Han Serif K Bold",
+        "ps": "SourceHanSerifK-Bold",
+        "needs": [
+          [
+            "본명조",
+            700
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "url": "https://raw.githubusercontent.com/adobe-fonts/source-han-sans/release/OTF/Korean/SourceHanSansK-Regular.otf",
+    "bytes": 16525428,
+    "sha256": "14f0ac1c902bdb973136a80c7f45bfcbe0cea9306bee323886dd94d98061941b",
+    "license": "https://raw.githubusercontent.com/adobe-fonts/source-han-sans/release/LICENSE.txt",
+    "terms": "SIL OFL 1.1. 업무 문서 허용. 글꼴 단독 판매 금지, 재배포 시 라이선스 등 조건 확인.",
+    "files": [
+      {
+        "name": "SourceHanSansK-Regular.otf",
+        "member": "",
+        "sha256": "14f0ac1c902bdb973136a80c7f45bfcbe0cea9306bee323886dd94d98061941b",
+        "bytes": 16525428,
+        "full": "Source Han Sans K",
+        "ps": "SourceHanSansK-Regular",
+        "needs": [
+          [
+            "본고딕",
+            400
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/gothica1/GothicA1-ExtraBold.ttf",
+    "bytes": 2281144,
+    "sha256": "37a65353a646fea5a1ac90585d1bb8f9b997ecae0b79c4f1f187566f910e3f9d",
+    "license": "https://raw.githubusercontent.com/google/fonts/main/ofl/gothica1/OFL.txt",
+    "terms": "SIL OFL 1.1. 업무 문서 허용. 글꼴 단독 판매 금지, 재배포 시 라이선스 등 조건 확인.",
+    "files": [
+      {
+        "name": "GothicA1-ExtraBold.ttf",
+        "member": "",
+        "sha256": "37a65353a646fea5a1ac90585d1bb8f9b997ecae0b79c4f1f187566f910e3f9d",
+        "bytes": 2281144,
+        "full": "Gothic A1 ExtraBold",
+        "ps": "GothicA1-ExtraBold",
+        "needs": [
+          [
+            "고딕 A1",
+            800
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "url": "https://raw.githubusercontent.com/42dot/Asta-Sans/main/fonts/ttf/AstaSans-Bold.ttf",
+    "bytes": 2559252,
+    "sha256": "79ea4d9014d134f6ca521df8de1a03a15ccd795def6b894c4b2fbc2f185b650f",
+    "license": "https://raw.githubusercontent.com/42dot/Asta-Sans/main/OFL.txt",
+    "terms": "SIL OFL 1.1. 업무 문서 허용. 글꼴 단독 판매 금지, 재배포 시 라이선스 등 조건 확인.",
+    "files": [
+      {
+        "name": "AstaSans-Bold.ttf",
+        "member": "",
+        "sha256": "79ea4d9014d134f6ca521df8de1a03a15ccd795def6b894c4b2fbc2f185b650f",
+        "bytes": 2559252,
+        "full": "Asta Sans Bold",
+        "ps": "AstaSans-Bold",
+        "needs": [
+          [
+            "Asta Sans",
+            700
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/ibmplexsanskr/IBMPlexSansKR-Bold.ttf",
+    "bytes": 2875584,
+    "sha256": "9d82a8be5330f6d7b53121262867b402baca672eb69b852928f06d185d357f7d",
+    "license": "https://raw.githubusercontent.com/google/fonts/main/ofl/ibmplexsanskr/OFL.txt",
+    "terms": "SIL OFL 1.1. 업무 문서 허용. 글꼴 단독 판매 금지, 재배포 시 라이선스 등 조건 확인.",
+    "files": [
+      {
+        "name": "IBMPlexSansKR-Bold.ttf",
+        "member": "",
+        "sha256": "9d82a8be5330f6d7b53121262867b402baca672eb69b852928f06d185d357f7d",
+        "bytes": 2875584,
+        "full": "IBM Plex Sans KR Bold",
+        "ps": "IBMPlexSansKR-Bold",
+        "needs": [
+          [
+            "IBM 플렉스 산스 KR",
+            700
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/ibmplexsanskr/IBMPlexSansKR-Regular.ttf",
+    "bytes": 2797100,
+    "sha256": "53750379270312368cf7641901f43a98dd892e3d9d5798cf25cdc245c85c71c0",
+    "license": "https://raw.githubusercontent.com/google/fonts/main/ofl/ibmplexsanskr/OFL.txt",
+    "terms": "SIL OFL 1.1. 업무 문서 허용. 글꼴 단독 판매 금지, 재배포 시 라이선스 등 조건 확인.",
+    "files": [
+      {
+        "name": "IBMPlexSansKR-Regular.ttf",
+        "member": "",
+        "sha256": "53750379270312368cf7641901f43a98dd892e3d9d5798cf25cdc245c85c71c0",
+        "bytes": 2797100,
+        "full": "IBM Plex Sans KR Regular",
+        "ps": "IBMPlexSansKR-Regular",
+        "needs": [
+          [
+            "IBM 플렉스 산스 KR",
+            400
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "url": "https://hangeul.naver.com/hangeul_static/webfont/zips/nanum-square-neo.zip",
+    "bytes": 9765932,
+    "sha256": "18d435f7fb9a46e39db7cdac1206c95dc65e7f6fc2a707588843baf8996c209a",
+    "license": "https://hangeul.naver.com/download",
+    "terms": "네이버 나눔글꼴 · 개인·기업 무료, 글꼴 자체 판매 금지.",
+    "files": [
+      {
+        "name": "NanumSquareNeoOTF-Bd.otf",
+        "member": "nanum-square-neo/OTF/NanumSquareNeoOTF-Bd.otf",
+        "sha256": "f15d5d97e65bbdbf3630ecaa62331e256d45516ea523d7155d5f29a778c2ece4",
+        "bytes": 1643528,
+        "full": "NanumSquare Neo OTF Bold",
+        "ps": "NanumSquareNeo-cBd",
+        "needs": [
+          [
+            "나눔스퀘어 네오",
+            700
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "url": "https://hangeul.naver.com/hangeul_static/webfont/zips/nanum-square.zip",
+    "bytes": 4203717,
+    "sha256": "8a9f4ce7638feb73cde7adfebc2ec4f2dcee4bcebbb07e0fa1aae02f7340f3e8",
+    "license": "https://hangeul.naver.com/download",
+    "terms": "네이버 나눔글꼴 · 개인·기업 무료, 글꼴 자체 판매 금지.",
+    "files": [
+      {
+        "name": "NanumSquareR.ttf",
+        "member": "NanumSquareR.ttf",
+        "sha256": "5a51deae5237435d9a0bc0cc6cc30619a914b29801f895698cfdacadcad06e94",
+        "bytes": 723640,
+        "full": "NanumSquare Regular",
+        "ps": "NanumSquareR",
+        "needs": [
+          [
+            "나눔스퀘어",
+            400
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "url": "https://raw.githubusercontent.com/Freesentation/freesentation/main/Freesentation-2.001.zip",
+    "bytes": 11203866,
+    "sha256": "73c859c944c97dac6392da5520a303414126b77ea522358e3ce513ef31aacd84",
+    "license": "https://raw.githubusercontent.com/Freesentation/freesentation/main/OFL%20license.txt",
+    "terms": "SIL OFL 1.1 · 업무 문서 허용, 글꼴 단독 판매 금지.",
+    "files": [
+      {
+        "name": "Freesentation-7Bold.ttf",
+        "member": "Freesentation-7Bold.ttf",
+        "sha256": "5761148fd2b30ffd516fb78fea58b5b6ef73b3ad7245efd00ae4e5ca23a33509",
+        "bytes": 2651336,
+        "full": "Freesentation 7 Bold",
+        "ps": "Freesentation-7Bold",
+        "needs": [
+          [
+            "프리젠테이션",
+            700
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "url": "https://raw.githubusercontent.com/notofonts/noto-cjk/main/Sans/SubsetOTF/KR/NotoSansKR-Regular.otf",
+    "bytes": 4644748,
+    "sha256": "69975a0ac8472717870aefeab0a4d52739308d90856b9955313b2ad5e0148d68",
+    "license": "https://raw.githubusercontent.com/notofonts/noto-cjk/main/Sans/LICENSE",
+    "terms": "SIL OFL 1.1 · 업무 문서 허용, 글꼴 단독 판매 금지.",
+    "files": [
+      {
+        "name": "NotoSansKR-Regular.otf",
+        "member": "",
+        "sha256": "69975a0ac8472717870aefeab0a4d52739308d90856b9955313b2ad5e0148d68",
+        "bytes": 4644748,
+        "full": "Noto Sans KR",
+        "ps": "NotoSansKR-Regular",
+        "needs": [
+          [
+            "Noto Sans KR",
+            400
+          ],
+          [
+            "노토 산스 KR",
+            400
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "url": "https://raw.githubusercontent.com/notofonts/noto-cjk/main/Sans/SubsetOTF/KR/NotoSansKR-Bold.otf",
+    "bytes": 4816044,
+    "sha256": "5a6ceb287ed2fc6cfc6213144ebea68cbd94b20fc9eb873d8486493bf02d9bda",
+    "license": "https://raw.githubusercontent.com/notofonts/noto-cjk/main/Sans/LICENSE",
+    "terms": "SIL OFL 1.1 · 업무 문서 허용, 글꼴 단독 판매 금지.",
+    "files": [
+      {
+        "name": "NotoSansKR-Bold.otf",
+        "member": "",
+        "sha256": "5a6ceb287ed2fc6cfc6213144ebea68cbd94b20fc9eb873d8486493bf02d9bda",
+        "bytes": 4816044,
+        "full": "Noto Sans KR Bold",
+        "ps": "NotoSansKR-Bold",
+        "needs": [
+          [
+            "노토 산스 KR",
+            700
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "url": "https://raw.githubusercontent.com/notofonts/noto-cjk/main/Serif/SubsetOTF/KR/NotoSerifKR-Regular.otf",
+    "bytes": 7669020,
+    "sha256": "5ea012e15cb7eacc1f680aee1703f3b164791b1443ea3e52b65080cca5d179cf",
+    "license": "https://raw.githubusercontent.com/notofonts/noto-cjk/main/Serif/LICENSE",
+    "terms": "SIL OFL 1.1 · 업무 문서 허용, 글꼴 단독 판매 금지.",
+    "files": [
+      {
+        "name": "NotoSerifKR-Regular.otf",
+        "member": "",
+        "sha256": "5ea012e15cb7eacc1f680aee1703f3b164791b1443ea3e52b65080cca5d179cf",
+        "bytes": 7669020,
+        "full": "Noto Serif KR",
+        "ps": "NotoSerifKR-Regular",
+        "needs": [
+          [
+            "노토 세리프 KR",
+            400
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "url": "https://raw.githubusercontent.com/notofonts/noto-cjk/main/Serif/SubsetOTF/KR/NotoSerifKR-Bold.otf",
+    "bytes": 7910236,
+    "sha256": "263408609ef416d597718ea91055379867d3e7086fa32f049996995d4e715e55",
+    "license": "https://raw.githubusercontent.com/notofonts/noto-cjk/main/Serif/LICENSE",
+    "terms": "SIL OFL 1.1 · 업무 문서 허용, 글꼴 단독 판매 금지.",
+    "files": [
+      {
+        "name": "NotoSerifKR-Bold.otf",
+        "member": "",
+        "sha256": "263408609ef416d597718ea91055379867d3e7086fa32f049996995d4e715e55",
+        "bytes": 7910236,
+        "full": "Noto Serif KR Bold",
+        "ps": "NotoSerifKR-Bold",
+        "needs": [
+          [
+            "Noto Serif KR",
+            700
+          ]
+        ]
+      }
+    ]
+  }
+]

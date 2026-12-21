@@ -2516,6 +2516,7 @@
                 previewHost.appendChild(templatePreviewNode(chosen));
                 previewHost.appendChild(el("p", "", optionDesc(chosen)));
             }
+            fontSetup.mount(host, LANG, renderAll);
             renderTemplate(host);
             fontPicker.mount(host, STATE, LANG);
             updateActionBar(stage);
@@ -2963,7 +2964,7 @@
             if (!langMenu.hidden) setMenuOpen(false);
         });
         document.getElementById("btn-confirm").addEventListener("click", function () {
-            if (!fontPicker.ready()) return;
+            if (!fontSetup.ready() || !fontPicker.ready()) return;
             if (STAGE === 1) submitStage1();
             else if (STAGE === 2) submitStage2();
             else confirm();
