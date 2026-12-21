@@ -1300,6 +1300,20 @@
         return item && item.kind === "pack";
     }
 
+    // Keep the full catalog intact for explicit IDs, defaults and saved choices.
+    var templateGroups = [
+        ["월례·경영보고", "Management reports", [["halifax_mmr", "Halifax MMR"], ["exec_report", "Exec Report"]]],
+        ["전략·투자", "Strategy & investment", [["mckinsey", "McKinsey"], ["ppt-strategy-navy-deck", "Strategy Navy"], ["ppt-monochrome-risk", "Monochrome Risk"]]],
+        ["재무·실적", "Financial performance", [["naver_ir", "Naver IR"], ["ppt-consulting-precision-grid", "Consulting Precision Grid"], ["ppt-precision-fintech-deck", "Precision Fintech"]]],
+        ["발표·교육", "Presentations & training", [["apple", "Apple"], ["jangpm", "JangPM"]]]
+    ];
+    var featuredNames = new Map(templateGroups.flatMap(function (group) { return group[2]; }));
+    function templateName(entry) {
+        if (entry.id === "free" && LANG === "ko") return "자유 설계";
+        return featuredNames.get(entry.id) || optionLabel(entry);
+    }
+
+    var showArchive = false;
     var templateQuery = "";
     function setTemplateSelection(id) {
         STATE.pack_route = "";
@@ -1326,30 +1340,66 @@
             lockedCard.appendChild(lockedCopy);
             sec.appendChild(lockedCard);
         } else {
+            var catalog = new Map(templateCatalog().map(function (entry) { return [entry.id, entry]; }));
+            var archived = templateCatalog().filter(function (entry) {
+                return entry.id !== "free" && !featuredNames.has(entry.id);
+            });
+            var featuredCount = catalog.size - archived.length - (catalog.has("free") ? 1 : 0);
+            var toolbar = el("div", "template-toolbar");
+            function scopeButton(label, archive) {
+                var button = el("button", "", label);
+                button.type = "button";
+                button.setAttribute("aria-pressed", String(showArchive === archive));
+                button.onclick = function () {
+                    if (showArchive === archive) return;
+                    showArchive = archive;
+                    templateQuery = "";
+                    renderAll();
+                };
+                toolbar.appendChild(button);
+            }
+            scopeButton((LANG === "ko" ? "기본 " : "Featured ") + featuredCount, false);
+            scopeButton((LANG === "ko" ? "보관함 " : "Archive ") + archived.length, true);
+            if (catalog.has("free")) {
+                var free = el("button", "template-free", templateName(catalog.get("free")));
+                free.type = "button";
+                free.dataset.id = "free";
+                free.setAttribute("aria-pressed", String(STATE.template === "free"));
+                free.onclick = function () { setTemplateSelection("free"); };
+                toolbar.appendChild(free);
+            }
+            sec.appendChild(toolbar);
             var search = el("input", "template-search");
             search.type = "search";
-            search.placeholder = LANG === "ko" ? "이름 · 설명 · ID 검색" : "Search by name, description or ID";
+            search.placeholder = LANG === "ko" ? (showArchive ? "보관함" : "기본 양식") + " 내 이름 · 설명 · ID 검색" : "Search by name, description or ID";
             search.setAttribute("aria-label", search.placeholder);
             search.value = templateQuery;
             sec.appendChild(search);
             var count = el("span", "template-card-meta");
+            count.setAttribute("aria-live", "polite");
             sec.appendChild(count);
             var row = el("div", "template-cards");
             function filterCards() {
                 templateQuery = search.value;
+                var query = templateQuery.trim().toLowerCase();
                 var matches = 0;
-                Array.from(row.children).forEach(function (card) {
-                    card.hidden = !card.dataset.search.includes(templateQuery.trim().toLowerCase());
-                    if (!card.hidden && card.dataset.id !== "free") matches++;
+                row.querySelectorAll(".template-card").forEach(function (card) {
+                    card.hidden = !card.dataset.search.includes(query);
+                    if (!card.hidden) matches++;
                 });
-                count.textContent = matches + " / " + (row.children.length - 1);
+                row.querySelectorAll(".template-group").forEach(function (heading) {
+                    heading.hidden = !row.querySelector('[data-group="' + heading.dataset.index + '"]:not([hidden])');
+                });
+                count.textContent = matches + " / " + (showArchive ? archived.length : featuredCount);
+                row.scrollTop = 0;
             }
             search.addEventListener("input", filterCards);
             var recommended = recOrFirst("template", templateCatalog());
-            templateCatalog().forEach(function (entry) {
+            function addCard(entry, groupIndex) {
                 var card = el("div", "template-card");
                 card.dataset.id = entry.id;
-                card.dataset.search = [entry.id, optionLabel(entry), optionDesc(entry), entry.canvas_format, entry.canvas_format === "ppt43" ? "4:3" : "16:9"].join(" ").toLowerCase();
+                card.dataset.group = groupIndex;
+                card.dataset.search = [entry.id, templateName(entry), optionLabel(entry), optionDesc(entry), entry.canvas_format, entry.canvas_format === "ppt43" ? "4:3" : "16:9"].join(" ").toLowerCase();
                 card.tabIndex = 0;
                 card.setAttribute("role", "button");
                 card.setAttribute("aria-pressed", String((STATE.template || "free") === entry.id));
@@ -1358,7 +1408,7 @@
                 };
                 card.appendChild(templatePreviewNode(entry));
                 var copy = el("div", "template-card-copy");
-                var nameRow = el("div", "template-card-name", optionLabel(entry));
+                var nameRow = el("div", "template-card-name", templateName(entry));
                 if (entry.primary_color) {
                     var dot = el("span", "template-color-dot");
                     dot.style.background = entry.primary_color;
@@ -1380,15 +1430,27 @@
                 if ((STATE.template || "free") === entry.id) card.classList.add("selected");
                 card.addEventListener("click", function () { setTemplateSelection(entry.id); });
                 row.appendChild(card);
-            });
+            }
+            if (showArchive) {
+                archived.forEach(function (entry) { addCard(entry, "archive"); });
+            } else {
+                templateGroups.forEach(function (group, index) {
+                    var heading = el("h3", "template-group", group[LANG === "ko" ? 0 : 1]);
+                    heading.dataset.index = index;
+                    row.appendChild(heading);
+                    group[2].forEach(function (pair) {
+                        if (catalog.has(pair[0])) addCard(catalog.get(pair[0]), index);
+                    });
+                });
+            }
             filterCards();
             sec.appendChild(row);
             var active = row.querySelector(".selected");
-            if (active && !active.hidden) row.scrollTop = active.offsetTop - row.firstElementChild.offsetTop;
+            if (active && !active.hidden) row.scrollTop = active.offsetTop - row.offsetTop;
             var selected = templateEntry(STATE.template);
             if (selected && selected.id !== "free") {
                 var actions = el("div", "template-actions");
-                actions.appendChild(el("strong", "", optionLabel(selected)));
+                actions.appendChild(el("strong", "", templateName(selected)));
                 var link = el("a", "", LANG === "ko" ? "편집용 PPTX 다운로드" : "Download editable PPTX");
                 link.href = "/api/starter/" + encodeURIComponent(selected.id);
                 link.download = selected.id + ".pptx";
@@ -2449,7 +2511,7 @@
         if (REC.gallery) {
             var chosen = templateEntry(STATE.template);
             if (previewHost && chosen) {
-                previewHost.appendChild(el("h3", "", optionLabel(chosen)));
+                previewHost.appendChild(el("h3", "", templateName(chosen)));
                 previewHost.appendChild(templatePreviewNode(chosen));
                 previewHost.appendChild(el("p", "", optionDesc(chosen)));
             }
