@@ -28,3 +28,6 @@ docs/superpowers/
 # OS
 .DS_Store
 Thumbs.db
+
+# Pinned, downloaded Design Diversity assets
+.claude/skills/ppt-master/templates/design-packs/*/

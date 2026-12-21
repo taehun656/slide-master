@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="768" viewBox="0 0 1024 768" data-pptx-master="halifax-mmr-master" data-pptx-master-name="Halifax MMR" data-pptx-layout="03f_content_quadrant" data-pptx-layout-name="Content · Quadrant">
+
+
+  <rect id="master-bg" width="1024" height="768" fill="#FFFFFF" data-pptx-layer="master" data-pptx-editable="false"/>
+
+  <line x1="51" y1="135" x2="502" y2="135" stroke="#004165" stroke-width="1" id="layout-panel-rule-1" data-pptx-layer="layout" data-pptx-editable="false"/>
+  <line x1="522" y1="135" x2="973" y2="135" stroke="#004165" stroke-width="1" id="layout-panel-rule-2" data-pptx-layer="layout" data-pptx-editable="false"/>
+  <line x1="51" y1="455" x2="502" y2="455" stroke="#004165" stroke-width="1" id="layout-panel-rule-3" data-pptx-layer="layout" data-pptx-editable="false"/>
+  <line x1="522" y1="455" x2="973" y2="455" stroke="#004165" stroke-width="1" id="layout-panel-rule-4" data-pptx-layer="layout" data-pptx-editable="false"/>
+
+  <g id="title-slot" data-pptx-placeholder="title" data-pptx-placeholder-bounds="51 41.4 604.6 60.4">
+    <text id="title-carrier" x="51" y="96.5" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="21.5" font-weight="700" fill="#004165" data-pptx-placeholder-carrier="true">{{PAGE_TITLE}}</text>
+  </g>
+
+  <g id="panel-1-slot" data-pptx-placeholder="object" data-pptx-placeholder-idx="10" data-pptx-placeholder-binding="proxy" data-pptx-placeholder-bounds="51 114 451 292">
+
+    <text x="51" y="131" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="15.5" font-weight="700" fill="#004165">고속</text>
+    <text x="51" y="147" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="10" fill="#000000">(대)</text>
+    <line x1="51" y1="364" x2="482" y2="364" stroke="#9A9B9C" stroke-width="0.75"/>
+    <rect x="91" y="264.56" width="52" height="99.44" fill="#004165"/>
+    <text x="117" y="318.68" text-anchor="middle" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#FFFFFF">—</text>
+    <rect x="91" y="208.12" width="52" height="56.44" fill="#3F859E"/>
+    <text x="117" y="240.74" text-anchor="middle" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#FFFFFF">—</text>
+    <text x="117" y="201.12" text-anchor="middle" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#000000">—</text>
+    <text x="117" y="379" text-anchor="middle" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">'26</text>
+    <rect x="173" y="268.59" width="52" height="95.41" fill="#004165"/>
+    <text x="199" y="320.7" text-anchor="middle" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#FFFFFF">—</text>
+    <rect x="173" y="204.09" width="52" height="64.5" fill="#3F859E"/>
+    <text x="199" y="240.74" text-anchor="middle" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#FFFFFF">—</text>
+    <text x="199" y="197.09" text-anchor="middle" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#000000">—</text>
+    <text x="199" y="379" text-anchor="middle" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">'27</text>
+    <rect x="255" y="272.62" width="52" height="91.38" fill="#004165"/>
+    <text x="281" y="322.71" text-anchor="middle" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#FFFFFF">—</text>
+    <rect x="255" y="200.06" width="52" height="72.56" fill="#3F859E"/>
+    <text x="281" y="240.74" text-anchor="middle" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#FFFFFF">—</text>
+    <text x="281" y="193.06" text-anchor="middle" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#000000">—</text>
+    <text x="281" y="379" text-anchor="middle" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">'28</text>
+    <rect x="337" y="278" width="52" height="86" fill="#004165"/>
+    <text x="363" y="325.4" text-anchor="middle" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#FFFFFF">—</text>
+    <rect x="337" y="197.38" width="52" height="80.62" fill="#3F859E"/>
+    <text x="363" y="242.09" text-anchor="middle" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#FFFFFF">—</text>
+    <text x="363" y="190.38" text-anchor="middle" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#000000">—</text>
+    <text x="363" y="379" text-anchor="middle" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">'29</text>
+    <rect x="419" y="282.03" width="52" height="81.97" fill="#004165"/>
+    <text x="445" y="327.42" text-anchor="middle" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#FFFFFF">—</text>
+    <rect x="419" y="192" width="52" height="90.03" fill="#3F859E"/>
+    <text x="445" y="241.42" text-anchor="middle" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#FFFFFF">—</text>
+    <text x="445" y="185" text-anchor="middle" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#000000">—</text>
+    <text x="445" y="379" text-anchor="middle" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">'30.07</text>
+    <rect x="91" y="390" width="11" height="11" fill="#004165"/>
+    <text x="107" y="399.5" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">일반</text>
+    <rect x="153" y="390" width="11" height="11" fill="#3F859E"/>
+    <text x="169" y="399.5" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">우등</text>
+  </g>
+
+  <g id="panel-2-slot" data-pptx-placeholder="object" data-pptx-placeholder-idx="11" data-pptx-placeholder-binding="proxy" data-pptx-placeholder-bounds="522 114 451 292">
+
+    <text x="522" y="131" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="15.5" font-weight="700" fill="#004165">공항</text>
+    <text x="522" y="147" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="10" fill="#000000">(대)</text>
+    <line x1="522" y1="364" x2="953" y2="364" stroke="#9A9B9C" stroke-width="0.75"/>
+    <rect x="562" y="249.33" width="52" height="114.67" fill="#004165"/>
+    <text x="588" y="311.07" text-anchor="middle" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#FFFFFF">—</text>
+    <rect x="562" y="216.57" width="52" height="32.76" fill="#3F859E"/>
+    <text x="588" y="237.35" text-anchor="middle" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#FFFFFF">—</text>
+    <text x="588" y="209.57" text-anchor="middle" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#000000">—</text>
+    <text x="588" y="379" text-anchor="middle" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">'26</text>
+    <rect x="644" y="253.43" width="52" height="110.57" fill="#004165"/>
+    <text x="670" y="313.11" text-anchor="middle" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#FFFFFF">—</text>
+    <rect x="644" y="212.48" width="52" height="40.95" fill="#3F859E"/>
+    <text x="670" y="237.35" text-anchor="middle" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#FFFFFF">—</text>
+    <text x="670" y="205.48" text-anchor="middle" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#000000">—</text>
+    <text x="670" y="379" text-anchor="middle" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">'27</text>
+    <rect x="726" y="257.52" width="52" height="106.48" fill="#004165"/>
+    <text x="752" y="315.16" text-anchor="middle" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#FFFFFF">—</text>
+    <rect x="726" y="208.38" width="52" height="49.14" fill="#3F859E"/>
+    <text x="752" y="237.35" text-anchor="middle" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#FFFFFF">—</text>
+    <text x="752" y="201.38" text-anchor="middle" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#000000">—</text>
+    <text x="752" y="379" text-anchor="middle" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">'28</text>
+    <rect x="808" y="261.62" width="52" height="102.38" fill="#004165"/>
+    <text x="834" y="317.21" text-anchor="middle" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#FFFFFF">—</text>
+    <rect x="808" y="204.29" width="52" height="57.33" fill="#3F859E"/>
+    <text x="834" y="237.35" text-anchor="middle" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#FFFFFF">—</text>
+    <text x="834" y="197.29" text-anchor="middle" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#000000">—</text>
+    <text x="834" y="379" text-anchor="middle" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">'29</text>
+    <rect x="890" y="265.71" width="52" height="98.29" fill="#004165"/>
+    <text x="916" y="319.26" text-anchor="middle" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#FFFFFF">—</text>
+    <rect x="890" y="192" width="52" height="73.71" fill="#3F859E"/>
+    <text x="916" y="233.26" text-anchor="middle" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#FFFFFF">—</text>
+    <text x="916" y="185" text-anchor="middle" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#000000">—</text>
+    <text x="916" y="379" text-anchor="middle" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">'30.07</text>
+    <rect x="562" y="390" width="11" height="11" fill="#004165"/>
+    <text x="578" y="399.5" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">일반</text>
+    <rect x="624" y="390" width="11" height="11" fill="#3F859E"/>
+    <text x="640" y="399.5" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">우등</text>
+  </g>
+
+  <g id="panel-3-slot" data-pptx-placeholder="object" data-pptx-placeholder-idx="12" data-pptx-placeholder-binding="proxy" data-pptx-placeholder-bounds="51 434 451 292">
+
+    <text x="51" y="451" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="15.5" font-weight="700" fill="#004165">시외</text>
+    <text x="51" y="467" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="10" fill="#000000">(대)</text>
+    <line x1="51" y1="684" x2="482" y2="684" stroke="#9A9B9C" stroke-width="0.75"/>
+    <rect x="91" y="533.8" width="52" height="150.2" fill="#004165"/>
+    <text x="117" y="613.3" text-anchor="middle" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#FFFFFF">—</text>
+    <rect x="91" y="516.04" width="52" height="17.77" fill="#3F859E"/>
+    <text x="117" y="529.32" text-anchor="middle" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#FFFFFF">—</text>
+    <text x="117" y="509.04" text-anchor="middle" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#000000">—</text>
+    <text x="117" y="699" text-anchor="middle" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">'26</text>
+    <rect x="173" y="537.03" width="52" height="146.97" fill="#004165"/>
+    <text x="199" y="614.92" text-anchor="middle" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#FFFFFF">—</text>
+    <rect x="173" y="515.23" width="52" height="21.8" fill="#3F859E"/>
+    <text x="199" y="530.53" text-anchor="middle" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#FFFFFF">—</text>
+    <text x="199" y="508.23" text-anchor="middle" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#000000">—</text>
+    <text x="199" y="699" text-anchor="middle" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">'27</text>
+    <rect x="255" y="541.88" width="52" height="142.12" fill="#004165"/>
+    <text x="281" y="617.34" text-anchor="middle" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#FFFFFF">—</text>
+    <rect x="255" y="515.23" width="52" height="26.65" fill="#3F859E"/>
+    <text x="281" y="532.95" text-anchor="middle" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#FFFFFF">—</text>
+    <text x="281" y="508.23" text-anchor="middle" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#000000">—</text>
+    <text x="281" y="699" text-anchor="middle" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">'28</text>
+    <rect x="337" y="546.72" width="52" height="137.28" fill="#004165"/>
+    <text x="363" y="619.76" text-anchor="middle" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#FFFFFF">—</text>
+    <rect x="337" y="512" width="52" height="34.72" fill="#3F859E"/>
+    <text x="363" y="533.76" text-anchor="middle" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#FFFFFF">—</text>
+    <text x="363" y="505" text-anchor="middle" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#000000">—</text>
+    <text x="363" y="699" text-anchor="middle" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">'29</text>
+    <rect x="419" y="550.76" width="52" height="133.24" fill="#004165"/>
+    <text x="445" y="621.78" text-anchor="middle" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#FFFFFF">—</text>
+    <rect x="419" y="512" width="52" height="38.76" fill="#3F859E"/>
+    <text x="445" y="535.78" text-anchor="middle" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#FFFFFF">—</text>
+    <text x="445" y="505" text-anchor="middle" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#000000">—</text>
+    <text x="445" y="699" text-anchor="middle" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">'30.07</text>
+    <rect x="91" y="710" width="11" height="11" fill="#004165"/>
+    <text x="107" y="719.5" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">일반</text>
+    <rect x="153" y="710" width="11" height="11" fill="#3F859E"/>
+    <text x="169" y="719.5" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">우등</text>
+  </g>
+
+  <g id="panel-4-slot" data-pptx-placeholder="object" data-pptx-placeholder-idx="13" data-pptx-placeholder-binding="proxy" data-pptx-placeholder-bounds="522 434 451 292">
+
+    <text x="522" y="451" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="15.5" font-weight="700" fill="#004165">예비</text>
+    <text x="522" y="467" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="10" fill="#000000">(대)</text>
+    <line x1="522" y1="684" x2="953" y2="684" stroke="#9A9B9C" stroke-width="0.75"/>
+    <rect x="562" y="546.4" width="52" height="137.6" fill="#004165"/>
+    <text x="588" y="619.6" text-anchor="middle" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#FFFFFF">—</text>
+    <rect x="562" y="512" width="52" height="34.4" fill="#3F859E"/>
+    <text x="588" y="533.6" text-anchor="middle" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#FFFFFF">—</text>
+    <text x="588" y="505" text-anchor="middle" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#000000">—</text>
+    <text x="588" y="699" text-anchor="middle" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">'26</text>
+    <rect x="644" y="546.4" width="52" height="137.6" fill="#004165"/>
+    <text x="670" y="619.6" text-anchor="middle" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#FFFFFF">—</text>
+    <rect x="644" y="512" width="52" height="34.4" fill="#3F859E"/>
+    <text x="670" y="533.6" text-anchor="middle" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#FFFFFF">—</text>
+    <text x="670" y="505" text-anchor="middle" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#000000">—</text>
+    <text x="670" y="699" text-anchor="middle" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">'27</text>
+    <rect x="726" y="555" width="52" height="129" fill="#004165"/>
+    <text x="752" y="623.9" text-anchor="middle" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#FFFFFF">—</text>
+    <rect x="726" y="520.6" width="52" height="34.4" fill="#3F859E"/>
+    <text x="752" y="542.2" text-anchor="middle" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#FFFFFF">—</text>
+    <text x="752" y="513.6" text-anchor="middle" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#000000">—</text>
+    <text x="752" y="699" text-anchor="middle" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">'28</text>
+    <rect x="808" y="563.6" width="52" height="120.4" fill="#004165"/>
+    <text x="834" y="628.2" text-anchor="middle" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#FFFFFF">—</text>
+    <rect x="808" y="529.2" width="52" height="34.4" fill="#3F859E"/>
+    <text x="834" y="550.8" text-anchor="middle" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#FFFFFF">—</text>
+    <text x="834" y="522.2" text-anchor="middle" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#000000">—</text>
+    <text x="834" y="699" text-anchor="middle" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">'29</text>
+    <rect x="890" y="572.2" width="52" height="111.8" fill="#004165"/>
+    <text x="916" y="632.5" text-anchor="middle" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#FFFFFF">—</text>
+    <rect x="890" y="529.2" width="52" height="43" fill="#3F859E"/>
+    <text x="916" y="555.1" text-anchor="middle" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#FFFFFF">—</text>
+    <text x="916" y="522.2" text-anchor="middle" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#000000">—</text>
+    <text x="916" y="699" text-anchor="middle" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">'30.07</text>
+    <rect x="562" y="710" width="11" height="11" fill="#004165"/>
+    <text x="578" y="719.5" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">일반</text>
+    <rect x="624" y="710" width="11" height="11" fill="#3F859E"/>
+    <text x="640" y="719.5" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">우등</text>
+  </g>
+
+  <g id="page-number-slot" data-pptx-placeholder="slide-number" data-pptx-placeholder-idx="9" data-pptx-placeholder-bounds="945 733 28 18">
+    <text id="page-number-carrier" x="973" y="745" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="11.5" fill="#000000" data-pptx-placeholder-carrier="true">{{PAGE_NUM}}</text>
+  </g>
+</svg>

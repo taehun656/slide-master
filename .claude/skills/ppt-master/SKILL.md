@@ -1,6 +1,7 @@
 ---
 name: ppt-master
 description: >
+  Browse 66 searchable PPT templates (템플릿 선택, 디자인 팩) through workflows/routing.md.
   Post-router owner for authoring or regenerating presentation visuals through
   the PPT Master SVG pipeline: new decks from source material or a topic, PPTX
   re-architecture, generation from an already-created reusable SVG-template
@@ -169,6 +170,8 @@ python3 ${SKILL_DIR}/scripts/preflight.py            # add --needs-images when t
 
 ### Step 3: Template Option
 
+For the unified gallery, follow [routing](workflows/routing.md#gallery). Use Full for gallery requests and pack picks. Read a confirmed pack choice before any deferred deck install.
+
 🚧 **GATE**: Step 2 complete; project directory structure is ready.
 
 **Default — free design.** Proceed directly to Step 4. Do NOT query any `*_index.json` unless triggered. Do NOT ask the user. Do NOT proactively suggest, hint at, or fuzzy-match any template based on content, slug-like words, or vague style descriptions.
@@ -278,7 +281,7 @@ Read references/modes/<locked-mode>.md            # narrative skeleton (spec_loc
 Read references/visual-styles/<locked-style>.md   # aesthetic (spec_lock.md `visual_style`)
 ```
 
-For `custom` mode/style, follow `mode_behavior` / `visual_style_behavior` from `spec_lock.md`; never glob `modes/` or `visual-styles/`. Then read only the full references the card's **trigger table** names for this deck.
+For `pack:<slug>`, replace the style file with `references/visual-styles/design-pack.md` and `references/design-packs/<slug>/spec.md`. For `custom` mode/style, follow `mode_behavior` / `visual_style_behavior` from `spec_lock.md`; never glob `modes/` or `visual-styles/`. Then read only the full references the card's **trigger table** names for this deck.
 
 **Design Parameter Confirmation (Mandatory)**: before the first SVG, output key design parameters from the spec (canvas dimensions, color scheme, font plan, body font size) and the preview status.
 

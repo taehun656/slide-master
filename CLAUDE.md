@@ -48,6 +48,7 @@ re-architectable source. Do not load either full owner before that answer.
 ## Font Policy (install-local, standing preference)
 
 - Every SVG-authored deck uses **Pretendard** as the fixed font family — do not propose or pick other families unless the user explicitly asks in the current conversation. Hierarchy comes from weight/size, not family switching. Direct-PPTX routes preserve source fonts unless their selected owner says otherwise. Full contract: [`strategist.md §g` install-local font lock](.claude/skills/ppt-master/references/strategist.md).
+- Design packs: pack-native (P1) runs preserve the pack's own fonts, which must be installed locally; pack-as-style (P2) runs keep the Pretendard lock and take only weight, size and spacing from the pack. See [`docs/design-packs.md`](docs/design-packs.md).
 - Stack: `Pretendard, "Malgun Gothic", sans-serif`; intermediate weights use installed family names (`"Pretendard Medium"`, `"Pretendard SemiBold"`, etc.).
 - Font files are bundled at [`.claude/skills/ppt-master/assets/fonts/Pretendard/`](.claude/skills/ppt-master/assets/fonts/Pretendard/) (SIL OFL) and installed user-level on this machine. PPTX does not embed fonts — decks shared to other machines need Pretendard installed there.
 
@@ -88,7 +89,8 @@ of treating a root-level command list as a gate checklist.
 - `.claude/skills/ppt-master/references/` — role definitions and technical specifications.
 - `.claude/skills/ppt-master/scripts/` — runnable tool scripts.
 - `.claude/skills/ppt-master/scripts/docs/` — topic-focused script docs.
-- `.claude/skills/ppt-master/templates/` — layout templates, chart templates, icon library, brand presets.
+- `.claude/skills/ppt-master/references/design-packs/` — 60 vendored design packs (`spec.md`, `tokens.json`, `meta.yaml`) and `design_packs_index.json`; routing in [`routing.md`](.claude/skills/ppt-master/workflows/routing.md) §1.
+- `.claude/skills/ppt-master/templates/` — layout templates, chart templates, icon library, brand presets, and the local cache of 60 native design-pack templates under `design-packs/`.
 - `.claude/skills/ppt-master/workflows/` — standalone workflow files.
 - `docs/` — user-facing documentation (FAQ, installation, technical design, templates guide, audio narration).
 - `docs/rules/` — repo-wide style rules.

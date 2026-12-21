@@ -9,6 +9,19 @@
 
 ---
 
+## PPT 양식 66개에서 고르기
+
+저장소 루트에서 다음 명령을 실행하세요. Claude Code와 Codex에서는 `ppt-master로 템플릿 선택 화면을 열어줘`라고 요청해도 됩니다.
+
+```sh
+python -m pip install -r requirements.txt
+python .claude/skills/ppt-master/scripts/gallery.py
+```
+
+이름·설명·ID를 검색하고 표지를 확인한 뒤 **편집용 PPTX 다운로드**를 누르세요. 내장 6개 중 `exec_report`와 `halifax_mmr`은 4:3입니다. 외부 60개는 처음 사용할 때 GitHub에서 내려받습니다. 오프라인 사용 전에는 `python .claude/skills/ppt-master/scripts/pack_assets.py`로 모두 받아 두세요. 편집용 파일에는 예시와 입력 자리가 남습니다. 자료에 맞춰 제작하려면 화면에서 선택을 확정하고 대화에서 자료와 목적을 전달하세요. 별도로 실행했다면 터미널에 표시된 결과 경로도 알려 주세요.
+
+[제작 방식과 폰트](docs/design-packs.md) · [검증 방법](docs/gallery-checks.md)
+
 ## 이게 뭔가요? (1분 요약)
 
 - **무엇**: Claude Code, Codex(ChatGPT 데스크탑 앱 포함) 같은 AI 코딩 에이전트 안에서 도는 **PPT 생성 워크플로우(스킬)** 입니다. 별도의 앱이나 웹서비스가 아니라, 채팅으로 시키면 AI가 정해진 절차를 따라 내 컴퓨터에서 파일을 만들어 줍니다.
@@ -236,3 +249,6 @@ sources/회사표준템플릿.pptx 디자인 그대로 쓰고,
 
 - [`.claude/skills/codex-image/`](.claude/skills/codex-image/) — [wjb127/codex-image](https://github.com/wjb127/codex-image) 기반 (MIT, Copyright © wjb127)
 - [`.claude/skills/diagram-design/`](.claude/skills/diagram-design/) — [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design) 기반 (MIT, Copyright © Cathryn Lavery)
+- [`.claude/skills/ppt-master/references/design-packs/`](.claude/skills/ppt-master/references/design-packs/) — [epoko77-ai/design-diversity](https://github.com/epoko77-ai/design-diversity) 기반 (MIT, Copyright © 2026 Design Diversity contributors)
+
+위 디자인 팩은 업스트림 커밋 `4435fb31c22be72eaa52463ede159aef1c18125e`를 가져온 것이며, 같은 업스트림의 네이티브 템플릿은 [`.claude/skills/ppt-master/templates/design-packs/`](.claude/skills/ppt-master/templates/design-packs/)에 처음 사용할 때 저장됩니다. 두 디렉토리 모두 업스트림 `LICENSE` 전문을 동봉합니다. 자세한 사용법은 [`docs/design-packs.md`](docs/design-packs.md)를 참고하세요.

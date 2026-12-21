@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="768" viewBox="0 0 1024 768" data-pptx-master="exec-report-master" data-pptx-master-name="Executive Report" data-pptx-layout="03d_content_financial_table" data-pptx-layout-name="Content · Financial Table">
+
+
+  <rect id="master-bg" width="1024" height="768" fill="#FFFFFF" data-pptx-layer="master" data-pptx-editable="false"/>
+  <rect id="layout-message-band" x="0" y="116.8" width="1024" height="63" fill="#F6F6FA" data-pptx-layer="layout" data-pptx-editable="false"/>
+  <line id="layout-footer-rule" x1="50" y1="734" x2="968" y2="734" stroke="#C4C4CD" stroke-width="0.66" data-pptx-layer="layout" data-pptx-editable="false"/>
+  <text id="layout-tab-1" x="107" y="56" text-anchor="middle" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="9.2" fill="#C4C4CD" data-pptx-layer="layout" data-pptx-editable="false">1</text>
+  <text id="layout-tab-2" x="126.7" y="56" text-anchor="middle" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="9.2" fill="#C4C4CD" data-pptx-layer="layout" data-pptx-editable="false">2</text>
+  <text id="layout-tab-3" x="146.4" y="56" text-anchor="middle" font-family="'A2Z 6 SemiBold', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="9.2" fill="#2E2E38" data-pptx-layer="layout" data-pptx-editable="false">3</text>
+  <text id="layout-tab-4" x="166.1" y="56" text-anchor="middle" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="9.2" fill="#C4C4CD" data-pptx-layer="layout" data-pptx-editable="false">4</text>
+
+  <g id="section-chip">
+    <text x="59.1" y="64.1" text-anchor="middle" font-family="'A2Z 6 SemiBold', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="21" fill="#2E2E38">{{SECTION_NUM}}</text>
+    <text x="59.1" y="86.5" text-anchor="middle" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="11.8" fill="#747480">{{SECTION_NAME}}</text>
+  </g>
+
+  <g id="title-slot" data-pptx-placeholder="title" data-pptx-placeholder-bounds="98.5 88.04 869.5 25.96">
+    <text id="title-carrier" x="98.5" y="108.1" font-family="'A2Z 6 SemiBold', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="23.6" fill="#2E2E38" data-pptx-placeholder-carrier="true">{{PAGE_TITLE}}</text>
+  </g>
+
+  <g id="key-message-slot" data-pptx-placeholder="body" data-pptx-placeholder-idx="2" data-pptx-placeholder-bounds="50 116.8 870.3 63">
+    <text id="key-message-carrier" x="50" y="148" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="18.4" fill="#2E2E38" data-pptx-placeholder-carrier="true">{{KEY_MESSAGE}}</text>
+  </g>
+
+  <g id="table-slot" data-pptx-placeholder="object" data-pptx-placeholder-idx="10" data-pptx-placeholder-binding="proxy" data-pptx-placeholder-bounds="50 210 514 300">
+
+    <rect x="50" y="209.3" width="9.2" height="18.4" fill="#FFE600"/>
+    <text x="68.4" y="224" font-family="'A2Z 6 SemiBold', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="18.4" fill="#2E2E38">Cost of sales outgrew revenue by Xbp</text>
+    <text x="564" y="224" text-anchor="end" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="9.2" fill="#747480">KRW mn</text>
+    <rect x="50" y="236" width="514" height="17.5" fill="#2E2E38"/>
+    <text x="54" y="248" font-family="'A2Z 6 SemiBold', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="10.5" fill="#FFFFFF">Line item</text>
+    <text x="300" y="248" text-anchor="end" font-family="'A2Z 6 SemiBold', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="10.5" fill="#FFFFFF">XHXX</text>
+    <text x="390" y="248" text-anchor="end" font-family="'A2Z 6 SemiBold', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="10.5" fill="#FFFFFF">XHXX</text>
+    <text x="490" y="248" text-anchor="end" font-family="'A2Z 6 SemiBold', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="10.5" fill="#FFFFFF">Variance</text>
+    <text x="560" y="248" text-anchor="end" font-family="'A2Z 6 SemiBold', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="10.5" fill="#FFFFFF">% y/y</text>
+    <text x="54" y="264.5" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="10.5" fill="#2E2E38">Revenue</text>
+    <text x="300" y="264.5" text-anchor="end" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="10.5" fill="#2E2E38">X,XXX</text>
+    <text x="390" y="264.5" text-anchor="end" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="10.5" fill="#2E2E38">X,XXX</text>
+    <text x="490" y="264.5" text-anchor="end" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="10.5" fill="#2E2E38">X,XXX</text>
+    <text x="560" y="264.5" text-anchor="end" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="10.5" fill="#2E2E38">X.X</text>
+    <line x1="50" y1="269" x2="564" y2="269" stroke="#C4C4CD" stroke-width="0.66"/>
+    <text x="54" y="280" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="10.5" fill="#2E2E38">Cost of sales</text>
+    <text x="300" y="280" text-anchor="end" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="10.5" fill="#C00000">(X,XXX)</text>
+    <text x="390" y="280" text-anchor="end" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="10.5" fill="#C00000">(X,XXX)</text>
+    <text x="490" y="280" text-anchor="end" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="10.5" fill="#C00000">(X,XXX)</text>
+    <text x="560" y="280" text-anchor="end" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="10.5" fill="#2E2E38">X.X</text>
+    <line x1="50" y1="284.5" x2="564" y2="284.5" stroke="#C4C4CD" stroke-width="0.66"/>
+    <text x="54" y="295.5" font-family="'A2Z 6 SemiBold', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="10.5" fill="#2E2E38">Gross profit</text>
+    <text x="300" y="295.5" text-anchor="end" font-family="'A2Z 6 SemiBold', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="10.5" fill="#2E2E38">X,XXX</text>
+    <text x="390" y="295.5" text-anchor="end" font-family="'A2Z 6 SemiBold', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="10.5" fill="#2E2E38">X,XXX</text>
+    <text x="490" y="295.5" text-anchor="end" font-family="'A2Z 6 SemiBold', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="10.5" fill="#2E2E38">X</text>
+    <text x="560" y="295.5" text-anchor="end" font-family="'A2Z 6 SemiBold', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="10.5" fill="#2E2E38">X.X</text>
+    <line x1="50" y1="300" x2="564" y2="300" stroke="#C4C4CD" stroke-width="0.66"/>
+    <text x="54" y="311" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="10.5" fill="#2E2E38">Selling and distribution</text>
+    <text x="300" y="311" text-anchor="end" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="10.5" fill="#C00000">(X,XXX)</text>
+    <text x="390" y="311" text-anchor="end" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="10.5" fill="#C00000">(X,XXX)</text>
+    <text x="490" y="311" text-anchor="end" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="10.5" fill="#C00000">(X)</text>
+    <text x="560" y="311" text-anchor="end" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="10.5" fill="#2E2E38">X.X</text>
+    <line x1="50" y1="315.5" x2="564" y2="315.5" stroke="#C4C4CD" stroke-width="0.66"/>
+    <text x="54" y="326.5" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="10.5" fill="#2E2E38">Administrative</text>
+    <text x="300" y="326.5" text-anchor="end" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="10.5" fill="#C00000">(X,XXX)</text>
+    <text x="390" y="326.5" text-anchor="end" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="10.5" fill="#C00000">(X,XXX)</text>
+    <text x="490" y="326.5" text-anchor="end" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="10.5" fill="#C00000">(X)</text>
+    <text x="560" y="326.5" text-anchor="end" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="10.5" fill="#2E2E38">X.X</text>
+    <line x1="50" y1="331" x2="564" y2="331" stroke="#C4C4CD" stroke-width="0.66"/>
+    <text x="54" y="342" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="10.5" fill="#2E2E38">Property and insurance</text>
+    <text x="300" y="342" text-anchor="end" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="10.5" fill="#C00000">(X,XXX)</text>
+    <text x="390" y="342" text-anchor="end" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="10.5" fill="#C00000">(X,XXX)</text>
+    <text x="490" y="342" text-anchor="end" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="10.5" fill="#C00000">(X)</text>
+    <text x="560" y="342" text-anchor="end" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="10.5" fill="#2E2E38">X.X</text>
+    <line x1="50" y1="346.5" x2="564" y2="346.5" stroke="#C4C4CD" stroke-width="0.66"/>
+    <text x="54" y="357.5" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="10.5" fill="#2E2E38">Other operating</text>
+    <text x="300" y="357.5" text-anchor="end" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="10.5" fill="#C00000">(X)</text>
+    <text x="390" y="357.5" text-anchor="end" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="10.5" fill="#C00000">(X)</text>
+    <text x="490" y="357.5" text-anchor="end" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="10.5" fill="#2E2E38">X</text>
+    <text x="560" y="357.5" text-anchor="end" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="10.5" fill="#2E2E38">n/m</text>
+    <line x1="50" y1="362" x2="564" y2="362" stroke="#C4C4CD" stroke-width="0.66"/>
+    <text x="54" y="373" font-family="'A2Z 6 SemiBold', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="10.5" fill="#2E2E38">Operating profit</text>
+    <text x="300" y="373" text-anchor="end" font-family="'A2Z 6 SemiBold', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="10.5" fill="#2E2E38">X,XXX</text>
+    <text x="390" y="373" text-anchor="end" font-family="'A2Z 6 SemiBold', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="10.5" fill="#2E2E38">X,XXX</text>
+    <text x="490" y="373" text-anchor="end" font-family="'A2Z 6 SemiBold', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="10.5" fill="#C00000">(X)</text>
+    <text x="560" y="373" text-anchor="end" font-family="'A2Z 6 SemiBold', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="10.5" fill="#C00000">(X.X)</text>
+    <line x1="50" y1="377.5" x2="564" y2="377.5" stroke="#C4C4CD" stroke-width="0.66"/>
+    <text x="54" y="388.5" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="10.5" fill="#2E2E38">Net finance cost</text>
+    <text x="300" y="388.5" text-anchor="end" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="10.5" fill="#C00000">(X)</text>
+    <text x="390" y="388.5" text-anchor="end" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="10.5" fill="#C00000">(X)</text>
+    <text x="490" y="388.5" text-anchor="end" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="10.5" fill="#C00000">(X)</text>
+    <text x="560" y="388.5" text-anchor="end" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="10.5" fill="#2E2E38">X.X</text>
+    <line x1="50" y1="393" x2="564" y2="393" stroke="#C4C4CD" stroke-width="0.66"/>
+    <text x="54" y="404" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="10.5" fill="#2E2E38">Tax</text>
+    <text x="300" y="404" text-anchor="end" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="10.5" fill="#C00000">(X)</text>
+    <text x="390" y="404" text-anchor="end" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="10.5" fill="#C00000">(X)</text>
+    <text x="490" y="404" text-anchor="end" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="10.5" fill="#2E2E38">X</text>
+    <text x="560" y="404" text-anchor="end" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="10.5" fill="#2E2E38">n/m</text>
+    <line x1="50" y1="408.5" x2="564" y2="408.5" stroke="#C4C4CD" stroke-width="0.66"/>
+    <line x1="50" y1="408.5" x2="564" y2="408.5" stroke="#2E2E38" stroke-width="1.97"/>
+    <text x="54" y="419.5" font-family="'A2Z 6 SemiBold', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="10.5" fill="#2E2E38">Profit after tax</text>
+    <text x="300" y="419.5" text-anchor="end" font-family="'A2Z 6 SemiBold', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="10.5" fill="#2E2E38">X,XXX</text>
+    <text x="390" y="419.5" text-anchor="end" font-family="'A2Z 6 SemiBold', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="10.5" fill="#2E2E38">X,XXX</text>
+    <text x="490" y="419.5" text-anchor="end" font-family="'A2Z 6 SemiBold', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="10.5" fill="#2E2E38">(X)</text>
+    <text x="560" y="419.5" text-anchor="end" font-family="'A2Z 6 SemiBold', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="10.5" fill="#2E2E38">(X.X)</text>
+    <text x="50" y="440" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="8.4" fill="#747480">Source: Management accounts, unaudited</text>
+  </g>
+
+  <g id="metrics-slot" data-pptx-placeholder="object" data-pptx-placeholder-idx="11" data-pptx-placeholder-binding="proxy" data-pptx-placeholder-bounds="600.8 210 367.2 300">
+
+    <rect x="600.8" y="209.3" width="9.2" height="18.4" fill="#FFE600"/>
+    <text x="619.2" y="224" font-family="'A2Z 6 SemiBold', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="18.4" fill="#747480">Ratios and cover</text>
+    <text x="968" y="224" text-anchor="end" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="9.2" fill="#747480">KRW mn, XHXX</text>
+    <text x="603.8" y="250.5" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="11.8" fill="#2E2E38">Gross margin</text>
+    <text x="906" y="250.5" text-anchor="end" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="11.8" fill="#2E2E38">X.X%</text>
+    <text x="968" y="250.5" text-anchor="end" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="11.8" fill="#747480">(X.X)pp</text>
+    <line x1="600.8" y1="256.5" x2="968" y2="256.5" stroke="#C4C4CD" stroke-width="0.66"/>
+    <text x="603.8" y="271" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="11.8" fill="#2E2E38">Operating margin</text>
+    <text x="906" y="271" text-anchor="end" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="11.8" fill="#2E2E38">X.X%</text>
+    <text x="968" y="271" text-anchor="end" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="11.8" fill="#747480">(X.X)pp</text>
+    <line x1="600.8" y1="277" x2="968" y2="277" stroke="#C4C4CD" stroke-width="0.66"/>
+    <text x="603.8" y="291.5" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="11.8" fill="#2E2E38">Net margin</text>
+    <text x="906" y="291.5" text-anchor="end" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="11.8" fill="#2E2E38">X.X%</text>
+    <text x="968" y="291.5" text-anchor="end" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="11.8" fill="#747480">(X.X)pp</text>
+    <line x1="600.8" y1="297.5" x2="968" y2="297.5" stroke="#C4C4CD" stroke-width="0.66"/>
+    <text x="603.8" y="312" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="11.8" fill="#2E2E38">Interest cover</text>
+    <text x="906" y="312" text-anchor="end" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="11.8" fill="#2E2E38">X.Xx</text>
+    <text x="968" y="312" text-anchor="end" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="11.8" fill="#747480">(X.X)x</text>
+    <line x1="600.8" y1="318" x2="968" y2="318" stroke="#C4C4CD" stroke-width="0.66"/>
+    <rect x="600.8" y="318" width="367.2" height="20.5" fill="#F6F6FA"/>
+    <text x="603.8" y="332.5" font-family="'A2Z 6 SemiBold', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="11.8" fill="#2E2E38">Net debt / EBITDA</text>
+    <text x="906" y="332.5" text-anchor="end" font-family="'A2Z 6 SemiBold', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="11.8" fill="#2E2E38">X.Xx</text>
+    <text x="968" y="332.5" text-anchor="end" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="11.8" fill="#747480">X.Xx</text>
+    <line x1="600.8" y1="338.5" x2="968" y2="338.5" stroke="#C4C4CD" stroke-width="0.66"/>
+    <text x="603.8" y="353" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="11.8" fill="#2E2E38">Cash conversion</text>
+    <text x="906" y="353" text-anchor="end" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="11.8" fill="#2E2E38">X%</text>
+    <text x="968" y="353" text-anchor="end" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="11.8" fill="#747480">(X)pp</text>
+    <line x1="600.8" y1="359" x2="968" y2="359" stroke="#C4C4CD" stroke-width="0.66"/>
+    <rect x="600.8" y="380" width="367.2" height="63" fill="#F6F6FA"/>
+    <rect x="600.8" y="380" width="5.25" height="63" fill="#FFE600"/>
+    <text x="616.55" y="411" font-family="'A2Z 6 SemiBold', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="26.3" fill="#2E2E38">KRW X,XXXmn</text>
+    <text x="616.55" y="429.5" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="11.8" fill="#747480">Profit after tax, XHXX</text>
+    <text x="600.8" y="464" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="8.4" fill="#747480">X. Variance is XHXX less XHXX.  X. n/m where not meaningful.</text>
+    <text x="600.8" y="475" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="8.4" fill="#747480">X. Negatives in parentheses throughout.</text>
+  </g>
+
+  <g id="footer-meta">
+    <text x="50" y="747" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="8.4" fill="#747480">{{DOC_TITLE}}</text>
+    <text x="512" y="747" text-anchor="middle" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="8.4" fill="#747480">{{CLASSIFICATION}}</text>
+  </g>
+
+  <g id="page-number-slot" data-pptx-placeholder="slide-number" data-pptx-placeholder-idx="9" data-pptx-placeholder-bounds="880 739.3 88 14">
+    <text id="page-number-carrier" x="968" y="747" text-anchor="end" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="8.4" fill="#747480" data-pptx-placeholder-carrier="true">{{PAGE_NUM}}</text>
+  </g>
+</svg>

@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="768" viewBox="0 0 1024 768" data-pptx-master="exec-report-master" data-pptx-master-name="Executive Report" data-pptx-layout="03c_content_dual_chart" data-pptx-layout-name="Content · Dual Chart">
+
+
+  <rect id="master-bg" width="1024" height="768" fill="#FFFFFF" data-pptx-layer="master" data-pptx-editable="false"/>
+  <rect id="layout-message-band" x="0" y="116.8" width="1024" height="63" fill="#F6F6FA" data-pptx-layer="layout" data-pptx-editable="false"/>
+  <line id="layout-footer-rule" x1="50" y1="734" x2="968" y2="734" stroke="#C4C4CD" stroke-width="0.66" data-pptx-layer="layout" data-pptx-editable="false"/>
+  <text id="layout-tab-1" x="107" y="56" text-anchor="middle" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="9.2" fill="#C4C4CD" data-pptx-layer="layout" data-pptx-editable="false">1</text>
+  <text id="layout-tab-2" x="126.7" y="56" text-anchor="middle" font-family="'A2Z 6 SemiBold', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="9.2" fill="#2E2E38" data-pptx-layer="layout" data-pptx-editable="false">2</text>
+  <text id="layout-tab-3" x="146.4" y="56" text-anchor="middle" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="9.2" fill="#C4C4CD" data-pptx-layer="layout" data-pptx-editable="false">3</text>
+  <text id="layout-tab-4" x="166.1" y="56" text-anchor="middle" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="9.2" fill="#C4C4CD" data-pptx-layer="layout" data-pptx-editable="false">4</text>
+
+  <g id="section-chip">
+    <text x="59.1" y="64.1" text-anchor="middle" font-family="'A2Z 6 SemiBold', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="21" fill="#2E2E38">{{SECTION_NUM}}</text>
+    <text x="59.1" y="86.5" text-anchor="middle" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="11.8" fill="#747480">{{SECTION_NAME}}</text>
+  </g>
+
+  <g id="title-slot" data-pptx-placeholder="title" data-pptx-placeholder-bounds="98.5 88.04 869.5 25.96">
+    <text id="title-carrier" x="98.5" y="108.1" font-family="'A2Z 6 SemiBold', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="23.6" fill="#2E2E38" data-pptx-placeholder-carrier="true">{{PAGE_TITLE}}</text>
+  </g>
+
+  <g id="key-message-slot" data-pptx-placeholder="body" data-pptx-placeholder-idx="2" data-pptx-placeholder-bounds="50 116.8 870.3 63">
+    <text id="key-message-carrier" x="50" y="148" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="18.4" fill="#2E2E38" data-pptx-placeholder-carrier="true">{{KEY_MESSAGE}}</text>
+  </g>
+
+  <g id="why-this-matters">
+    <text x="50" y="206.4" font-family="'A2Z 6 SemiBold', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="11.8" fill="#2E2E38">Why this matters</text>
+    <text x="155.5" y="206.4" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="11.8" fill="#2E2E38">{{WHY_THIS_MATTERS}}</text>
+  </g>
+
+  <g id="left-exhibit-slot" data-pptx-placeholder="object" data-pptx-placeholder-idx="10" data-pptx-placeholder-binding="proxy" data-pptx-placeholder-bounds="50 228 440.6 380">
+
+    <rect x="50" y="227.3" width="9.2" height="18.4" fill="#FFE600"/>
+    <text x="68.4" y="242" font-family="'A2Z 6 SemiBold', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="18.4" fill="#2E2E38">Revenue added KRW X,XXXmn y/y</text>
+    <text x="490.6" y="242" text-anchor="end" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="9.2" fill="#747480">KRW mn</text>
+    <text x="50" y="258" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="9.2" fill="#747480">Quarterly revenue, KRW mn, XQXX-XQXX</text>
+    <rect x="50" y="316.81" width="100.33" height="243.19" fill="#2E2E38"/>
+    <text x="100.16" y="312.91" text-anchor="middle" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="9.2" fill="#2E2E38">X,XXX</text>
+    <text x="100.16" y="572.5" text-anchor="middle" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="7.9" fill="#747480">XQXX</text>
+    <rect x="163.43" y="311.51" width="100.33" height="248.49" fill="#2E2E38"/>
+    <text x="213.59" y="307.61" text-anchor="middle" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="9.2" fill="#2E2E38">X,XXX</text>
+    <text x="213.59" y="572.5" text-anchor="middle" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="7.9" fill="#747480">XQXX</text>
+    <rect x="276.85" y="283.1" width="100.33" height="276.9" fill="#FFE600"/>
+    <text x="327.01" y="279.2" text-anchor="middle" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="9.2" fill="#2E2E38">X,XXX</text>
+    <text x="327.01" y="572.5" text-anchor="middle" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="7.9" fill="#747480">XQXX</text>
+    <rect x="390.27" y="303.93" width="100.33" height="256.07" fill="#2E2E38"/>
+    <text x="440.44" y="300.03" text-anchor="middle" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="9.2" fill="#2E2E38">X,XXX</text>
+    <text x="440.44" y="572.5" text-anchor="middle" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="7.9" fill="#747480">XQXX</text>
+    <line x1="50" y1="560" x2="490.6" y2="560" stroke="#C4C4CD" stroke-width="0.66"/>
+    <text x="50" y="590" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="8.4" fill="#747480">Source: Management accounts</text>
+  </g>
+
+  <g id="right-exhibit-slot" data-pptx-placeholder="object" data-pptx-placeholder-idx="11" data-pptx-placeholder-binding="proxy" data-pptx-placeholder-bounds="527.4 228 440.6 380">
+
+    <rect x="527.4" y="227.3" width="9.2" height="18.4" fill="#FFE600"/>
+    <text x="545.8" y="242" font-family="'A2Z 6 SemiBold', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="18.4" fill="#2E2E38">Gross margin fell Xbp in XQXX</text>
+    <text x="968" y="242" text-anchor="end" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="9.2" fill="#747480">%</text>
+    <text x="527.4" y="258" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="9.2" fill="#747480">Gross margin, %, XQXX-XQXX</text>
+    <rect x="527.4" y="283.1" width="100.33" height="191.9" fill="#2E2E38"/>
+    <text x="577.56" y="279.2" text-anchor="middle" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="9.2" fill="#2E2E38">X.X%</text>
+    <text x="577.56" y="487.5" text-anchor="middle" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="7.9" fill="#747480">XQXX</text>
+    <rect x="640.82" y="284.25" width="100.33" height="190.75" fill="#2E2E38"/>
+    <text x="690.99" y="280.35" text-anchor="middle" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="9.2" fill="#2E2E38">X.X%</text>
+    <text x="690.99" y="487.5" text-anchor="middle" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="7.9" fill="#747480">XQXX</text>
+    <rect x="754.25" y="285.97" width="100.33" height="189.03" fill="#2E2E38"/>
+    <text x="804.41" y="282.07" text-anchor="middle" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="9.2" fill="#2E2E38">X.X%</text>
+    <text x="804.41" y="487.5" text-anchor="middle" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="7.9" fill="#747480">XQXX</text>
+    <rect x="867.67" y="304.93" width="100.33" height="170.07" fill="#FFE600"/>
+    <text x="917.84" y="301.03" text-anchor="middle" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="9.2" fill="#2E2E38">X.X%</text>
+    <text x="917.84" y="487.5" text-anchor="middle" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="7.9" fill="#747480">XQXX</text>
+    <line x1="527.4" y1="475" x2="968" y2="475" stroke="#C4C4CD" stroke-width="0.66"/>
+    <rect x="527.4" y="505" width="440.6" height="63" fill="#F6F6FA"/>
+    <rect x="527.4" y="505" width="5.25" height="63" fill="#FFE600"/>
+    <text x="543.15" y="525" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="11.8" fill="#747480">Estimate: full-year margin of X.X% assumes October renewals.</text>
+  </g>
+
+  <g id="footer-meta">
+    <text x="50" y="747" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="8.4" fill="#747480">{{DOC_TITLE}}</text>
+    <text x="512" y="747" text-anchor="middle" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="8.4" fill="#747480">{{CLASSIFICATION}}</text>
+  </g>
+
+  <g id="page-number-slot" data-pptx-placeholder="slide-number" data-pptx-placeholder-idx="9" data-pptx-placeholder-bounds="880 739.3 88 14">
+    <text id="page-number-carrier" x="968" y="747" text-anchor="end" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="8.4" fill="#747480" data-pptx-placeholder-carrier="true">{{PAGE_NUM}}</text>
+  </g>
+</svg>

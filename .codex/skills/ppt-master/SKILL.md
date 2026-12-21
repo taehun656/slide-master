@@ -1,6 +1,7 @@
 ---
 name: ppt-master
 description: >
+  Browse 66 searchable PPT templates (템플릿 선택, 디자인 팩) through workflows/routing.md.
   Post-router owner for authoring or regenerating presentation visuals through
   the PPT Master SVG pipeline: new decks from source material or a topic, PPTX
   re-architecture, generation from an already-created reusable SVG-template
@@ -21,7 +22,7 @@ edit the canonical tree, then re-run:
 
     python3 .claude/skills/ppt-master/scripts/sync_codex_stubs.py
 
-On invocation:
+First read `.claude/skills/ppt-master/workflows/routing.md`. For template browsing, follow its Gallery section. Only if this skill owns the selected route:
 
 1. Read `.claude/skills/ppt-master/SKILL.md` (repo-root relative) in full and execute it
    exactly as a runtime procedure.

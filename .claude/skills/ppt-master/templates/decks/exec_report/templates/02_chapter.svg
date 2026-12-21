@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="768" viewBox="0 0 1024 768" data-pptx-master="exec-report-master" data-pptx-master-name="Executive Report" data-pptx-layout="02_chapter" data-pptx-layout-name="Section Divider">
+
+
+  <rect id="master-bg" width="1024" height="768" fill="#FFFFFF" data-pptx-layer="master" data-pptx-editable="false"/>
+  <rect id="layout-dark-bg" x="0" y="0" width="1024" height="768" fill="#2E2E38" data-pptx-layer="layout" data-pptx-editable="false"/>
+
+  <g id="title-slot" data-pptx-placeholder="title" data-pptx-placeholder-bounds="50 420.1 683 47">
+    <text id="title-carrier" x="50" y="455.8" font-family="'A2Z 6 SemiBold', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="42" fill="#FFFFFF" data-pptx-placeholder-carrier="true">{{CHAPTER_TITLE}}</text>
+  </g>
+
+  <g id="chapter-number">
+    <text x="50" y="341.1" font-family="'A2Z 6 SemiBold', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="115.5" fill="#FFE600">{{CHAPTER_NUM}}</text>
+  </g>
+
+  <g id="chapter-desc">
+    <text x="50" y="537.7" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="15.8" fill="#C5C5C7">{{CHAPTER_DESC}}</text>
+  </g>
+</svg>

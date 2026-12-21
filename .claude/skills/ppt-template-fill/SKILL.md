@@ -1,11 +1,11 @@
 ---
 name: ppt-template-fill
-description: Fill a raw PowerPoint (.pptx) template with new content by cloning and patching native slides — no SVG conversion, original design preserved, verified through a mandatory OfficeCLI overflow/render loop. Use whenever the user supplies an existing .pptx template or deck plus new material or a topic and wants a generated PPTX, even if they don't say "template" — "use this PPT template to generate a PPTX", "fill this deck with the new content", "replace the copy in this PowerPoint", "keep the original design and swap in this material", "이 템플릿에 내용 채워줘", "이 PPT 양식으로 만들어줘", "기존 PPT 디자인 그대로 내용만 교체해줘". Do NOT use for reusable template package creation (ppt-master create-template), 1:1 beautify, SVG-pipeline deck generation, or finished-PPTX enhancement (native-enhance-pptx).
+description: Fill a supplied PowerPoint template with new material or a topic while preserving the native design (이 PPT 양식으로 만들어줘, 템플릿에 내용 채워줘). Also handles a selected design pack in native P1 mode, using its original editable template and fonts. Read ppt-master/workflows/routing.md first. Excludes reusable template creation, 1:1 beautify, SVG generation and finished-deck enhancement.
 ---
 
 # PPT Template Fill
 
-> Run when the user provides a raw `.pptx` template plus new content / a new topic and asks to generate a `.pptx` from that template. This skill treats the existing `.pptx` as a native slide library and produces a new `.pptx` by selecting, cloning, and patching source slides.
+> Run when the user provides a raw `.pptx` template plus new content / a new topic and asks to generate a `.pptx` from that template, or when the template is a design pack's own bundled `template.pptx` (**P1 pack-native**, where the user supplies the material and names the pack). This skill treats the existing `.pptx` as a native slide library and produces a new `.pptx` by selecting, cloning, and patching source slides.
 
 This skill is **independent** from the ppt-master SVG generation pipeline. It keeps the original PowerPoint design intact and writes a new `.pptx` by cloning selected source slides and replacing text directly in OOXML. Executable scripts are shared with ppt-master and stay at `.claude/skills/ppt-master/scripts/`.
 
@@ -13,7 +13,9 @@ This skill is **independent** from the ppt-master SVG generation pipeline. It ke
 
 **Entry contract**: [`ppt-master/workflows/routing.md`](../ppt-master/workflows/routing.md)
 selects the raw-PPTX template-fill route before this full skill is loaded. Route
-selection does not require loading the main `ppt-master/SKILL.md`.
+selection does not require loading the main `ppt-master/SKILL.md`. One exception: a
+direct entry on a request for a design pack's catalogue look takes **Design pack
+source (P1)** below.
 
 **Gate owner**: After selection, this skill owns every runtime gate from inputs
 through native render validation. Root summaries and the main SVG skill add no
@@ -49,6 +51,7 @@ Recognize requests that combine an existing PowerPoint template with new content
 | Existing `.pptx` + copywriting replacement | "Keep the original design and replace the copy with this text" |
 | Native PPT template fill | "Use this PowerPoint template for this content and fill the slides directly" |
 | Direct wording | "Fill this deck with the new content" |
+| Design pack named + catalogue look as-is, no `.pptx` supplied | "ppt-bauhaus-geometric 디자인 그대로 만들어줘" — the pack's bundled `template.pptx` is the template; see **Design pack source (P1)** |
 
 **Hard rule**: Do not run main-pipeline `preflight.py`, `confirm_ui`,
 `validate_spec.py`, `svg_quality_checker.py`, `finalize_svg.py`,
@@ -62,15 +65,51 @@ directly and uses its own plan, apply, OfficeCLI, and native-render gates.
 
 ## Step 1: Inputs
 
-🚧 **GATE**: The user has provided:
+🚧 **GATE**: The user has provided (on **P1 pack-native** the Source PPTX comes from the pack, not the user):
 
 | Input | Required | Notes |
 |---|---:|---|
-| Source PPTX | Yes | Original design deck to reuse as a slide library |
+| Source PPTX | Yes | Original design deck to reuse as a slide library. On the P1 pack-native route it is the pack's `template.pptx`, chosen in **Design pack source (P1)** below |
 | Content material | Yes | User text, Markdown, document, URL-derived source, or a clear topic brief |
 | Target output intent | Optional | Audience, page count, tone, must-keep pages, must-drop pages |
 
 If the content material is only a topic with no supporting facts, gather or ask for source material first. Do not invent detailed factual content.
+
+### Design pack source (P1)
+
+**Trigger**: [`routing.md`](../ppt-master/workflows/routing.md) selected **P1 pack-native**, or this skill was entered directly on a request for a pack's catalogue look. Skip this section on every other entry. Pack data comes from `load_index` / `resolve_slug` in `.claude/skills/ppt-master/scripts/import_design_packs.py`, which read `design_packs_index.json`.
+
+| Case | Action |
+|---|---|
+| User named a slug | `resolve_slug` it; use the canonical slug. On `KeyError`, relay the message and stop |
+| User described only a feel | Recommend 2–3 packs from the index, matched on each entry's `axes` and `summary`: slug, `display_name`, one-line look, `template_slides`. Never list the whole index. Wait for the user's pick in plain chat |
+| User supplied their own `.pptx` and named a pack | The pack's template is the Source PPTX. Report that the user's file is not imported or edited, and ask once whether it is content material or the intended template. Intended template: tell the user the pack is dropped, make their file the Source PPTX, and skip the rest of this section, including the font notice. Content material: continue with the pack |
+
+Honor an existing gallery P1 selection. Do not launch a second confirmation UI. The font notice remains a chat turn. Before import run `python .claude/skills/ppt-master/scripts/pack_assets.py <slug>` to verify or fetch the native file.
+
+**Source path**: `.claude/skills/ppt-master/templates/design-packs/<slug>/template.pptx`. Step 2 imports it with `--copy`; the default move would remove it from the repository.
+
+**Font notice (mandatory before Step 2)**: PPTX embeds no fonts, so the layout reflows silently on a machine without the pack's fonts. Run from the repository root, replacing `<slug>` inside the quoted string with the chosen slug, to print the install list; then wait for the user to confirm installation or accept the reflow:
+
+```bash
+python3 -X utf8 -c "
+import re, sys, pathlib
+sys.path.insert(0, '.claude/skills/ppt-master/scripts')
+import import_design_packs as m
+fonts = m.load_index(pathlib.Path('.'))['<slug>']['fonts']
+names = [re.sub(r'\s*\(.*\)\s*$', '', f['name']) for f in fonts]
+print([n for n in dict.fromkeys(names) if n != 'Pretendard'])
+"
+```
+
+| Printed list | Notice to the user |
+|---|---|
+| Empty | Nothing to install beyond Pretendard, the repository default font, which needs no pack-specific install |
+| Families | Install these families before opening the output. The pack's `meta.yaml` `fonts` is the source; the list shows family names only, without weight lists |
+
+**Pack copy rules (mandatory before Step 4)**: read the locked pack's `.claude/skills/ppt-master/references/design-packs/<slug>/spec.md` §8 (`문장·데이터 규칙`) and §9 (`하지 말 것`); its sentence and data rules bind every replacement text in the fill plan. One carve-out: an item anywhere in that spec requiring fictional companies, people, institutions, laws, places or sources — or forbidding real ones — does not override the user's material — name the real entities that material names, cite its real sources, and keep every other part of the item binding.
+
+**Forbidden — font leakage**: Pack fonts apply to this route only. Never carry them into the SVG pipeline or edit the repository font lock.
 
 ---
 
@@ -80,10 +119,10 @@ Create a dedicated project directory under `projects/`. Do not write outputs dir
 
 ```bash
 python3 .claude/skills/ppt-master/scripts/project_manager.py init "<project_name>" --format ppt169
-python3 .claude/skills/ppt-master/scripts/project_manager.py import-sources "<project_dir>" "<source.pptx>" "<material...>"
+python3 .claude/skills/ppt-master/scripts/project_manager.py import-sources "<project_dir>" "<source.pptx>" "<material...>"   # P1 pack template: add --copy
 ```
 
-**Source import rule**: `project_manager.py import-sources` copies files from outside the repository and moves repo-local files by default, unless `--copy` / `--move` is explicitly supplied. Keep this shared behavior; do not create a separate template-fill import path.
+**Source import rule**: `project_manager.py import-sources` copies files from outside the repository and moves repo-local files by default, unless `--copy` / `--move` is explicitly supplied. Keep this shared behavior; do not create a separate template-fill import path. Exception: the P1 pack template is a repo-local catalogue file, so import it with `--copy`; the default move would remove it from the catalogue (see **Design pack source (P1)**).
 
 Use this fixed layout:
 

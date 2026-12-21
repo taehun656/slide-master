@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="768" viewBox="0 0 1024 768" data-pptx-master="halifax-mmr-master" data-pptx-master-name="Halifax MMR" data-pptx-layout="03a_content_issue_log" data-pptx-layout-name="Content · Issue Log">
+
+
+  <rect id="master-bg" width="1024" height="768" fill="#FFFFFF" data-pptx-layer="master" data-pptx-editable="false"/>
+
+  <g id="title-slot" data-pptx-placeholder="title" data-pptx-placeholder-bounds="51 41.4 604.6 60.4">
+    <text id="title-carrier" x="51" y="96.5" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="21.5" font-weight="700" fill="#004165" data-pptx-placeholder-carrier="true">{{PAGE_TITLE}}</text>
+  </g>
+
+  <g id="issue-table-slot" data-pptx-placeholder="object" data-pptx-placeholder-idx="10" data-pptx-placeholder-binding="proxy" data-pptx-placeholder-bounds="51 130 922 570">
+
+    <rect x="51" y="130" width="922" height="36.37" fill="#D1E6EF"/>
+    <text x="71.5" y="152.59" text-anchor="middle" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#000000">#</text>
+    <text x="95.2" y="152.59" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#000000">항목</text>
+    <text x="269.2" y="152.59" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#000000">내용</text>
+    <text x="629.2" y="152.59" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#000000">대응 방안 등</text>
+    <line x1="92" y1="130" x2="92" y2="166.37" stroke="#FFFFFF" stroke-width="0.75"/>
+    <line x1="266" y1="130" x2="266" y2="166.37" stroke="#FFFFFF" stroke-width="0.75"/>
+    <line x1="626" y1="130" x2="626" y2="166.37" stroke="#FFFFFF" stroke-width="0.75"/>
+    <line x1="51" y1="166.37" x2="973" y2="166.37" stroke="#9A9B9C" stroke-width="0.75"/>
+    <text x="71.5" y="182.37" text-anchor="middle" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">1</text>
+    <text x="95.2" y="182.37" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">(공통) 시제품 검수</text>
+    <text x="269.2" y="182.37" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">신규 제품의 포장 규격을 검토 중</text>
+    <text x="269.2" y="198.37" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">시험 생산 수량을 늘려</text>
+    <text x="269.2" y="214.37" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">포장 손상률을 다시 측정할 예정</text>
+    <text x="269.2" y="230.37" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">표본은 가상 수치로 작성</text>
+    <text x="629.2" y="182.37" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">품질팀에서 검사 기준 확정</text>
+    <text x="629.2" y="198.37" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">완충재 두 종류의 시험 결과 비교</text>
+    <text x="629.2" y="214.37" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">차기 회의에서 개선안 선정</text>
+    <text x="629.2" y="230.37" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">시범 적용 후 성과 점검</text>
+    <text x="629.2" y="246.37" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">반품 건수와 포장 시간을 함께 기록</text>
+    <line x1="51" y1="305.1" x2="973" y2="305.1" stroke="#9A9B9C" stroke-width="0.75"/>
+    <text x="71.5" y="321.1" text-anchor="middle" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">2</text>
+    <text x="95.2" y="321.1" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">(공통) 교육 과정</text>
+    <text x="269.2" y="321.1" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">신입 교육 교재 초안 완성</text>
+    <text x="269.2" y="337.1" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">현장 실습 일정 조율 중</text>
+    <text x="629.2" y="321.1" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">교육 담당자 의견 수렴</text>
+    <text x="629.2" y="337.1" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">실습 자료는 가상 사례로 구성</text>
+    <text x="629.2" y="353.1" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">다음 달 교육부터 적용</text>
+    <line x1="51" y1="411.82" x2="973" y2="411.82" stroke="#9A9B9C" stroke-width="0.75"/>
+    <text x="71.5" y="427.82" text-anchor="middle" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">3</text>
+    <text x="95.2" y="427.82" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">(공통) 예약 시스템</text>
+    <text x="269.2" y="427.82" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">회의실 예약 화면 개편 중</text>
+    <text x="629.2" y="427.82" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">시범 운영 부서의 의견 수렴</text>
+    <text x="629.2" y="443.82" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">예약 변경 절차 단축</text>
+    <line x1="51" y1="502.55" x2="973" y2="502.55" stroke="#9A9B9C" stroke-width="0.75"/>
+    <text x="71.5" y="518.55" text-anchor="middle" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">4</text>
+    <text x="95.2" y="518.55" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">(가상A) 창고 정비</text>
+    <text x="269.2" y="518.55" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">재고 분류표 개정</text>
+    <text x="629.2" y="518.55" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">표지판 교체 예정</text>
+    <text x="629.2" y="534.55" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">분기 말 점검 실시</text>
+    <line x1="51" y1="593.27" x2="973" y2="593.27" stroke="#9A9B9C" stroke-width="0.75"/>
+    <text x="71.5" y="609.27" text-anchor="middle" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">5</text>
+    <text x="95.2" y="609.27" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">(가상B) 고객 지원</text>
+    <text x="95.2" y="625.27" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">문의 분류 개선</text>
+    <text x="269.2" y="609.27" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">상담 기록의 유형을 분석</text>
+    <text x="269.2" y="625.27" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">빈도가 높은 질문을 우선 선정</text>
+    <text x="629.2" y="609.27" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">안내문 개정 후 검토</text>
+    <text x="629.2" y="625.27" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">처리 시간과 재문의 비율을 측정</text>
+    <text x="629.2" y="641.27" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">다음 분기 운영안에 반영</text>
+    <line x1="51" y1="700" x2="973" y2="700" stroke="#9A9B9C" stroke-width="0.75"/>
+  </g>
+
+  <g id="page-number-slot" data-pptx-placeholder="slide-number" data-pptx-placeholder-idx="9" data-pptx-placeholder-bounds="945 733 28 18">
+    <text id="page-number-carrier" x="973" y="745" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="11.5" fill="#000000" data-pptx-placeholder-carrier="true">{{PAGE_NUM}}</text>
+  </g>
+</svg>

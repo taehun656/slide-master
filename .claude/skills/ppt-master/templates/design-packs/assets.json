@@ -1,0 +1,602 @@
+{
+  "ppt-altezza-ultramodern-keynote": {
+    "cover": [
+      "pages/01-cover.webp",
+      "a680019c2fdfa724c39cb0df80e72c351c9f7f8b"
+    ],
+    "template": [
+      "template.pptx",
+      "ecb6bb2aaef669f8c0ba28871eb3a9b8dcc2e340"
+    ]
+  },
+  "ppt-archival-index-deck": {
+    "cover": [
+      "pages/01-cover-card-drawer.webp",
+      "2e1f0945f6ea071d8a5b064a46b992a63ca5af3f"
+    ],
+    "template": [
+      "template.pptx",
+      "1940ca8258b64b90261f678fcbfe2b27ca433f40"
+    ]
+  },
+  "ppt-bain-results-deck": {
+    "cover": [
+      "pages/01-cover.webp",
+      "c60db3174bbff4cd38f6856b5edc8b8f15abbe7e"
+    ],
+    "template": [
+      "template.pptx",
+      "9449aede6afcac6a11e9c30adda9948b7bf91961"
+    ]
+  },
+  "ppt-bauhaus-geometric": {
+    "cover": [
+      "pages/01-cover.webp",
+      "4e92b0edaf15cd608e8b701cda825318627ce108"
+    ],
+    "template": [
+      "template.pptx",
+      "019a667d25bcf16ea66ad256e76135c7de363727"
+    ]
+  },
+  "ppt-bcg-exhibit-deck": {
+    "cover": [
+      "pages/01-cover.webp",
+      "9657bdafb08d77a84d9b121830df7bb1b49fea69"
+    ],
+    "template": [
+      "template.pptx",
+      "ef9541355b607e05cd5897a4ef286de80319d497"
+    ]
+  },
+  "ppt-blueprint-schematic-deck": {
+    "cover": [
+      "pages/01-cover.webp",
+      "ae211963aedb74445decc24417cde12f3d4fef7f"
+    ],
+    "template": [
+      "template.pptx",
+      "03f484e13275e91ed39f500e2c42c48f22864319"
+    ]
+  },
+  "ppt-bold-block-infographic-deck": {
+    "cover": [
+      "pages/01-cover.webp",
+      "88860a54b892475f9c262cbc5a4c95c09e0b3018"
+    ],
+    "template": [
+      "template.pptx",
+      "72a5e112248b859b018ddf1d6fe2dffab95937c7"
+    ]
+  },
+  "ppt-botanical-organic": {
+    "cover": [
+      "pages/01-cover.webp",
+      "2cffa182a6c842d6ae62edb9c170e6d94d667440"
+    ],
+    "template": [
+      "template.pptx",
+      "7d7df59f5129ca53b7800f18ded3e53d68fca204"
+    ]
+  },
+  "ppt-cinematic-keynote-deck": {
+    "cover": [
+      "pages/01-cover.webp",
+      "3d61290ee6cb915f6eba82b4448d2d03898a1c06"
+    ],
+    "template": [
+      "template.pptx",
+      "a7d0fd429ec4d504b6c8ae0fdaee9453eae33719"
+    ]
+  },
+  "ppt-confident-color-block-deck": {
+    "cover": [
+      "pages/01-cover.webp",
+      "47cb4d3546b83f326dd5d7398d570f9d46722250"
+    ],
+    "template": [
+      "template.pptx",
+      "6aad1f4857dc331d3bb434143eb7d906864f5118"
+    ]
+  },
+  "ppt-consulting-precision-grid": {
+    "cover": [
+      "pages/01-cover.webp",
+      "be89c2dab5785bf589cc4fea73063b863973a6bf"
+    ],
+    "template": [
+      "template.pptx",
+      "c1d19f38627f5d410180c290562a37539673e884"
+    ]
+  },
+  "ppt-dark-luxury-keynote": {
+    "cover": [
+      "pages/01-cover.webp",
+      "c01175156f2f8d043d4a829d7ddc8f75f742a9ac"
+    ],
+    "template": [
+      "template.pptx",
+      "bb1c61448957d7b59e543ac5e6d8a2b780b1adf2"
+    ]
+  },
+  "ppt-dark-tech": {
+    "cover": [
+      "pages/01-cover.webp",
+      "796bc2dab1c67acc33c8b3900d24d28505cf71ed"
+    ],
+    "template": [
+      "template.pptx",
+      "7f25ca9e396df7ae7aa80140f7c0e70c1cac661a"
+    ]
+  },
+  "ppt-data-infographic-heavy": {
+    "cover": [
+      "pages/01-cover.webp",
+      "28fd5e3d0c92e1d0a86a89129aad5856050659cd"
+    ],
+    "template": [
+      "template.pptx",
+      "5455ff6a28f1a84f77bca2d4e1add12321b8275c"
+    ]
+  },
+  "ppt-editorial-infographic-deck": {
+    "cover": [
+      "pages/01-cover.webp",
+      "98ca2b99632594aae9b284036ab35e91073c9d83"
+    ],
+    "template": [
+      "template.pptx",
+      "ff974cc66eba00a127d51c0300a36ec768defd7c"
+    ]
+  },
+  "ppt-editorial-magazine": {
+    "cover": [
+      "pages/01-cover.webp",
+      "d9b6fb198448c297fac294e4837a850c34d381ac"
+    ],
+    "template": [
+      "template.pptx",
+      "b9d542fd578ac5b0cb601709db0015e56c486a8c"
+    ]
+  },
+  "ppt-editorial-product-deck": {
+    "cover": [
+      "pages/01-cover.webp",
+      "9e37796c2dcdf496c45fb9faefeb7c475a0a8351"
+    ],
+    "template": [
+      "template.pptx",
+      "539dc87d5d4fa57346b9dd07ca1f1e6f192c07b4"
+    ]
+  },
+  "ppt-engineered-dark-deck": {
+    "cover": [
+      "pages/01-cover.webp",
+      "597b9095b3717ca1664725f3ba62f224a3eadf66"
+    ],
+    "template": [
+      "template.pptx",
+      "65356b22fb033b99a2628aaca458f23af3b68095"
+    ]
+  },
+  "ppt-epoch-premium-keynote": {
+    "cover": [
+      "pages/01-cover.webp",
+      "114116abd1c0ad1d0d8f26b4ef0aa55f7d0d886c"
+    ],
+    "template": [
+      "template.pptx",
+      "7c8c75fc402e790c4bf59b145b98eab6263e356e"
+    ]
+  },
+  "ppt-every-golden-grid-keynote": {
+    "cover": [
+      "pages/01-cover.webp",
+      "0396e0260b990d34b05a02a4599efc986456e30f"
+    ],
+    "template": [
+      "template.pptx",
+      "67dcda52fef702dd7f1c6f2d9f74961c27fd7cb9"
+    ]
+  },
+  "ppt-expressive-material": {
+    "cover": [
+      "pages/01-cover.webp",
+      "297f33e935780b5a4c3c48bcdcfc664f79fdb1ab"
+    ],
+    "template": [
+      "template.pptx",
+      "acee7373f61287085807fd57400887d448448bd1"
+    ]
+  },
+  "ppt-expressive-soundwave-deck": {
+    "cover": [
+      "pages/01-cover.webp",
+      "3af2c1e8d604114251d1a8ff5d1055ee24461263"
+    ],
+    "template": [
+      "template.pptx",
+      "7227062ca544bdfa1ebf465d6b301733e8038262"
+    ]
+  },
+  "ppt-folio-portfolio-keynote": {
+    "cover": [
+      "pages/01-cover.webp",
+      "c1224ed0fdf81846eae9daeb51c26a15a89ab47c"
+    ],
+    "template": [
+      "template.pptx",
+      "affca9ee1e634e912adec430c0ab15d1433c4c47"
+    ]
+  },
+  "ppt-glassmorphism": {
+    "cover": [
+      "pages/01-cover.webp",
+      "8cec55e49e6c8e3c7fed74e07c462880a93793ab"
+    ],
+    "template": [
+      "template.pptx",
+      "5d1a0495b11fb641502c3b47366a2fadc679be3e"
+    ]
+  },
+  "ppt-goldman-ir-deck": {
+    "cover": [
+      "pages/01-cover.webp",
+      "cf2445caff2611d4fbab8bebd5b033b0af51f66b"
+    ],
+    "template": [
+      "template.pptx",
+      "0a685f985db540a9d916d9a04ab646a48fce9c1c"
+    ]
+  },
+  "ppt-hand-drawn-sketch": {
+    "cover": [
+      "pages/01-cover.webp",
+      "de14d3edace98003680edcee2c60709153051829"
+    ],
+    "template": [
+      "template.pptx",
+      "624a66907397ad2294cb7cc73131b89699dfe3c3"
+    ]
+  },
+  "ppt-heritage-luxury-deck": {
+    "cover": [
+      "pages/01-cover.webp",
+      "c93fe70b29ce7a7033de75f6bafa1415d45154f0"
+    ],
+    "template": [
+      "template.pptx",
+      "b25abc3da5d162b6435e33d188b6257eb71aa6f4"
+    ]
+  },
+  "ppt-hyundai-cinematic-investor-day": {
+    "cover": [
+      "pages/01-cover-chevron-5stack.webp",
+      "0416a4320ebc64e8538dd4f44b75b80a002c8764"
+    ],
+    "template": [
+      "template.pptx",
+      "afc95dbefc4a6992805a6a09cd92ee9e829ac5d8"
+    ]
+  },
+  "ppt-isometric-platform-deck": {
+    "cover": [
+      "pages/01-cover.webp",
+      "fbb2e4eec442066e37a045a1bd7fbe10508039a5"
+    ],
+    "template": [
+      "template.pptx",
+      "d0e9025e35adf0ffd425b312e449a1be2bc5b384"
+    ]
+  },
+  "ppt-kakao-friendly-card-news": {
+    "cover": [
+      "pages/01-cover.webp",
+      "e95e4cec70e92b614958a2329ab922b753724c27"
+    ],
+    "template": [
+      "template.pptx",
+      "fe29cad5e012a5c070b4c68b3c92288e4889a7c8"
+    ]
+  },
+  "ppt-keynote-minimal-fullbleed": {
+    "cover": [
+      "pages/01-cover.webp",
+      "dd02df0b023fa2aba84187ffd7e2562c41587509"
+    ],
+    "template": [
+      "template.pptx",
+      "bd889c79fa0021ef27933bd458f91d89363dc7a3"
+    ]
+  },
+  "ppt-korea-policy-navy": {
+    "cover": [
+      "pages/01-cover.webp",
+      "85495b31db8771dd19cc67d4c27127a2ed073d07"
+    ],
+    "template": [
+      "template.pptx",
+      "2462e8b2b0dca51f3d1301964365e05a34cb763e"
+    ]
+  },
+  "ppt-kula-minimalist-keynote": {
+    "cover": [
+      "pages/01-cover.webp",
+      "21c9abc0fde9cb98c40c667ef6127efddc0865a3"
+    ],
+    "template": [
+      "template.pptx",
+      "759aaf96dcf60a395c52e19f77c9bcc458e5c609"
+    ]
+  },
+  "ppt-luxury-editorial-serif": {
+    "cover": [
+      "pages/01-cover.webp",
+      "c3c31373612ba4a33d53e2947fcb2ed62c2e5a22"
+    ],
+    "template": [
+      "template.pptx",
+      "cbeed83fd6cd7318f4fd341767cfa6958ac57f33"
+    ]
+  },
+  "ppt-mckinsey-ghost-deck": {
+    "cover": [
+      "pages/01-cover.webp",
+      "b2941275cbbbf875390d0e2466e66b8f80f7d64e"
+    ],
+    "template": [
+      "template.pptx",
+      "b2a46dc7a435273b267ffd95cac83c372521c46c"
+    ]
+  },
+  "ppt-mcst-k-culture": {
+    "cover": [
+      "pages/01-cover.webp",
+      "fdccd21864911faeb27d1d34ebc3af148ea7cd80"
+    ],
+    "template": [
+      "template.pptx",
+      "e151abe4735b39b8d6f373c6eccd072a084a73a7"
+    ]
+  },
+  "ppt-memphis-retro-90s": {
+    "cover": [
+      "pages/01-cover.webp",
+      "2e8bac7d4af4905086f9cde06a459fabacd7a31e"
+    ],
+    "template": [
+      "template.pptx",
+      "758645f6a48155fb63ccc10d90cde0ec74585aae"
+    ]
+  },
+  "ppt-minimal-mono-note": {
+    "cover": [
+      "pages/01-cover.webp",
+      "401dc3beba54a9b435aebd6932637d5de719a130"
+    ],
+    "template": [
+      "template.pptx",
+      "9178401ee5411baac7d01fd8c501635ad0b8cd52"
+    ]
+  },
+  "ppt-moef-fiscal-blue": {
+    "cover": [
+      "pages/01-cover.webp",
+      "76e098de7dbb91a96ee4bdeb004951492b0a70bd"
+    ],
+    "template": [
+      "template.pptx",
+      "afc238b3e849566eb0405326c60acc6969020023"
+    ]
+  },
+  "ppt-monochrome-infrastructure-deck": {
+    "cover": [
+      "pages/01-cover.webp",
+      "1e329842cb77da6a2b1d2965fbec01330546eedd"
+    ],
+    "template": [
+      "template.pptx",
+      "ef4cfda6f5065d592839fcf85e0b458e54acbcdc"
+    ]
+  },
+  "ppt-monochrome-risk": {
+    "cover": [
+      "pages/01-cover.webp",
+      "781495741e2de8cae79ba09a6107b64d769fe720"
+    ],
+    "template": [
+      "template.pptx",
+      "656b9e365d33de921c2da263380ccbab706fdc7c"
+    ]
+  },
+  "ppt-motie-slogan-infographic": {
+    "cover": [
+      "pages/01-cover.webp",
+      "e8071712d9f3897e10aec01031998218c4764f51"
+    ],
+    "template": [
+      "template.pptx",
+      "97d2b045309eaf6f337dd6db2b8887832fd00093"
+    ]
+  },
+  "ppt-msit-ai-three-powers": {
+    "cover": [
+      "pages/01-cover.webp",
+      "7bbe0efbf890ca2b88610e7be329dfc741a95906"
+    ],
+    "template": [
+      "template.pptx",
+      "485823e02735f32900b9d2680eeefd7b7df4957d"
+    ]
+  },
+  "ppt-naver-integrated-report-award": {
+    "cover": [
+      "pages/01-cover.webp",
+      "2dc0772609ad47e487ff96cb116b36382b92cef8"
+    ],
+    "template": [
+      "template.pptx",
+      "7a475b5805c91ffff95a9498db859811b2bc4d87"
+    ]
+  },
+  "ppt-neo-brutalism": {
+    "cover": [
+      "pages/01-cover.webp",
+      "1d0f82a790e2dc1a18627ad36596f2a84711d300"
+    ],
+    "template": [
+      "template.pptx",
+      "57db0edb7a7b3de4705e931b76ee8553eb813082"
+    ]
+  },
+  "ppt-pattern-bold-poster-keynote": {
+    "cover": [
+      "pages/01-cover.webp",
+      "4d2d2d0bf366c7f99b30cb15448d607893151525"
+    ],
+    "template": [
+      "template.pptx",
+      "7dd6818c0e7e5ddeb61e53d621a3bd7fdc9e93b8"
+    ]
+  },
+  "ppt-precision-fintech-deck": {
+    "cover": [
+      "pages/01-cover.webp",
+      "eb4ad31bca32c93a1c6c44ace2319e9d842ab467"
+    ],
+    "template": [
+      "template.pptx",
+      "9d96ef0ff3b9719b86c079466d6eeeafd7e08282"
+    ]
+  },
+  "ppt-print-first-newspaper": {
+    "cover": [
+      "pages/01-front-page.webp",
+      "c992f00c30f3ea7edb7d1748eecb5d4346d7c8ef"
+    ],
+    "template": [
+      "template.pptx",
+      "68e9b8d98a1cd1888df9c894bb0b0d82401646c0"
+    ]
+  },
+  "ppt-prismatic-dark-deck": {
+    "cover": [
+      "pages/01-cover-dispersion-fan.webp",
+      "0377c84afadf6199ac77320eaa0f0960c4ec53cf"
+    ],
+    "template": [
+      "template.pptx",
+      "8aad29580538220904a3311eb3fac9e77b3eab5c"
+    ]
+  },
+  "ppt-samsung-ir-restrained": {
+    "cover": [
+      "pages/01-cover.webp",
+      "a1f8c23c577cf7f884776066e6aac5f59fc70cff"
+    ],
+    "template": [
+      "template.pptx",
+      "b3035245952e91a14f350cc5165da156af8d536d"
+    ]
+  },
+  "ppt-skt-interactive-ai-pyramid": {
+    "cover": [
+      "pages/01-cover.webp",
+      "e24664980ec29fef3ae2bcb39e1fb612c95bdb26"
+    ],
+    "template": [
+      "template.pptx",
+      "ebd12c3fff7cad99637473d1101915493c865705"
+    ]
+  },
+  "ppt-soft-pastel-system-deck": {
+    "cover": [
+      "pages/01-cover.webp",
+      "7eb6140419c41ed1f95ca8df5161c8bb0ea0d4d4"
+    ],
+    "template": [
+      "template.pptx",
+      "f5ef12a80de0c667f989652d48da694a06769937"
+    ]
+  },
+  "ppt-startup-pitch-colorful": {
+    "cover": [
+      "pages/01-cover.webp",
+      "f01551ecb0371d52c3ed75122ebb885ed5378ea8"
+    ],
+    "template": [
+      "template.pptx",
+      "b1d285e7ce3ceb8325674717ec3adcf1085830bd"
+    ]
+  },
+  "ppt-strategy-navy-deck": {
+    "cover": [
+      "pages/01-cover.webp",
+      "f83fb6c54a76b30ce2e19e56ffc66e6d60311d03"
+    ],
+    "template": [
+      "template.pptx",
+      "fe9f712264a861f6c625c8fb9f144ed1b0f5b2e6"
+    ]
+  },
+  "ppt-swiss-editorial-bold": {
+    "cover": [
+      "pages/01-cover.webp",
+      "32946d1f644e15e3ff9811c0e002af1dedc52b40"
+    ],
+    "template": [
+      "template.pptx",
+      "4a717128febad6e5a1273acd9b17c381a1abdc28"
+    ]
+  },
+  "ppt-unikorea-peace-coexistence": {
+    "cover": [
+      "pages/01-cover.webp",
+      "55ca208757cce8df045bd4f43d8890f7effd12a5"
+    ],
+    "template": [
+      "template.pptx",
+      "6e4b9dd92e112f6e9b82b9b9d651999c17416572"
+    ]
+  },
+  "ppt-vivid-gradient-future": {
+    "cover": [
+      "pages/01-cover.webp",
+      "214070612d0a05f93e9cd708a49e5ba24ce97e40"
+    ],
+    "template": [
+      "template.pptx",
+      "019f4885b15baeea989cdb99e63f77c2a051bbee"
+    ]
+  },
+  "ppt-vivid-gradient-infographic-deck": {
+    "cover": [
+      "pages/01-cover.webp",
+      "a3f519bf19b05a234a021d4fbe13ad170c148064"
+    ],
+    "template": [
+      "template.pptx",
+      "873286e5a96cd77b1e5a503aa2b85ca9a21b69f2"
+    ]
+  },
+  "ppt-warm-hospitality-deck": {
+    "cover": [
+      "pages/01-cover.webp",
+      "6073084eb29445741732f4dd2cb598a0d0f42b3d"
+    ],
+    "template": [
+      "template.pptx",
+      "1b37f87a9e7b29c11b42681267ed4dc136ba1433"
+    ]
+  },
+  "ppt-warm-minimal-diagram-deck": {
+    "cover": [
+      "pages/01-cover.webp",
+      "eba16b45e61c4c873ae4df631870cc27721b4169"
+    ],
+    "template": [
+      "template.pptx",
+      "ea65690396663ae196813ca410afe2d287b994cc"
+    ]
+  }
+}

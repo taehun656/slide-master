@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="768" viewBox="0 0 1024 768" data-pptx-master="exec-report-master" data-pptx-master-name="Executive Report" data-pptx-layout="02_toc" data-pptx-layout-name="Contents">
+
+
+  <rect id="master-bg" width="1024" height="768" fill="#FFFFFF" data-pptx-layer="master" data-pptx-editable="false"/>
+  <line id="layout-toc-rule-1" x1="50" y1="252" x2="968" y2="252" stroke="#C4C4CD" stroke-width="0.66" data-pptx-layer="layout" data-pptx-editable="false"/>
+  <line id="layout-toc-rule-2" x1="50" y1="307" x2="968" y2="307" stroke="#C4C4CD" stroke-width="0.66" data-pptx-layer="layout" data-pptx-editable="false"/>
+  <line id="layout-toc-rule-3" x1="50" y1="362" x2="968" y2="362" stroke="#C4C4CD" stroke-width="0.66" data-pptx-layer="layout" data-pptx-editable="false"/>
+  <line id="layout-toc-rule-4" x1="50" y1="417" x2="968" y2="417" stroke="#C4C4CD" stroke-width="0.66" data-pptx-layer="layout" data-pptx-editable="false"/>
+  <line id="layout-toc-rule-5" x1="50" y1="472" x2="968" y2="472" stroke="#C4C4CD" stroke-width="0.66" data-pptx-layer="layout" data-pptx-editable="false"/>
+  <line id="layout-toc-rule-6" x1="50" y1="527" x2="968" y2="527" stroke="#C4C4CD" stroke-width="0.66" data-pptx-layer="layout" data-pptx-editable="false"/>
+  <line id="layout-footer-rule" x1="50" y1="734" x2="968" y2="734" stroke="#C4C4CD" stroke-width="0.66" data-pptx-layer="layout" data-pptx-editable="false"/>
+
+  <g id="title-slot" data-pptx-placeholder="title" data-pptx-placeholder-bounds="98.5 88.04 869.5 25.96">
+    <text id="title-carrier" x="98.5" y="108.1" font-family="'A2Z 6 SemiBold', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="23.6" fill="#2E2E38" data-pptx-placeholder-carrier="true">{{PAGE_TITLE}}</text>
+  </g>
+
+  <g id="toc-row-1">
+    <text x="50" y="228" font-family="'A2Z 6 SemiBold', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="15.8" fill="#2E2E38">1</text>
+    <text x="118.3" y="228" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="15.8" fill="#2E2E38">{{TOC_ITEM_1_TITLE}}</text>
+    <text x="968" y="228" text-anchor="end" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="13.1" fill="#747480">{{TOC_ITEM_1_PAGE}}</text>
+  </g>
+  <g id="toc-row-2">
+    <text x="50" y="283" font-family="'A2Z 6 SemiBold', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="15.8" fill="#2E2E38">2</text>
+    <text x="118.3" y="283" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="15.8" fill="#2E2E38">{{TOC_ITEM_2_TITLE}}</text>
+    <text x="968" y="283" text-anchor="end" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="13.1" fill="#747480">{{TOC_ITEM_2_PAGE}}</text>
+  </g>
+  <g id="toc-row-3">
+    <text x="50" y="338" font-family="'A2Z 6 SemiBold', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="15.8" fill="#2E2E38">3</text>
+    <text x="118.3" y="338" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="15.8" fill="#2E2E38">{{TOC_ITEM_3_TITLE}}</text>
+    <text x="968" y="338" text-anchor="end" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="13.1" fill="#747480">{{TOC_ITEM_3_PAGE}}</text>
+  </g>
+  <g id="toc-row-4">
+    <text x="50" y="393" font-family="'A2Z 6 SemiBold', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="15.8" fill="#2E2E38">4</text>
+    <text x="118.3" y="393" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="15.8" fill="#2E2E38">{{TOC_ITEM_4_TITLE}}</text>
+    <text x="968" y="393" text-anchor="end" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="13.1" fill="#747480">{{TOC_ITEM_4_PAGE}}</text>
+  </g>
+  <g id="toc-row-5">
+    <text x="50" y="448" font-family="'A2Z 6 SemiBold', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="15.8" fill="#2E2E38">5</text>
+    <text x="118.3" y="448" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="15.8" fill="#2E2E38">{{TOC_ITEM_5_TITLE}}</text>
+    <text x="968" y="448" text-anchor="end" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="13.1" fill="#747480">{{TOC_ITEM_5_PAGE}}</text>
+  </g>
+  <g id="toc-row-6">
+    <text x="50" y="503" font-family="'A2Z 6 SemiBold', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="15.8" fill="#2E2E38">6</text>
+    <text x="118.3" y="503" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="15.8" fill="#2E2E38">{{TOC_ITEM_6_TITLE}}</text>
+    <text x="968" y="503" text-anchor="end" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="13.1" fill="#747480">{{TOC_ITEM_6_PAGE}}</text>
+  </g>
+
+  <g id="footer-meta">
+    <text x="50" y="747" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="8.4" fill="#747480">{{DOC_TITLE}}</text>
+    <text x="512" y="747" text-anchor="middle" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="8.4" fill="#747480">{{CLASSIFICATION}}</text>
+  </g>
+
+  <g id="page-number-slot" data-pptx-placeholder="slide-number" data-pptx-placeholder-idx="9" data-pptx-placeholder-bounds="880 739.3 88 14">
+    <text id="page-number-carrier" x="968" y="747" text-anchor="end" font-family="'A2Z 4 Regular', A2Z, 'KoPubWorld Dotum', 'Malgun Gothic', sans-serif" font-size="8.4" fill="#747480" data-pptx-placeholder-carrier="true">{{PAGE_NUM}}</text>
+  </g>
+</svg>

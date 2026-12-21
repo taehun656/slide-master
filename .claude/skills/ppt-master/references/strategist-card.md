@@ -27,6 +27,7 @@ Always-read Strategist role card for main-route Step 4 (both lanes): the hard ru
 
 | Trigger | Read |
 |---|---|
+| Design pack named or selected in the gallery | [Routing](../workflows/routing.md#gallery) first, then `strategist.md` §d, §e and §g for P2 |
 | Step 3 loaded a deck/layout template, or a deck was picked on the template card | `strategist.md` §1 (template card), §d "Template adherence confirmation", §6.2 structured bullets (`pptx_masters` … `page_layouts`) |
 | User or source gives a custom mode / custom style, or a user-authored outline | `strategist.md` §d Layer 1 / Layer 2 "Source" lists |
 | No user / template color and no fitting brand | `strategist.md` §e + §3 Color Knowledge Base |

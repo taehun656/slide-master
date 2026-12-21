@@ -4,6 +4,8 @@ description: Execution-session entry — resume PPT execution in a fresh chat af
 
 # Resume Execute Workflow
 
+> For `visual_style: pack:<slug>`, substitute `references/visual-styles/design-pack.md` and `references/design-packs/<slug>/spec.md` for the preset style file.
+
 > Standalone execution-session entry. Run when the planning session (SKILL.md Step 1–5) completed in a previous chat and the user wants to continue with SVG generation + export. Loads project state from disk and runs Step 6 + Step 7 in a clean session.
 
 This workflow is **independent**: it owns the execution session starting from a fresh chat — no upstream conversation context required. By isolating SVG generation in its own session, the model gains 20–40K context headroom by not carrying the planning session's Strategist confirmation dialogue, image search/fetch results, or Strategist references.

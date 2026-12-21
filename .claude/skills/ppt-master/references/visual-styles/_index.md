@@ -12,7 +12,7 @@ A **visual style** is how the deck **looks** — shape language, decoration dens
 
 Each style has its own file with: shape & decoration, typography character, color-usage discipline (no HEX), texture / elevation, and the paired image-rendering. **Read only the file for the style you lock** — never glob the directory. The catalog mirrors [`image-renderings`](../image-renderings/_index.md): each style's "Paired rendering" names the illustration family that shares its aesthetic.
 
-> The **`visual_style` value is only ever a first-column `id`** (`swiss-minimal`, `editorial`, …). The "Paired rendering" column lists **§h image-rendering** names (`flat`, `minimalist-swiss`, `digital-dashboard`, …) — never lock one of those as the `visual_style`; they belong to confirmation h.
+> The **`visual_style` value is a first-column `id`** (`swiss-minimal`, `editorial`, …), with one compound form available only on the **P2 pack-as-style** route: **`pack:<slug>`** (e.g. `pack:ppt-altezza-ultramodern-keynote`), which locks one of the vendored PPT design packs and is resolved through [`design-pack.md`](./design-pack.md) plus that pack's `references/design-packs/<slug>/spec.md`. The "Paired rendering" column lists **§h image-rendering** names (`flat`, `minimalist-swiss`, `digital-dashboard`, …) — never lock one of those as the `visual_style`; they belong to confirmation h.
 >
 > The **`Illus.`** column is each style's spot-illustration propensity — `core` (illustration is intrinsic to the look), `supportive` (use where it lifts, restrained), or `sparse` (the style's lead visual competes; default off). It sets the **default lean** only, for when the user gives no steer: an explicit user request to use / skip illustrations overrides it either way, and `image_usage: none` always writes no illustration rows. Full per-style rule in each file's §6.
 
@@ -58,6 +58,7 @@ Each style has its own file with: shape & decoration, typography character, colo
 | Visual style | Character | Best for | Paired rendering | Illus. |
 |---|---|---|---|---|
 | [`pixel-art`](./pixel-art.md) | Strict pixel grid, blocky forms, limited palette, flat | Gaming, retro-tech, nostalgic, game-flavored | `pixel-art` | core |
+| [`design-pack`](./design-pack.md) | Adapter: adopts the identity, grid, and prohibitions of one vendored design pack, chosen as `pack:<slug>` | User picked a design pack | by pack character | sparse |
 
 ---
 

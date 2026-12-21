@@ -449,6 +449,18 @@
           "desc_en": "Strict pixel grid, blocky shapes, limited colors, and flat treatment.",
           "desc_ja": "厳密なピクセルグリッド、ブロック状の形状、限られた色数、フラットな表現。",
           "desc_ko": "엄격한 픽셀 그리드, 블록형 형태, 제한된 색, 플랫한 표현."
+        },
+        {
+          "id": "design-pack",
+          "label": "design-pack",
+          "label_zh": "设计包",
+          "label_en": "design-pack",
+          "label_ja": "デザインパック",
+          "label_ko": "디자인 팩",
+          "desc_zh": "适配器：采用所选设计包的识别度、网格与禁用规则，以 pack:<slug> 锁定。",
+          "desc_en": "Adapter: adopts the identity, grid, and prohibitions of one vendored design pack, locked as pack:<slug>.",
+          "desc_ja": "アダプター：選択したデザインパックのアイデンティティ、グリッド、禁止事項を採用し、pack:<slug> として固定します。",
+          "desc_ko": "어댑터: 선택한 디자인 팩의 아이덴티티, 그리드, 금지 규칙을 따르며 pack:<slug>로 고정됩니다."
         }
       ]
     }
@@ -697,6 +709,20 @@
       "desc_en": "No preset template — every page is designed fresh from the confirmed style.",
       "desc_ja": "プリセットテンプレートを使わず、確認済みスタイルで全ページを新規デザインします。",
       "desc_ko": "프리셋 템플릿 없이 확정된 스타일로 전 페이지를 새로 디자인합니다."
+    }
+  ],
+  "design_packs": [
+    {
+      "id": "free",
+      "label": "No design pack",
+      "label_zh": "不使用设计包",
+      "label_en": "No design pack",
+      "label_ja": "デザインパックなし",
+      "label_ko": "디자인 팩 없음",
+      "desc_zh": "不套用设计包，沿用上方确认的视觉风格。",
+      "desc_en": "No design pack — the visual style confirmed above applies as-is.",
+      "desc_ja": "デザインパックを使わず、上で確認したビジュアルスタイルをそのまま適用します。",
+      "desc_ko": "디자인 팩을 쓰지 않고 위에서 확정한 비주얼 스타일을 그대로 적용합니다."
     }
   ],
   "delivery_purpose": [

@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="768" viewBox="0 0 1024 768" data-pptx-master="halifax-mmr-master" data-pptx-master-name="Halifax MMR" data-pptx-layout="03g_content_diagram" data-pptx-layout-name="Content · Ownership Diagram">
+
+
+  <rect id="master-bg" width="1024" height="768" fill="#FFFFFF" data-pptx-layer="master" data-pptx-editable="false"/>
+
+  <g id="title-slot" data-pptx-placeholder="title" data-pptx-placeholder-bounds="51 41.4 604.6 60.4">
+    <text id="title-carrier" x="51" y="96.5" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="21.5" font-weight="700" fill="#004165" data-pptx-placeholder-carrier="true">{{PAGE_TITLE}}</text>
+  </g>
+
+  <g id="diagram-slot" data-pptx-placeholder="object" data-pptx-placeholder-idx="10" data-pptx-placeholder-binding="proxy" data-pptx-placeholder-bounds="51 210 500 500">
+
+    <rect x="195.84" y="459.73" width="316.16" height="114.56" fill="#FEFBFB" stroke="#C82121" stroke-width="1.4" stroke-dasharray="6 4"/>
+    <text x="434.24" y="449.41" text-anchor="middle" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="14" font-weight="700" fill="#C00000" text-decoration="underline">Example group</text>
+    <path d="M 170.08 366.83 L 170.08 420.27 L 276.64 420.27 L 276.64 473.6" fill="none" stroke="#000000" stroke-width="0.75"/>
+    <path d="M 383.31 366.83 L 383.31 420.27 L 276.64 420.27" fill="none" stroke="#000000" stroke-width="0.75"/>
+    <path d="M 276.64 533.23 L 276.64 586.67 L 170.08 586.67 L 170.08 640.11" fill="none" stroke="#000000" stroke-width="0.75"/>
+    <path d="M 276.64 586.67 L 383.31 586.67 L 383.31 640.11" fill="none" stroke="#000000" stroke-width="0.75"/>
+    <path d="M 108.85 533.23 L 108.85 640.11" fill="none" stroke="#000000" stroke-width="0.75"/>
+    <path d="M 453.39 533.23 L 453.39 613.33 L 428.8 613.33 L 428.8 640.11" fill="none" stroke="#000000" stroke-width="0.75"/>
+    <rect x="103.68" y="307.2" width="132.8" height="59.63" rx="6" fill="#007AC9"/>
+    <text x="170.08" y="341.41" text-anchor="middle" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">가상펀드 A</text>
+    <rect x="316.91" y="307.2" width="132.8" height="59.63" rx="6" fill="#6A6B6D"/>
+    <text x="383.31" y="334.01" text-anchor="middle" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">가상투자 B</text>
+    <text x="383.31" y="349.01" text-anchor="middle" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">(SPC)</text>
+    <rect x="210.24" y="473.6" width="132.8" height="59.63" rx="6" fill="#6A6B6D"/>
+    <text x="276.64" y="500.41" text-anchor="middle" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">가상그룹 C</text>
+    <text x="276.64" y="515.41" text-anchor="middle" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">(SPC)</text>
+    <rect x="68.27" y="473.71" width="81.17" height="59.52" rx="6" fill="#3F859E" stroke="#3F859E" stroke-width="1"/>
+    <text x="108.85" y="507.87" text-anchor="middle" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">자기주식</text>
+    <rect x="412.8" y="473.71" width="81.17" height="59.52" rx="6" fill="#3F859E" stroke="#3F859E" stroke-width="1"/>
+    <text x="453.39" y="507.87" text-anchor="middle" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">자기주식</text>
+    <rect x="103.68" y="640.11" width="132.8" height="59.52" rx="6" fill="#004165"/>
+    <text x="170.08" y="674.27" text-anchor="middle" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">가상사 D</text>
+    <rect x="316.91" y="640.11" width="132.8" height="59.52" rx="6" fill="#004165"/>
+    <text x="383.31" y="674.27" text-anchor="middle" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">가상사 E</text>
+    <text x="139.79" y="381.15" text-anchor="middle" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#000000">40%</text>
+    <text x="415.09" y="381.15" text-anchor="middle" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#000000">60%</text>
+    <text x="78.56" y="549.79" text-anchor="middle" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#000000">2%</text>
+    <text x="246.35" y="547.76" text-anchor="middle" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#000000">98%</text>
+    <text x="315.47" y="546.76" text-anchor="middle" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#000000">70%</text>
+    <text x="315.47" y="561.76" text-anchor="middle" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#C00000">72%</text>
+    <text x="491.15" y="546.76" text-anchor="middle" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#000000">1%</text>
+    <text x="491.15" y="561.76" text-anchor="middle" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#C00000">1%</text>
+    <circle cx="212.16" cy="473.81" r="8.07" fill="#6A6B6D" stroke="#9A9B9C" stroke-width="2"/>
+    <text x="212.16" y="477.81" text-anchor="middle" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF">A</text>
+    <circle cx="413.33" cy="473.81" r="8.07" fill="#3F859E" stroke="#3F859E" stroke-width="2"/>
+    <text x="413.33" y="477.81" text-anchor="middle" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF">B</text>
+    <text x="51" y="237.23" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="15.5" font-weight="700" fill="#004165">Overview (가상 사례)</text>
+    <line x1="51" y1="237.55" x2="502.08" y2="237.55" stroke="#004165" stroke-width="1"/>
+    <text x="63.04" y="267.23" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="14" font-weight="700" fill="#000000">- 전월 기준</text>
+    <text x="63.04" y="283.23" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="14" font-weight="700" fill="#C00000">- 당월 기준</text>
+    <text x="281.39" y="601.41" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">* 가상 주식 총 100,000주</text>
+  </g>
+
+  <g id="detail-slot" data-pptx-placeholder="object" data-pptx-placeholder-idx="11" data-pptx-placeholder-binding="proxy" data-pptx-placeholder-bounds="520 210 453 380">
+
+    <text x="521.92" y="227.95" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="15.5" font-weight="700" fill="#004165">지분 매입 예시</text>
+    <line x1="520.53" y1="233.07" x2="971.41" y2="233.07" stroke="#004165" stroke-width="1"/>
+    <rect x="520.53" y="256" width="447.36" height="17.6" fill="#D1E6EF"/>
+    <text x="523.73" y="268.6" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#000000">주주</text>
+    <text x="629.17" y="268.6" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#000000">매수일</text>
+    <text x="685.09" y="268.6" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#000000">지분율</text>
+    <text x="741.01" y="268.6" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#000000">주식수</text>
+    <text x="796.93" y="268.6" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#000000">주당단가</text>
+    <text x="852.85" y="268.6" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#000000">매입액</text>
+    <text x="908.77" y="268.6" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#000000">거래전</text>
+    <text x="964.69" y="268.6" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#000000">거래후</text>
+    <text x="523.73" y="286.2" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">A</text>
+    <text x="629.17" y="286.2" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">30.1.1</text>
+    <text x="685.09" y="286.2" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">4%</text>
+    <text x="741.01" y="286.2" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">4,000</text>
+    <text x="796.93" y="286.2" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">10,000</text>
+    <text x="852.85" y="286.2" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">40</text>
+    <text x="908.77" y="286.2" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">60%</text>
+    <text x="964.69" y="286.2" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">64%</text>
+    <line x1="520.53" y1="291.2" x2="967.89" y2="291.2" stroke="#9A9B9C" stroke-width="0.75"/>
+    <text x="523.73" y="303.8" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">B</text>
+    <text x="629.17" y="303.8" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">30.2.1</text>
+    <text x="685.09" y="303.8" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">6%</text>
+    <text x="741.01" y="303.8" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">6,000</text>
+    <text x="796.93" y="303.8" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">10,000</text>
+    <text x="852.85" y="303.8" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">60</text>
+    <text x="908.77" y="303.8" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">64%</text>
+    <text x="964.69" y="303.8" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">70%</text>
+    <line x1="520.53" y1="308.8" x2="967.89" y2="308.8" stroke="#9A9B9C" stroke-width="0.75"/>
+    <text x="523.73" y="321.4" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">C</text>
+    <text x="629.17" y="321.4" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">30.3.1</text>
+    <text x="685.09" y="321.4" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">2%</text>
+    <text x="741.01" y="321.4" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">2,000</text>
+    <text x="796.93" y="321.4" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">10,000</text>
+    <text x="852.85" y="321.4" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">20</text>
+    <text x="908.77" y="321.4" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">70%</text>
+    <text x="964.69" y="321.4" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">72%</text>
+    <line x1="520.53" y1="326.4" x2="967.89" y2="326.4" stroke="#9A9B9C" stroke-width="0.75"/>
+    <text x="520.53" y="571.09" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="15.5" font-weight="700" fill="#004165">Illustrative example</text>
+    <line x1="520.53" y1="576.21" x2="971.41" y2="576.21" stroke="#004165" stroke-width="1"/>
+    <text x="524.53" y="607.07" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">▪ 가상사 E의 지분 변화를 표시한 예시</text>
+    <text x="524.53" y="627.07" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">▪ 전월 말 지분율은 70%</text>
+    <text x="524.53" y="647.07" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">▪ 당월 말 지분율은 72%</text>
+  </g>
+
+  <g id="page-number-slot" data-pptx-placeholder="slide-number" data-pptx-placeholder-idx="9" data-pptx-placeholder-bounds="945 733 28 18">
+    <text id="page-number-carrier" x="973" y="745" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="11.5" fill="#000000" data-pptx-placeholder-carrier="true">{{PAGE_NUM}}</text>
+  </g>
+</svg>

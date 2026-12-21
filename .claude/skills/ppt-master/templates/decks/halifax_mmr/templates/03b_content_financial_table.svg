@@ -1,0 +1,509 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="768" viewBox="0 0 1024 768" data-pptx-master="halifax-mmr-master" data-pptx-master-name="Halifax MMR" data-pptx-layout="03b_content_financial_table" data-pptx-layout-name="Content · Financial Table">
+
+
+  <rect id="master-bg" width="1024" height="768" fill="#FFFFFF" data-pptx-layer="master" data-pptx-editable="false"/>
+
+  <g id="title-slot" data-pptx-placeholder="title" data-pptx-placeholder-bounds="51 41.4 604.6 60.4">
+    <text id="title-carrier" x="51" y="96.5" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="21.5" font-weight="700" fill="#004165" data-pptx-placeholder-carrier="true">{{PAGE_TITLE}}</text>
+  </g>
+
+  <g id="financial-table-slot" data-pptx-placeholder="object" data-pptx-placeholder-idx="10" data-pptx-placeholder-binding="proxy" data-pptx-placeholder-bounds="51 121 908 615.89">
+
+    <rect x="197.35" y="121" width="443.55" height="17.6" fill="#004165"/>
+    <text x="419.12" y="133.6" text-anchor="middle" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#FFFFFF">2030.07</text>
+    <rect x="641.65" y="121" width="317.35" height="17.6" fill="#3F859E"/>
+    <text x="800.32" y="133.6" text-anchor="middle" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#FFFFFF">2030.07 YTD</text>
+    <text x="54.2" y="169.69" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">(단위: 백만원)</text>
+    <text x="257.62" y="160.54" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#000000">'30.07</text>
+    <text x="321.09" y="160.54" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#000000">'30.06</text>
+    <text x="384.56" y="153.64" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#000000">MoM</text>
+    <text x="384.56" y="168.14" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#000000">△ %</text>
+    <text x="448.03" y="160.54" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#000000">Budget</text>
+    <text x="511.5" y="153.64" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#000000">Budget</text>
+    <text x="511.5" y="168.14" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#000000">△ %</text>
+    <text x="574.97" y="160.54" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#000000">'29.07</text>
+    <text x="638.45" y="153.64" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#000000">YoY</text>
+    <text x="638.45" y="168.14" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#000000">△ %</text>
+    <text x="701.92" y="153.64" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#000000">'30.07</text>
+    <text x="701.92" y="168.14" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#000000">YTD</text>
+    <text x="765.39" y="160.54" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#000000">Budget</text>
+    <text x="828.86" y="153.64" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#000000">Budget</text>
+    <text x="828.86" y="168.14" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#000000">△ %</text>
+    <text x="892.33" y="153.64" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#000000">'29.07</text>
+    <text x="892.33" y="168.14" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#000000">YTD</text>
+    <text x="955.8" y="153.64" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#000000">YoY</text>
+    <text x="955.8" y="168.14" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#000000">△ %</text>
+    <line x1="641.65" y1="121" x2="641.65" y2="173.69" stroke="#FFFFFF" stroke-width="0.75"/>
+    <rect x="51" y="173.69" width="908" height="17.6" fill="#D1E6EF"/>
+    <text x="54.2" y="186.29" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#000000">매출액</text>
+    <text x="257.62" y="186.29" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#000000">—</text>
+    <text x="321.09" y="186.29" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#000000">—</text>
+    <text x="384.56" y="186.29" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="448.03" y="186.29" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#000000">—</text>
+    <text x="511.5" y="186.29" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="574.97" y="186.29" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#000000">—</text>
+    <text x="638.45" y="186.29" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="701.92" y="186.29" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#000000">—</text>
+    <text x="765.39" y="186.29" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#000000">—</text>
+    <text x="828.86" y="186.29" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="892.33" y="186.29" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#000000">—</text>
+    <text x="955.8" y="186.29" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <line x1="51" y1="173.69" x2="959" y2="173.69" stroke="#9A9B9C" stroke-width="0.75"/>
+    <line x1="51" y1="191.29" x2="959" y2="191.29" stroke="#9A9B9C" stroke-width="0.75"/>
+    <line x1="641.65" y1="173.69" x2="641.65" y2="191.29" stroke="#FFFFFF" stroke-width="0.75"/>
+    <text x="71.69" y="203.89" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">운송수입</text>
+    <text x="257.62" y="203.89" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="321.09" y="203.89" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="384.56" y="203.89" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="448.03" y="203.89" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="511.5" y="203.89" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="574.97" y="203.89" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="638.45" y="203.89" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="701.92" y="203.89" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="765.39" y="203.89" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="828.86" y="203.89" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="892.33" y="203.89" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="955.8" y="203.89" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <line x1="641.65" y1="191.29" x2="641.65" y2="208.89" stroke="#FFFFFF" stroke-width="0.75"/>
+    <text x="71.69" y="221.49" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">고속</text>
+    <text x="257.62" y="221.49" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="321.09" y="221.49" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="384.56" y="221.49" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="448.03" y="221.49" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="511.5" y="221.49" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="574.97" y="221.49" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="638.45" y="221.49" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="701.92" y="221.49" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="765.39" y="221.49" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="828.86" y="221.49" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="892.33" y="221.49" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="955.8" y="221.49" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <line x1="641.65" y1="208.89" x2="641.65" y2="226.49" stroke="#FFFFFF" stroke-width="0.75"/>
+    <text x="71.69" y="239.09" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">공항</text>
+    <text x="257.62" y="239.09" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="321.09" y="239.09" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="384.56" y="239.09" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="448.03" y="239.09" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="511.5" y="239.09" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="574.97" y="239.09" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="638.45" y="239.09" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">—</text>
+    <text x="701.92" y="239.09" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="765.39" y="239.09" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="828.86" y="239.09" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="892.33" y="239.09" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="955.8" y="239.09" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <line x1="641.65" y1="226.49" x2="641.65" y2="244.09" stroke="#FFFFFF" stroke-width="0.75"/>
+    <text x="71.69" y="256.69" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">시외</text>
+    <text x="257.62" y="256.69" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="321.09" y="256.69" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="384.56" y="256.69" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="448.03" y="256.69" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="511.5" y="256.69" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="574.97" y="256.69" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="638.45" y="256.69" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="701.92" y="256.69" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="765.39" y="256.69" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="828.86" y="256.69" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="892.33" y="256.69" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="955.8" y="256.69" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <line x1="641.65" y1="244.09" x2="641.65" y2="261.69" stroke="#FFFFFF" stroke-width="0.75"/>
+    <text x="71.69" y="274.29" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">국고보조금 수입</text>
+    <text x="257.62" y="274.29" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="321.09" y="274.29" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="384.56" y="274.29" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="448.03" y="274.29" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="511.5" y="274.29" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="574.97" y="274.29" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="638.45" y="274.29" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">—</text>
+    <text x="701.92" y="274.29" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="765.39" y="274.29" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="828.86" y="274.29" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="892.33" y="274.29" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="955.8" y="274.29" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <line x1="641.65" y1="261.69" x2="641.65" y2="279.29" stroke="#FFFFFF" stroke-width="0.75"/>
+    <text x="71.69" y="291.89" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">기타</text>
+    <text x="257.62" y="291.89" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="321.09" y="291.89" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="384.56" y="291.89" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="448.03" y="291.89" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="511.5" y="291.89" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="574.97" y="291.89" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="638.45" y="291.89" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="701.92" y="291.89" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="765.39" y="291.89" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="828.86" y="291.89" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="892.33" y="291.89" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="955.8" y="291.89" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <line x1="641.65" y1="279.29" x2="641.65" y2="296.89" stroke="#FFFFFF" stroke-width="0.75"/>
+    <text x="71.69" y="309.49" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">터미널 운영 수입</text>
+    <text x="257.62" y="309.49" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="321.09" y="309.49" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="384.56" y="309.49" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="448.03" y="309.49" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="511.5" y="309.49" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="574.97" y="309.49" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="638.45" y="309.49" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="701.92" y="309.49" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="765.39" y="309.49" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="828.86" y="309.49" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="892.33" y="309.49" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="955.8" y="309.49" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <line x1="641.65" y1="296.89" x2="641.65" y2="314.49" stroke="#FFFFFF" stroke-width="0.75"/>
+    <text x="71.69" y="327.09" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">주유소 수입</text>
+    <text x="257.62" y="327.09" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="321.09" y="327.09" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="384.56" y="327.09" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="448.03" y="327.09" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="511.5" y="327.09" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="574.97" y="327.09" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="638.45" y="327.09" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="701.92" y="327.09" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="765.39" y="327.09" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="828.86" y="327.09" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="892.33" y="327.09" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="955.8" y="327.09" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <line x1="641.65" y1="314.49" x2="641.65" y2="332.09" stroke="#FFFFFF" stroke-width="0.75"/>
+    <text x="71.69" y="344.69" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">정비 수입</text>
+    <text x="257.62" y="344.69" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="321.09" y="344.69" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="384.56" y="344.69" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="448.03" y="344.69" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="511.5" y="344.69" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="574.97" y="344.69" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="638.45" y="344.69" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="701.92" y="344.69" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="765.39" y="344.69" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="828.86" y="344.69" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="892.33" y="344.69" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="955.8" y="344.69" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <line x1="641.65" y1="332.09" x2="641.65" y2="349.69" stroke="#FFFFFF" stroke-width="0.75"/>
+    <text x="71.69" y="362.29" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">용역수수료</text>
+    <text x="257.62" y="362.29" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="321.09" y="362.29" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="384.56" y="362.29" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="448.03" y="362.29" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="511.5" y="362.29" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">—</text>
+    <text x="574.97" y="362.29" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="638.45" y="362.29" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">—</text>
+    <text x="701.92" y="362.29" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="765.39" y="362.29" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="828.86" y="362.29" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">—</text>
+    <text x="892.33" y="362.29" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="955.8" y="362.29" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">—</text>
+    <line x1="641.65" y1="349.69" x2="641.65" y2="367.29" stroke="#FFFFFF" stroke-width="0.75"/>
+    <text x="71.69" y="379.89" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">광고 수입</text>
+    <text x="257.62" y="379.89" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="321.09" y="379.89" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="384.56" y="379.89" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="448.03" y="379.89" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="511.5" y="379.89" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="574.97" y="379.89" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="638.45" y="379.89" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="701.92" y="379.89" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="765.39" y="379.89" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="828.86" y="379.89" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="892.33" y="379.89" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="955.8" y="379.89" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <line x1="641.65" y1="367.29" x2="641.65" y2="384.89" stroke="#FFFFFF" stroke-width="0.75"/>
+    <rect x="51" y="384.89" width="908" height="17.6" fill="#EBEBEB"/>
+    <text x="54.2" y="397.49" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#000000">매출원가</text>
+    <text x="257.62" y="397.49" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#000000">—</text>
+    <text x="321.09" y="397.49" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#000000">—</text>
+    <text x="384.56" y="397.49" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="448.03" y="397.49" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#000000">—</text>
+    <text x="511.5" y="397.49" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="574.97" y="397.49" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#000000">—</text>
+    <text x="638.45" y="397.49" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="701.92" y="397.49" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#000000">—</text>
+    <text x="765.39" y="397.49" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#000000">—</text>
+    <text x="828.86" y="397.49" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="892.33" y="397.49" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#000000">—</text>
+    <text x="955.8" y="397.49" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <line x1="51" y1="384.89" x2="959" y2="384.89" stroke="#9A9B9C" stroke-width="0.75"/>
+    <line x1="51" y1="402.49" x2="959" y2="402.49" stroke="#9A9B9C" stroke-width="0.75"/>
+    <line x1="641.65" y1="384.89" x2="641.65" y2="402.49" stroke="#FFFFFF" stroke-width="0.75"/>
+    <text x="71.69" y="415.09" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">변동비</text>
+    <text x="257.62" y="415.09" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="321.09" y="415.09" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="384.56" y="415.09" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="448.03" y="415.09" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="511.5" y="415.09" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="574.97" y="415.09" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="638.45" y="415.09" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="701.92" y="415.09" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="765.39" y="415.09" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="828.86" y="415.09" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="892.33" y="415.09" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="955.8" y="415.09" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <line x1="641.65" y1="402.49" x2="641.65" y2="420.09" stroke="#FFFFFF" stroke-width="0.75"/>
+    <text x="71.69" y="432.69" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">유류비</text>
+    <text x="257.62" y="432.69" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="321.09" y="432.69" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="384.56" y="432.69" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="448.03" y="432.69" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="511.5" y="432.69" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="574.97" y="432.69" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="638.45" y="432.69" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="701.92" y="432.69" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="765.39" y="432.69" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="828.86" y="432.69" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="892.33" y="432.69" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="955.8" y="432.69" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <line x1="641.65" y1="420.09" x2="641.65" y2="437.69" stroke="#FFFFFF" stroke-width="0.75"/>
+    <text x="71.69" y="450.29" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">매표수수료</text>
+    <text x="257.62" y="450.29" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="321.09" y="450.29" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="384.56" y="450.29" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="448.03" y="450.29" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="511.5" y="450.29" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="574.97" y="450.29" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="638.45" y="450.29" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="701.92" y="450.29" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="765.39" y="450.29" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="828.86" y="450.29" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="892.33" y="450.29" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="955.8" y="450.29" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <line x1="641.65" y1="437.69" x2="641.65" y2="455.29" stroke="#FFFFFF" stroke-width="0.75"/>
+    <text x="71.69" y="467.89" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">통행료</text>
+    <text x="257.62" y="467.89" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="321.09" y="467.89" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="384.56" y="467.89" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">—</text>
+    <text x="448.03" y="467.89" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="511.5" y="467.89" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="574.97" y="467.89" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="638.45" y="467.89" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="701.92" y="467.89" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="765.39" y="467.89" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="828.86" y="467.89" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="892.33" y="467.89" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="955.8" y="467.89" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <line x1="641.65" y1="455.29" x2="641.65" y2="472.89" stroke="#FFFFFF" stroke-width="0.75"/>
+    <text x="71.69" y="485.49" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">고정비</text>
+    <text x="257.62" y="485.49" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="321.09" y="485.49" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="384.56" y="485.49" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="448.03" y="485.49" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="511.5" y="485.49" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="574.97" y="485.49" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="638.45" y="485.49" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="701.92" y="485.49" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="765.39" y="485.49" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="828.86" y="485.49" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="892.33" y="485.49" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="955.8" y="485.49" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <line x1="641.65" y1="472.89" x2="641.65" y2="490.49" stroke="#FFFFFF" stroke-width="0.75"/>
+    <text x="71.69" y="503.09" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">인건비</text>
+    <text x="257.62" y="503.09" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="321.09" y="503.09" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="384.56" y="503.09" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="448.03" y="503.09" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="511.5" y="503.09" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="574.97" y="503.09" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="638.45" y="503.09" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="701.92" y="503.09" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="765.39" y="503.09" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="828.86" y="503.09" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="892.33" y="503.09" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="955.8" y="503.09" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <line x1="641.65" y1="490.49" x2="641.65" y2="508.09" stroke="#FFFFFF" stroke-width="0.75"/>
+    <text x="71.69" y="520.69" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">D&amp;A</text>
+    <text x="257.62" y="520.69" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="321.09" y="520.69" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="384.56" y="520.69" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="448.03" y="520.69" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="511.5" y="520.69" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="574.97" y="520.69" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="638.45" y="520.69" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="701.92" y="520.69" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="765.39" y="520.69" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="828.86" y="520.69" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="892.33" y="520.69" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="955.8" y="520.69" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <line x1="641.65" y1="508.09" x2="641.65" y2="525.69" stroke="#FFFFFF" stroke-width="0.75"/>
+    <text x="71.69" y="538.29" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">수리 및 부품비</text>
+    <text x="257.62" y="538.29" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="321.09" y="538.29" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="384.56" y="538.29" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="448.03" y="538.29" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="511.5" y="538.29" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="574.97" y="538.29" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="638.45" y="538.29" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="701.92" y="538.29" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="765.39" y="538.29" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="828.86" y="538.29" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="892.33" y="538.29" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="955.8" y="538.29" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <line x1="641.65" y1="525.69" x2="641.65" y2="543.29" stroke="#FFFFFF" stroke-width="0.75"/>
+    <text x="71.69" y="555.89" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">기타</text>
+    <text x="257.62" y="555.89" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="321.09" y="555.89" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="384.56" y="555.89" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="448.03" y="555.89" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="511.5" y="555.89" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="574.97" y="555.89" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="638.45" y="555.89" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="701.92" y="555.89" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="765.39" y="555.89" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="828.86" y="555.89" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="892.33" y="555.89" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="955.8" y="555.89" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <line x1="641.65" y1="543.29" x2="641.65" y2="560.89" stroke="#FFFFFF" stroke-width="0.75"/>
+    <rect x="51" y="560.89" width="908" height="17.6" fill="#D1E6EF"/>
+    <text x="54.2" y="573.49" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#000000">매출총이익</text>
+    <text x="257.62" y="573.49" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#000000">—</text>
+    <text x="321.09" y="573.49" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#000000">—</text>
+    <text x="384.56" y="573.49" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="448.03" y="573.49" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#000000">—</text>
+    <text x="511.5" y="573.49" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="574.97" y="573.49" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#000000">—</text>
+    <text x="638.45" y="573.49" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="701.92" y="573.49" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#000000">—</text>
+    <text x="765.39" y="573.49" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#000000">—</text>
+    <text x="828.86" y="573.49" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="892.33" y="573.49" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#000000">—</text>
+    <text x="955.8" y="573.49" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <line x1="51" y1="560.89" x2="959" y2="560.89" stroke="#9A9B9C" stroke-width="0.75"/>
+    <line x1="51" y1="578.49" x2="959" y2="578.49" stroke="#9A9B9C" stroke-width="0.75"/>
+    <line x1="641.65" y1="560.89" x2="641.65" y2="578.49" stroke="#FFFFFF" stroke-width="0.75"/>
+    <text x="71.69" y="591.09" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">% margin</text>
+    <text x="257.62" y="591.09" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="321.09" y="591.09" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="384.56" y="591.09" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="448.03" y="591.09" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="511.5" y="591.09" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="574.97" y="591.09" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="638.45" y="591.09" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="701.92" y="591.09" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="765.39" y="591.09" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="828.86" y="591.09" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="892.33" y="591.09" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="955.8" y="591.09" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <line x1="641.65" y1="578.49" x2="641.65" y2="596.09" stroke="#FFFFFF" stroke-width="0.75"/>
+    <rect x="51" y="596.09" width="908" height="17.6" fill="#EBEBEB"/>
+    <text x="54.2" y="608.69" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#000000">판매비와관리비</text>
+    <text x="257.62" y="608.69" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#000000">—</text>
+    <text x="321.09" y="608.69" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#000000">—</text>
+    <text x="384.56" y="608.69" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="448.03" y="608.69" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#000000">—</text>
+    <text x="511.5" y="608.69" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="574.97" y="608.69" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#000000">—</text>
+    <text x="638.45" y="608.69" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="701.92" y="608.69" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#000000">—</text>
+    <text x="765.39" y="608.69" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#000000">—</text>
+    <text x="828.86" y="608.69" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="892.33" y="608.69" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#000000">—</text>
+    <text x="955.8" y="608.69" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <line x1="51" y1="596.09" x2="959" y2="596.09" stroke="#9A9B9C" stroke-width="0.75"/>
+    <line x1="51" y1="613.69" x2="959" y2="613.69" stroke="#9A9B9C" stroke-width="0.75"/>
+    <line x1="641.65" y1="596.09" x2="641.65" y2="613.69" stroke="#FFFFFF" stroke-width="0.75"/>
+    <text x="71.69" y="626.29" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">인건비</text>
+    <text x="257.62" y="626.29" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="321.09" y="626.29" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="384.56" y="626.29" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="448.03" y="626.29" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="511.5" y="626.29" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="574.97" y="626.29" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="638.45" y="626.29" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="701.92" y="626.29" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="765.39" y="626.29" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="828.86" y="626.29" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="892.33" y="626.29" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="955.8" y="626.29" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <line x1="641.65" y1="613.69" x2="641.65" y2="631.29" stroke="#FFFFFF" stroke-width="0.75"/>
+    <text x="71.69" y="643.89" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">D&amp;A</text>
+    <text x="257.62" y="643.89" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="321.09" y="643.89" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="384.56" y="643.89" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">—</text>
+    <text x="448.03" y="643.89" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="511.5" y="643.89" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="574.97" y="643.89" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="638.45" y="643.89" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="701.92" y="643.89" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="765.39" y="643.89" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="828.86" y="643.89" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="892.33" y="643.89" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="955.8" y="643.89" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <line x1="641.65" y1="631.29" x2="641.65" y2="648.89" stroke="#FFFFFF" stroke-width="0.75"/>
+    <text x="71.69" y="661.49" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">기타</text>
+    <text x="257.62" y="661.49" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="321.09" y="661.49" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="384.56" y="661.49" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="448.03" y="661.49" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="511.5" y="661.49" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="574.97" y="661.49" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="638.45" y="661.49" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="701.92" y="661.49" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="765.39" y="661.49" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="828.86" y="661.49" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="892.33" y="661.49" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" fill="#000000">—</text>
+    <text x="955.8" y="661.49" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <line x1="641.65" y1="648.89" x2="641.65" y2="666.49" stroke="#FFFFFF" stroke-width="0.75"/>
+    <rect x="51" y="666.49" width="908" height="17.6" fill="#D1E6EF"/>
+    <text x="54.2" y="679.09" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#000000">영업이익 (손실)</text>
+    <text x="257.62" y="679.09" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#000000">—</text>
+    <text x="321.09" y="679.09" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#000000">—</text>
+    <text x="384.56" y="679.09" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="448.03" y="679.09" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#000000">—</text>
+    <text x="511.5" y="679.09" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">—</text>
+    <text x="574.97" y="679.09" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#000000">—</text>
+    <text x="638.45" y="679.09" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="701.92" y="679.09" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#000000">—</text>
+    <text x="765.39" y="679.09" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#000000">—</text>
+    <text x="828.86" y="679.09" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="892.33" y="679.09" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#000000">—</text>
+    <text x="955.8" y="679.09" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <line x1="51" y1="666.49" x2="959" y2="666.49" stroke="#9A9B9C" stroke-width="0.75"/>
+    <line x1="51" y1="684.09" x2="959" y2="684.09" stroke="#9A9B9C" stroke-width="0.75"/>
+    <line x1="641.65" y1="666.49" x2="641.65" y2="684.09" stroke="#FFFFFF" stroke-width="0.75"/>
+    <text x="71.69" y="696.69" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">% margin</text>
+    <text x="257.62" y="696.69" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="321.09" y="696.69" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="384.56" y="696.69" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="448.03" y="696.69" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="511.5" y="696.69" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="574.97" y="696.69" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="638.45" y="696.69" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="701.92" y="696.69" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="765.39" y="696.69" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="828.86" y="696.69" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="892.33" y="696.69" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="955.8" y="696.69" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <line x1="641.65" y1="684.09" x2="641.65" y2="701.69" stroke="#FFFFFF" stroke-width="0.75"/>
+    <rect x="51" y="701.69" width="908" height="17.6" fill="#D1E6EF"/>
+    <text x="54.2" y="714.29" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#000000">EBITDA</text>
+    <text x="257.62" y="714.29" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#000000">—</text>
+    <text x="321.09" y="714.29" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#000000">—</text>
+    <text x="384.56" y="714.29" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="448.03" y="714.29" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#000000">—</text>
+    <text x="511.5" y="714.29" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="574.97" y="714.29" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#000000">—</text>
+    <text x="638.45" y="714.29" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="701.92" y="714.29" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#000000">—</text>
+    <text x="765.39" y="714.29" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#000000">—</text>
+    <text x="828.86" y="714.29" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="892.33" y="714.29" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-weight="700" fill="#000000">—</text>
+    <text x="955.8" y="714.29" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <line x1="51" y1="701.69" x2="959" y2="701.69" stroke="#9A9B9C" stroke-width="0.75"/>
+    <line x1="51" y1="719.29" x2="959" y2="719.29" stroke="#9A9B9C" stroke-width="0.75"/>
+    <line x1="641.65" y1="701.69" x2="641.65" y2="719.29" stroke="#FFFFFF" stroke-width="0.75"/>
+    <text x="71.69" y="731.89" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">% margin</text>
+    <text x="257.62" y="731.89" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="321.09" y="731.89" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="384.56" y="731.89" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="448.03" y="731.89" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="511.5" y="731.89" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="574.97" y="731.89" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="638.45" y="731.89" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="701.92" y="731.89" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="765.39" y="731.89" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="828.86" y="731.89" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="892.33" y="731.89" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <text x="955.8" y="731.89" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="12.8" font-style="italic" fill="#000000">–%</text>
+    <line x1="641.65" y1="719.29" x2="641.65" y2="736.89" stroke="#FFFFFF" stroke-width="0.75"/>
+  </g>
+
+  <g id="page-number-slot" data-pptx-placeholder="slide-number" data-pptx-placeholder-idx="9" data-pptx-placeholder-bounds="945 733 28 18">
+    <text id="page-number-carrier" x="973" y="745" text-anchor="end" font-family="Pretendard, &apos;Malgun Gothic&apos;, sans-serif" font-size="11.5" fill="#000000" data-pptx-placeholder-carrier="true">{{PAGE_NUM}}</text>
+  </g>
+</svg>

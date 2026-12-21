@@ -674,7 +674,7 @@
         var img = document.createElement("img");
         img.alt = "";
         img.loading = "lazy";
-        img.src = visualStylePreviewSrc(id);
+        img.src = String(id).startsWith("pack:") ? "/api/template_preview/" + encodeURIComponent(id.slice(5)) : visualStylePreviewSrc(id);
         img.onerror = function () {
             parent.innerHTML = visualStylePreview(id);
         };
@@ -1200,7 +1200,7 @@
         host.appendChild(sec);
     }
 
-    // ---- Stage-1 template card (decks-only selector / locked info) --------
+    // ---- Stage-1 template card (deck and design-pack selector / locked info) --------
     function templateFieldState() {
         return (REC && REC._template_field) || { mode: "selector" };
     }
@@ -1232,14 +1232,14 @@
         img.loading = "lazy";
         img.src = "/api/template_preview/" + encodeURIComponent(entry.id) +
             "?lang=" + encodeURIComponent(LANG);
-        img.onerror = function () { node.innerHTML = freeDesignPreview(); };
+        img.onerror = function () { node.textContent = LANG === "ko" ? "미리보기를 불러올 수 없습니다" : "Preview unavailable"; };
         node.appendChild(img);
         return node;
     }
 
     function adherenceVisible() {
         if (templateFieldState().mode === "locked") return hasTemplateAdherence();
-        return !!(STATE.template && STATE.template !== "free");
+        return !!(STATE.template && STATE.template !== "free" && !isPack(STATE.template));
     }
 
     function templateEntry(id) {
@@ -1295,10 +1295,17 @@
         }
     }
 
+    function isPack(id) {
+        var item = templateEntry(id);
+        return item && item.kind === "pack";
+    }
+
+    var templateQuery = "";
     function setTemplateSelection(id) {
+        STATE.pack_route = "";
         STATE.template = id;
         applyTemplateDefaults(id);
-        if (id && id !== "free") {
+        if (adherenceVisible()) {
             if (!STATE.template_adherence) {
                 STATE.template_adherence = recOrFirst("template_adherence", CAT.template_adherence);
             }
@@ -1319,10 +1326,36 @@
             lockedCard.appendChild(lockedCopy);
             sec.appendChild(lockedCard);
         } else {
+            var search = el("input", "template-search");
+            search.type = "search";
+            search.placeholder = LANG === "ko" ? "이름 · 설명 · ID 검색" : "Search by name, description or ID";
+            search.setAttribute("aria-label", search.placeholder);
+            search.value = templateQuery;
+            sec.appendChild(search);
+            var count = el("span", "template-card-meta");
+            sec.appendChild(count);
             var row = el("div", "template-cards");
+            function filterCards() {
+                templateQuery = search.value;
+                var matches = 0;
+                Array.from(row.children).forEach(function (card) {
+                    card.hidden = !card.dataset.search.includes(templateQuery.trim().toLowerCase());
+                    if (!card.hidden && card.dataset.id !== "free") matches++;
+                });
+                count.textContent = matches + " / " + (row.children.length - 1);
+            }
+            search.addEventListener("input", filterCards);
             var recommended = recOrFirst("template", templateCatalog());
             templateCatalog().forEach(function (entry) {
                 var card = el("div", "template-card");
+                card.dataset.id = entry.id;
+                card.dataset.search = [entry.id, optionLabel(entry), optionDesc(entry), entry.canvas_format, entry.canvas_format === "ppt43" ? "4:3" : "16:9"].join(" ").toLowerCase();
+                card.tabIndex = 0;
+                card.setAttribute("role", "button");
+                card.setAttribute("aria-pressed", String((STATE.template || "free") === entry.id));
+                card.onkeydown = function (e) {
+                    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); card.click(); }
+                };
                 card.appendChild(templatePreviewNode(entry));
                 var copy = el("div", "template-card-copy");
                 var nameRow = el("div", "template-card-name", optionLabel(entry));
@@ -1333,7 +1366,8 @@
                 }
                 copy.appendChild(nameRow);
                 var meta = [];
-                if (entry.canvas_format) meta.push(entry.canvas_format);
+                if (entry.kind === "pack") meta.push(entry.id);
+                if (entry.canvas_format) meta.push(({ppt43:"4:3", ppt169:"16:9"})[entry.canvas_format] || entry.canvas_format);
                 if (entry.page_count) meta.push(entry.page_count + "p");
                 if (meta.length) copy.appendChild(el("div", "template-card-meta", meta.join(" · ")));
                 var desc = optionDesc(entry);
@@ -1347,7 +1381,30 @@
                 card.addEventListener("click", function () { setTemplateSelection(entry.id); });
                 row.appendChild(card);
             });
+            filterCards();
             sec.appendChild(row);
+            var active = row.querySelector(".selected");
+            if (active && !active.hidden) row.scrollTop = active.offsetTop - row.firstElementChild.offsetTop;
+            var selected = templateEntry(STATE.template);
+            if (selected && selected.id !== "free") {
+                var actions = el("div", "template-actions");
+                actions.appendChild(el("strong", "", optionLabel(selected)));
+                var link = el("a", "", LANG === "ko" ? "편집용 PPTX 다운로드" : "Download editable PPTX");
+                link.href = "/api/starter/" + encodeURIComponent(selected.id);
+                link.download = selected.id + ".pptx";
+                actions.appendChild(link);
+                if (isPack(selected.id)) {
+                    var route = el("select", "pack-route");
+                    route.setAttribute("aria-label", "PowerPoint workflow");
+                    route.add(new Option(LANG === "ko" ? "제작 방식 선택" : "Choose workflow", ""));
+                    route.add(new Option(LANG === "ko" ? "원본 양식에 채우기" : "Fill native template", "P1"));
+                    route.add(new Option(LANG === "ko" ? "스타일로 새 구성" : "New story in this style", "P2"));
+                    route.value = STATE.pack_route || "";
+                    route.onchange = function () { STATE.pack_route = route.value; };
+                    actions.appendChild(route);
+                }
+                sec.appendChild(actions);
+            }
         }
         if (adherenceVisible()) {
             var adherenceField = el("div", "subfield");
@@ -1368,7 +1425,9 @@
             function () { return STATE.mode; }, function (v) { STATE.mode = v; }, { allowCustom: true });
         var sub2 = el("div", "subfield");
         sub2.appendChild(el("div", "subfield-label", t("sub_visual")));
-        enumField(sub2, CAT.visual_styles, recOrFirst("visual_style", CAT.visual_styles),
+        if (isPack(STATE.template)) {
+            sub2.appendChild(el("strong", "", optionLabel(templateEntry(STATE.template))));
+        } else enumField(sub2, CAT.visual_styles, recOrFirst("visual_style", CAT.visual_styles),
             function () { return STATE.visual_style; }, function (v) { STATE.visual_style = v; refreshDirectionPreview(); },
             { allowCustom: true, spectrum: REC && REC.visual_style_spectrum });
         sec.appendChild(sub2);
@@ -2368,6 +2427,17 @@
         refreshSizeInputs = function () {};
         var previewHost = document.getElementById("topbar-preview");
         if (previewHost) previewHost.innerHTML = "";
+        if (REC.gallery) {
+            var chosen = templateEntry(STATE.template);
+            if (previewHost && chosen) {
+                previewHost.appendChild(el("h3", "", optionLabel(chosen)));
+                previewHost.appendChild(templatePreviewNode(chosen));
+                previewHost.appendChild(el("p", "", optionDesc(chosen)));
+            }
+            renderTemplate(host);
+            updateActionBar(stage);
+            return;
+        }
         if (stage === 1) {
             if (previewHost) renderDirectionPreview(previewHost);
             // Direction anchors — Stage 2 is re-derived from these.
@@ -2431,6 +2501,7 @@
     }
 
     function initStage1State() {
+        STATE.pack_route = recId("pack_route") || "";
         STATE.canvas = pick("canvas", CAT.canvas);
         STATE.audience = (REC.audience && REC.audience.value) || "";
         STATE.content_divergence = (REC.content_divergence && REC.content_divergence.value) || "";  // free text; blank = balanced default
@@ -2535,6 +2606,10 @@
             visual_style: STATE.visual_style
         };
         if (STATE.template) payload.template = STATE.template;
+        if (isPack(STATE.template)) {
+            payload.pack_route = STATE.pack_route || "ask";
+            payload.visual_style = "pack:" + STATE.template;
+        }
         if (STATE.template_adherence) payload.template_adherence = STATE.template_adherence;
         // Delivery purpose is PPT-only and rendered only on PPT canvases (§c).
         if (isPptCanvas(STATE.canvas)) payload.delivery_purpose = STATE.delivery_purpose;
@@ -2556,6 +2631,10 @@
             formula_policy: STATE.formula_policy
         };
         if (STATE.template) payload.template = STATE.template;
+        if (isPack(STATE.template)) {
+            payload.pack_route = STATE.pack_route || "ask";
+            payload.visual_style = "pack:" + STATE.template;
+        }
         if (STATE.template_adherence) payload.template_adherence = STATE.template_adherence;
         if (isPptCanvas(STATE.canvas)) payload.delivery_purpose = STATE.delivery_purpose;
         normalizeTypographyForSubmit(payload);
@@ -2632,6 +2711,12 @@
     function confirm() {
         var btn = document.getElementById("btn-confirm");
         var payload = JSON.parse(JSON.stringify(STATE));
+        if (isPack(STATE.template)) {
+            payload.pack_route = STATE.pack_route || "ask";
+            payload.visual_style = "pack:" + STATE.template;
+        } else {
+            delete payload.pack_route;
+        }
         normalizeTypographyForSubmit(payload);
         payload.stage = "final";
         payload.image_usage = selectedImageUsageIds(payload.image_usage);

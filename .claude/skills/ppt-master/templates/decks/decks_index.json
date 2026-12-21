@@ -10,6 +10,23 @@
       "delivery_purpose": "balanced"
     }
   },
+  "exec_report": {
+    "summary": "경영 보고서 리포팅 팩 — 차콜/옐로 문서 그리드, 전폭 메시지 밴드, 9pt 재무 표, 결론 선행 페이지 규율",
+    "canvas_format": "ppt43",
+    "page_count": 10,
+    "primary_color": "#2E2E38"
+  },
+  "halifax_mmr": {
+    "summary": "Halifax Holdings 월간 경영보고(MMR) — 국문 재무 리포팅 팩, 9pt 고밀도 재무 그리드, 네이비/틸 밴드 테이블, 문자 배지 코멘터리",
+    "canvas_format": "ppt43",
+    "page_count": 8,
+    "primary_color": "#004165",
+    "defaults": {
+      "mode": "briefing",
+      "visual_style": "data-journalism",
+      "delivery_purpose": "text"
+    }
+  },
   "jangpm": {
     "summary": "Korean editorial lecture / report decks — 강의, 워크숍, 전략 브리핑, 분석 리포트",
     "canvas_format": "ppt169",

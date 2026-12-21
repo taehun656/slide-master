@@ -46,7 +46,7 @@ import webbrowser
 from pathlib import Path
 from typing import Optional
 
-from flask import Flask, jsonify, request, send_from_directory
+from flask import Flask, jsonify, request, send_file, send_from_directory
 
 # Local — sys.path injection for sibling module (code-style.md §3)
 _SCRIPTS_DIR = Path(__file__).resolve().parent.parent
@@ -54,6 +54,8 @@ if str(_SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(_SCRIPTS_DIR))
 
 from console_encoding import configure_utf8_stdio  # noqa: E402
+from pack_assets import asset  # noqa: E402
+from import_design_packs import load_index as _load_design_packs_index  # noqa: E402
 from server_common import (  # noqa: E402
     claim_lock as _claim_lock,
     clear_lock as _clear_lock,
@@ -85,6 +87,7 @@ _CATALOGS_PATH = Path(__file__).resolve().parent / 'static' / 'catalogs.json'
 _ICON_LIBRARY_DIR = Path(__file__).resolve().parents[2] / 'templates' / 'icons'
 _DECKS_DIR = Path(__file__).resolve().parents[2] / 'templates' / 'decks'
 _DECKS_INDEX_PATH = _DECKS_DIR / 'decks_index.json'
+_REPO_ROOT = Path(__file__).resolve().parents[5]  # confirm_ui → scripts → ppt-master → skills → .claude → repo
 _AI_IMAGE_COMPARISON_DIR = Path(__file__).resolve().parents[2] / 'references' / 'ai-image-comparison'
 _ICON_PREVIEW_SAMPLES = {
     'chunk-filled': ('home', 'chart-line', 'users', 'target'),
@@ -518,6 +521,7 @@ _ANCHOR_RECOMMEND_KEYS = (
     'delivery_purpose',
     'template',
     'template_adherence',
+    'pack_route',
 )
 _ANCHOR_VALUE_KEYS = ('audience', 'content_divergence')
 _DESIGN_RECOMMEND_KEYS = ('icons', 'formula_policy')
@@ -735,6 +739,44 @@ def _template_catalog_entries() -> list[dict]:
     return entries
 
 
+def _read_design_packs_index() -> dict:
+    """Read the design-pack index via ``import_design_packs.load_index``;
+    {} when missing/invalid (the pack list degrades to the free entry only)."""
+    try:
+        data = _load_design_packs_index(_REPO_ROOT)
+    except (OSError, ValueError, AttributeError):  # bad JSON; non-dict entry/index breaks load_index's setdefault
+        return {}
+    return data if isinstance(data, dict) else {}
+
+
+def _design_pack_catalog_entries() -> list[dict]:
+    """Catalogue entries for the ``design_packs`` payload key, synced live
+    from ``design_packs_index.json``. Same shape and ``defaults`` whitelist as
+    the deck entries: each pack's ``defaults`` carries ``visual_style`` set to
+    ``pack:<slug>``, which the existing ``visual_style`` round-trip carries."""
+    entries = []
+    index = _read_design_packs_index()
+    for slug in sorted(index):
+        info = index[slug] if isinstance(index[slug], dict) else {}
+        raw_defaults = info.get('defaults')
+        defaults = (
+            {k: v for k, v in raw_defaults.items()
+             if k in _TEMPLATE_DEFAULT_FIELDS and isinstance(v, str)}
+            if isinstance(raw_defaults, dict) else {}
+        )
+        entries.append({
+            'id': slug,
+            'kind': 'pack',
+            'canvas_format': 'ppt169',
+            'page_count': info['template_slides'],
+            'label': info.get('display_name') or slug,
+            'desc': info.get('summary', ''),
+            'primary_color': info.get('primary_color', ''),
+            'defaults': defaults,
+        })
+    return entries
+
+
 # Role sample text substituted into {{TOKEN}} slots when serving a deck cover
 # shell as a card preview. Fixed role copy, not project content — the same
 # principle as the visual_style previews (users compare visual treatment).
@@ -781,6 +823,7 @@ def _build_catalogs() -> dict:
     use text are kept from catalogs.json (with a plain fallback for any new id).
     The ``templates`` list is likewise synced from ``decks_index.json``: the
     static ``free`` entry keeps its catalogs.json labels, deck entries are live.
+    ``design_packs`` follows the same pattern from ``design_packs_index.json``.
     """
     data = json.loads(_CATALOGS_PATH.read_text(encoding='utf-8'))
     static_templates = [
@@ -788,6 +831,12 @@ def _build_catalogs() -> dict:
         if isinstance(t, dict) and t.get('id') == 'free'
     ]
     data['templates'] = static_templates + _template_catalog_entries()
+    static_packs = [
+        t for t in data.get('design_packs', [])
+        if isinstance(t, dict) and t.get('id') == 'free'
+    ]
+    data['design_packs'] = static_packs + _design_pack_catalog_entries()
+    data['templates'].extend(item for item in data['design_packs'] if item.get('kind') == 'pack')
     try:
         import config  # scripts/ is on sys.path (injected at import time)
         formats = config.CANVAS_FORMATS
@@ -991,6 +1040,27 @@ def create_app(
         resp.headers['Cache-Control'] = 'no-store'
         return resp
 
+    @app.route('/api/starter/<deck_id>')
+    def get_starter(deck_id: str):
+        '''Generate an editable working copy without touching the project.'''
+        if deck_id in _read_design_packs_index():
+            try:
+                return send_file(asset(deck_id, 'template'), as_attachment=True,
+                                 download_name=deck_id + '.pptx')
+            except (OSError, ValueError) as exc:
+                return jsonify(error=str(exc)), 502
+        if deck_id not in _read_decks_index():
+            return jsonify(error='Unknown template'), 404
+        from io import BytesIO
+        import tempfile
+        import subprocess
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / (deck_id + '.pptx')
+            subprocess.run([sys.executable, str(_SCRIPTS_DIR / 'template_preview_pptx.py'),
+                            str(_DECKS_DIR / deck_id), '-o', str(out)], check=True,
+                           stdout=subprocess.DEVNULL, timeout=180)
+            return send_file(BytesIO(out.read_bytes()), as_attachment=True, download_name=out.name)
+
     @app.route('/api/template_preview/<deck_id>')
     def get_template_preview(deck_id: str):
         """Serve a token-substituted deck cover shell for the Stage-1 card.
@@ -999,6 +1069,11 @@ def create_app(
         already rejects path separators), so no path traversal is possible.
         """
         lang = request.args.get('lang') or 'en'
+        if deck_id in _read_design_packs_index():
+            try:
+                return send_file(asset(deck_id, 'cover'), mimetype='image/webp')
+            except (OSError, ValueError) as exc:
+                return jsonify(error=str(exc)), 502
         svg = _render_template_preview(deck_id, lang)
         if svg is None:
             return jsonify({'error': 'unknown deck or empty roster'}), 404

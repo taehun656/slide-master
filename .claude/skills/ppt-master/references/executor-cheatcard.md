@@ -1,5 +1,7 @@
 # Role Card: Executor (cheat-card)
 
+> For `visual_style: pack:<slug>`, substitute `references/visual-styles/design-pack.md` and `references/design-packs/<slug>/spec.md` for the preset style file.
+
 > **What this is.** The always-read Executor role card for main-route Step 6
 > (both lanes): the hard per-page constraints distilled from
 > [`executor-base.md`](./executor-base.md) + [`shared-standards.md`](./shared-standards.md).
