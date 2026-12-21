@@ -2172,6 +2172,8 @@ def _build_run_xml(
         fonts,
         ctx.theme_font_spec if ctx is not None else None,
     ) or resolve_text_run_fonts(text, fonts)
+    if run.get("paired_family"):
+        run_fonts = dict.fromkeys(("latin", "ea", "cs"), run["paired_family"])
     lang = detect_text_lang(text)
 
     fill_xml = _build_text_fill_xml(fill, fill_raw, opacity, ctx)
@@ -2317,6 +2319,9 @@ def convert_text(elem: ET.Element, ctx: ConvertContext) -> ShapeResult | None:
     if not runs:
         return None
 
+    if elem.get("data-font-paired") == "true" and font_family_str:
+        for run in runs:
+            run["paired_family"] = font_family_str
     full_text = ''.join(r['text'] for r in runs)
     if not full_text.strip():
         return None

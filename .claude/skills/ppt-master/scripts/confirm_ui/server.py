@@ -523,6 +523,7 @@ _ANCHOR_RECOMMEND_KEYS = (
     'template_adherence',
     'pack_route',
     'copy_mode',
+    'font_pair',
 )
 _ANCHOR_VALUE_KEYS = ('audience', 'content_divergence')
 _DESIGN_RECOMMEND_KEYS = ('icons', 'formula_policy')
@@ -591,7 +592,7 @@ def _merge_confirmed_choices(data: dict, result_file: Path) -> None:
     if not isinstance(recommend, dict):
         recommend = data['recommend'] = {}
     for key in _ANCHOR_RECOMMEND_KEYS:
-        if res.get(key) not in (None, ''):
+        if res.get(key) not in (None, '') or (key == 'font_pair' and key in res):
             recommend[key] = res[key]
     for key in _ANCHOR_VALUE_KEYS:
         if key in res:
@@ -1023,6 +1024,11 @@ def create_app(
         resp.headers['Cache-Control'] = 'no-store'
         return resp
 
+    @app.route('/api/fonts')
+    def local_fonts():
+        from font_pair import ALIASES, families, resolve
+        return jsonify(names=families(), aliases={n: resolve(n) for n in ALIASES})
+
     @app.route('/api/catalogs')
     def get_catalogs():
         """Serve the option universe; canvas is synced live from config.py so
@@ -1150,6 +1156,12 @@ def create_app(
             return jsonify({'error': 'invalid payload'}), 400
         confirm_dir.mkdir(parents=True, exist_ok=True)
         result = dict(payload)
+        if 'font_pair' in result:
+            from font_pair import validate
+            try:
+                result['font_pair'] = validate(result['font_pair'])
+            except ValueError as exc:
+                return jsonify(error=str(exc)), 400
         # Staged flow: stage-1 / stage-2 submits record intermediate choices but do
         # NOT close the page. Only a final submit is a full confirmation. A
         # payload with no stage is a single-pass confirmation (chat-opt-out parity).

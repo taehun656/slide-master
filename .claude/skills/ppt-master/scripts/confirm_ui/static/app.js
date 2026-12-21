@@ -1327,6 +1327,7 @@
             delete STATE.template_adherence;
         }
         renderAll();
+        if (REC.gallery) document.querySelector(".font-picker").scrollIntoView({block: "nearest"});
     }
 
     function renderTemplate(host) {
@@ -2516,6 +2517,7 @@
                 previewHost.appendChild(el("p", "", optionDesc(chosen)));
             }
             renderTemplate(host);
+            fontPicker.mount(host, STATE, LANG);
             updateActionBar(stage);
             return;
         }
@@ -2525,6 +2527,7 @@
             // Template leads: picking a deck re-defaults the questions below it.
             // Delivery purpose rides inside renderAudience (§c key info).
             renderTemplate(host);
+            fontPicker.mount(host, STATE, LANG);
             renderCanvas(host);
             renderAudience(host);
             renderStyle(host);
@@ -2546,6 +2549,7 @@
             // Legacy single-pass: show every section on one page.
             if (previewHost) renderStylePreview(previewHost);
             renderTemplate(host);
+            fontPicker.mount(host, STATE, LANG);
             renderCanvas(host);
             renderAudience(host);
             renderStyle(host);
@@ -2582,6 +2586,7 @@
     }
 
     function initStage1State() {
+        STATE.font_pair = (REC.recommend || {}).font_pair || null;
         STATE.copy_mode = recId("copy_mode") || "rewrite";
         STATE.pack_route = recId("pack_route") || "";
         STATE.canvas = pick("canvas", CAT.canvas);
@@ -2682,6 +2687,7 @@
         var payload = {
             stage: "stage1",
             copy_mode: STATE.copy_mode,
+            font_pair: STATE.font_pair,
             canvas: STATE.canvas,
             audience: STATE.audience,
             content_divergence: STATE.content_divergence,
@@ -2703,6 +2709,7 @@
         var payload = {
             stage: "stage2",
             copy_mode: STATE.copy_mode,
+            font_pair: STATE.font_pair,
             canvas: STATE.canvas,
             audience: STATE.audience,
             content_divergence: STATE.content_divergence,
@@ -2956,6 +2963,7 @@
             if (!langMenu.hidden) setMenuOpen(false);
         });
         document.getElementById("btn-confirm").addEventListener("click", function () {
+            if (!fontPicker.ready()) return;
             if (STAGE === 1) submitStage1();
             else if (STAGE === 2) submitStage2();
             else confirm();

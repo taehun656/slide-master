@@ -56,6 +56,7 @@ def apply_plan(
     plan: dict[str, Any],
     output_path: Path,
     *,
+    font_pair: dict[str, str] | None = None,
     transition: str | None = DEFAULT_TRANSITION,
     transition_duration: float = DEFAULT_TRANSITION_DURATION,
 ) -> None:
@@ -112,6 +113,7 @@ def apply_plan(
             slide_root,
             source_slide=source_slide,
             replacements=replacements,
+            font_pair=font_pair,
         )
         table_edits = item.get("table_edits", [])
         if not isinstance(table_edits, list):
@@ -120,6 +122,7 @@ def apply_plan(
             slide_root,
             source_slide=source_slide,
             table_edits=table_edits,
+            font_pair=font_pair,
         )
         slide_effect, slide_duration, slide_advance = _resolve_slide_transition(
             item,

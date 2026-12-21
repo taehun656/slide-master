@@ -15,6 +15,8 @@ description: >
 
 # PPT Master Skill
 
+**Gallery font exception**. A confirmed non-null `font_pair` overrides Pretendard and pack defaults only for newly authored title/body/table text. Record both installed names in design_spec and spec_lock. Mark eligible SVG text with `data-font-role="title"`, `"body"` or `"table"`. Leave template chrome, fields, charts and locked content unmarked. Run `python ${SKILL_DIR}/scripts/font_pair.py <project_path>` before fit, SVG checks and export. Repeat after edits. Check rendered wrapping and glyphs. Null or absent keeps the original rules. See [usage](../../../docs/font-pairing.md).
+
 **Entry precondition — route first**: Before loading this file,
 [`workflows/routing.md`](workflows/routing.md) has selected the main SVG family,
 or another workflow has explicitly handed off to shared SVG steps. Strict 1:1

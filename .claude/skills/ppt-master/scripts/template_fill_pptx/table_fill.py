@@ -11,7 +11,7 @@ from xml.etree import ElementTree as ET
 from .edit_safety import _table_cell_merge_info
 from .ooxml import NS, _shape_identity, _table_containers
 from .selectors import _table_cell_text, _table_selectors
-from .text_fill import _set_container_text
+from .text_fill import _set_container_text, _style_runs
 
 
 def _table_key_maps(slide_root: ET.Element, source_slide: int) -> dict[str, ET.Element]:
@@ -30,6 +30,7 @@ def _apply_table_edits_to_slide(
     *,
     source_slide: int,
     table_edits: list[dict[str, Any]],
+    font_pair: dict[str, str] | None = None,
 ) -> None:
     maps = _table_key_maps(slide_root, source_slide)
     errors: list[str] = []
@@ -64,8 +65,13 @@ def _apply_table_edits_to_slide(
                     "[table_cell_is_merge_slave]; edit the merge anchor instead"
                 )
                 continue
-            pending_edits.append((target_cell, _table_cell_text(cell_edit)))
+            value = _table_cell_text(cell_edit)
+            if font_pair and value == cell_edit.get("old_text") and cell_edit.get("font_role") != "body":
+                continue
+            pending_edits.append((target_cell, value))
     if errors:
         raise RuntimeError(f"Invalid table edit target(s) on slide {source_slide}: {'; '.join(errors)}")
     for target_cell, text in pending_edits:
         _set_container_text(target_cell, text)
+        if font_pair:
+            _style_runs(target_cell, font_pair["body"])

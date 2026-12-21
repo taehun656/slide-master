@@ -1,7 +1,7 @@
 # Slide Master — 문서를 넣으면, PowerPoint에서 진짜 편집되는 PPT가 나옵니다
 
 [![Output](https://img.shields.io/badge/output-native%20PPTX%20(DrawingML)-217346)](#faq)
-[![Font](https://img.shields.io/badge/font-Pretendard-0b1f3a)](#한글-폰트--pretendard-고정)
+[![Font](https://img.shields.io/badge/font-pairing-0b1f3a)](docs/font-pairing.md)
 [![Canvas](https://img.shields.io/badge/canvas-16%3A9%20기본%20%C2%B7%20세로형%C2%B7SNS%20포맷%20지원-4633E3)](.claude/skills/ppt-master/references/canvas-formats.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
@@ -10,6 +10,8 @@
 ---
 
 ## PPT 양식 66개에서 고르기
+
+양식을 고른 뒤 제목과 본문·표의 글꼴을 추천 4종에서 고르거나 직접 조합할 수 있습니다. 기본값은 원본 유지입니다. [설치·미리보기·생성 방법](docs/font-pairing.md)
 
 한국어 본문은 제작 전에 윤문합니다. 갤러리나 대화에서 검토만 또는 건너뛰기도 선택할 수 있습니다. [slop-rewrite 설치와 사용법](docs/slide-copy.md)
 
@@ -76,11 +78,9 @@ projects/<프로젝트>/svg_final/                        ← 브라우저로 �
 | 생성 중 | 라이브 프리뷰로 슬라이드가 만들어지는 걸 실시간으로 보고, 고칠 부분은 화면에 클릭 주석으로 남기면 AI가 반영 |
 | 완료 후 | `exports/`의 PPTX를 열어 확인. 필요하면 채팅으로 "4페이지 차트를 막대로 바꿔줘"처럼 계속 다듬기 |
 
-### 한글 폰트 — Pretendard 고정
+### 한글 폰트
 
-모든 덱은 **Pretendard**(SIL OFL) 한 가족으로 통일됩니다. 위계는 폰트를 바꾸는 게 아니라 굵기(Medium/SemiBold/Bold)와 크기로 만듭니다. 폰트 파일은 [`.claude/skills/ppt-master/assets/fonts/Pretendard/`](.claude/skills/ppt-master/assets/fonts/Pretendard/)에 번들되어 있습니다.
-
-> PPTX는 폰트를 내장하지 않으므로, 만든 덱을 **다른 컴퓨터에서 열 때는 그쪽에도 Pretendard 설치**가 필요합니다.
+자유 설계의 기본 글꼴은 Pretendard입니다. [갤러리에서 확정한 조합](docs/font-pairing.md)은 새로 작성하는 제목과 본문·표에 적용됩니다. PPTX에 글꼴을 포함하지 않으므로 수신자 PC에서도 설치 여부를 확인하세요.
 
 ---
 
@@ -238,7 +238,7 @@ sources/회사표준템플릿.pptx 디자인 그대로 쓰고,
 
 - **Python 3.10+** — 변환·검사·후처리 스크립트 전부
 - **자체 SVG → DrawingML 변환기** — 래스터화 없이 네이티브 PPTX 생성
-- **Pretendard** (SIL OFL) — 전 덱 고정 폰트, 저장소에 번들
+- **Pretendard** (SIL OFL) — 자유 설계 기본 폰트, 저장소에 번들
 - **Playwright + Chromium** — 지오메트리 게이트의 선별 픽셀 확인·시각 검토용 페이지 렌더링 (선택 — 없으면 정적 검사만 동작)
 - **OfficeCLI 1.0.135** — 수출 PPTX 스키마 검증·넘침 검출·렌더 확인 (선택)
 - **Tabler / Phosphor / Simple Icons** — 내장 아이콘 라이브러리

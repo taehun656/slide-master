@@ -190,10 +190,18 @@ def main(argv: list[str] | None = None) -> int:
                 )
                 return 1
             output_path = _timestamped_pptx_path(Path(args.output).expanduser().resolve())
+            from font_pair import confirmed, validate
+            plan_dir = Path(args.plan_json).expanduser().resolve().parent
+            project = plan_dir.parent if plan_dir.name == "analysis" else plan_dir
+            try:
+                pair = validate(plan["font_pair"]) if "font_pair" in plan else confirmed(project)
+            except ValueError as exc:
+                raise RuntimeError(str(exc)) from exc
             apply_plan(
                 pptx_path,
                 plan,
                 output_path,
+                font_pair=pair,
                 transition=args.transition,
                 transition_duration=args.transition_duration,
             )

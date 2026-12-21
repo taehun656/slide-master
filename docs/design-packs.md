@@ -28,12 +28,14 @@ Without a route choice the router asks one question: use the pack's catalogue lo
 | Content | Fitted to the pack's existing page structure | Written fresh; page structure follows your story |
 | Pack supplies | The whole template: layouts, colours, fonts | Weight, size and spacing from the pack's `spec.md` §4, plus its palette — unless a template you loaded already claims the project's brand file, in which case the template's colours win and the pack contributes design language only |
 | Pack prohibitions | The pack's copy rules bind the replacement text: `spec.md` §8 and the copy items of §9. An item requiring fictional companies, people, institutions, laws, places or sources — or forbidding real ones — does not override your own material; the rest of each item stays binding | The pack's copy rules (`spec.md` §8) bind every authored sentence, and the `하지 말 것` section binds every page — the rules, never the pack's own example figures. If an item disagrees with the lock on a colour or font the lock wins, and an item requiring fictional companies, people, institutions, laws, places or sources — or forbidding real ones — does not override your own material; the rest of each item stays binding |
-| Fonts | The pack's own fonts are preserved | Pretendard only; the pack's typeface is not used |
+| Fonts | The pack's own fonts are preserved | Pretendard by default; the pack's typeface is not used |
 | Output | Native PPTX cloned and patched from the template | SVG-authored deck exported to editable PPTX |
 
 ---
 
 ## 3. Fonts
+
+The table and defaults below apply unless the user confirms a [gallery font pair](font-pairing.md). In both routes the pair overrides defaults only for marked authored text and edited table cells. Fixed content keeps its original fonts.
 
 **P1.** The filled deck keeps the pack's own fonts. PPTX does not embed fonts, so those fonts must be installed on the machine that opens the file, or the layout reflows. The pack's `meta.yaml` lists them; for `ppt-dark-tech` they are Geist, Geist Mono and Pretendard. The workflow surfaces this list before it produces slides.
 

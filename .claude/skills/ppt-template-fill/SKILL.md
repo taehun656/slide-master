@@ -5,6 +5,8 @@ description: Fill a supplied PowerPoint template with new material or a topic wh
 
 # PPT Template Fill
 
+**Gallery font exception**. Copy the confirmed `font_pair` (including null) to the fill plan root. Show the family names in the plan review. Mark authored replacements with `font_role` of `title` or `body`. Only edited table cells use the body family automatically. Omit fixed cells, fields, logos and chart edits unrelated to the request. Preserve the font notice for remaining original content. After apply, inspect the rendered output for clipping and missing glyphs. See [usage](../../../docs/font-pairing.md).
+
 > Run when the user provides a raw `.pptx` template plus new content / a new topic and asks to generate a `.pptx` from that template, or when the template is a design pack's own bundled `template.pptx` (**P1 pack-native**, where the user supplies the material and names the pack). This skill treats the existing `.pptx` as a native slide library and produces a new `.pptx` by selecting, cloning, and patching source slides.
 
 This skill is **independent** from the ppt-master SVG generation pipeline. It keeps the original PowerPoint design intact and writes a new `.pptx` by cloning selected source slides and replacing text directly in OOXML. Executable scripts are shared with ppt-master and stay at `.claude/skills/ppt-master/scripts/`.

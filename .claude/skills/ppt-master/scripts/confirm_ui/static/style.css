@@ -880,3 +880,26 @@ body {
 .template-toolbar .template-free { margin-left:auto; }
 .template-toolbar .template-free[aria-pressed="true"] { background:#eff6ff; color:#164cc1; }
 .template-group { grid-column:1 / -1; margin:8px 0 0; font-size:16px; color:#17223b; }
+
+.font-picker { margin: 16px 0; color: #192d46; }
+.font-picker header, .pair-custom { display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+.font-picker header { justify-content:space-between; font-size:18px; }
+.font-picker button, .font-picker select { background:white; color:#345; border:1px solid #ccd5e0; padding:9px; border-radius:7px; font-size:13px; }
+.font-picker button { cursor:pointer; }
+.font-picker button:is(:hover,[aria-pressed=true]) { background:#eef6ff; border-color:#2270cf; color:#1256a4; }
+.pair-options { display:grid; grid-template-columns:repeat(auto-fit,minmax(138px,1fr)); gap:8px; margin:14px 0; }
+.pair-options button { text-align:left; line-height:1.5; }
+.pair-options b { display:block; font-size:15px; margin-bottom:5px; }
+.pair-custom, .pair-status { font-size:14px; }
+.pair-custom label { display:flex; align-items:center; gap:8px; flex:1; white-space:nowrap; min-width:190px; }
+.pair-custom select { flex:1; min-width:0; }
+.pair-status { margin:14px 0 10px; color:#27598a; }
+.pair-status.warning { color:#a13612; font-weight:600; }
+.font-picker article { padding:20px 24px; border:1px solid #dee5ed; border-top:4px solid #203e61; font-size:16px; overflow:auto; }
+.font-picker article strong { font-size:25px; font-weight:700; }
+.font-picker table { border-collapse:collapse; width:100%; font-size:15px; }
+.font-picker th, .font-picker td { text-align:right; padding:7px 10px; border-bottom:1px solid #dde4ed; }
+.font-picker th { background:#eef3f8; }
+.font-picker tr > :first-child { text-align:left; }
+.font-picker small { display:block; margin-top:12px; color:#536679; }
+.font-picker a { color:#175999; }

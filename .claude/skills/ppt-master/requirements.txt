@@ -15,6 +15,7 @@
 # Converts supported SVG elements to editable native DrawingML shapes.
 # 将受支持的 SVG 元素转换为可编辑的原生 DrawingML 形状
 python-pptx>=0.6.21
+lxml>=4.9
 XlsxWriter>=3.0.0
 
 # Recorded narration / 录制计时和旁白

@@ -117,11 +117,34 @@ def _set_container_text(container: ET.Element, text: str) -> None:
         node.text = ""
 
 
+def _style_runs(container: ET.Element, family: str, title: bool = False) -> None:
+    # CT_TextCharacterProperties puts fonts after fills and before links.
+    order = ["latin", "ea", "cs", "sym", "hlinkClick", "hlinkMouseOver", "rtl", "extLst"]
+    for run in container.findall(".//a:r", NS):
+        if not run.findtext("a:t", namespaces=NS):
+            continue
+        props = run.find("a:rPr", NS)
+        if props is None:
+            props = ET.Element(_qn(NS["a"], "rPr"))
+            run.insert(0, props)
+        if title:
+            props.set("b", "1")
+        for i, script in enumerate(order[:3]):
+            font = props.find("a:" + script, NS)
+            if font is None:
+                font = ET.Element(_qn(NS["a"], script))
+                index = next((j for j, child in enumerate(props)
+                              if child.tag.split("}")[-1] in order[i+1:]), len(props))
+                props.insert(index, font)
+            font.set("typeface", family)
+
+
 def _apply_replacements_to_slide(
     slide_root: ET.Element,
     *,
     source_slide: int,
     replacements: list[dict[str, Any]],
+    font_pair: dict[str, str] | None = None,
 ) -> None:
     maps = _shape_key_maps(slide_root, source_slide)
     errors: list[str] = []
@@ -140,5 +163,8 @@ def _apply_replacements_to_slide(
             errors.append(", ".join(selectors) or "<missing selector>")
             continue
         _set_container_text(container, _replacement_text(replacement))
+        role = replacement.get("font_role")
+        if font_pair and role in ("title", "body"):
+            _style_runs(container, font_pair[role], role == "title")
     if errors:
         raise RuntimeError(f"Missing replacement target(s) on slide {source_slide}: {'; '.join(errors)}")

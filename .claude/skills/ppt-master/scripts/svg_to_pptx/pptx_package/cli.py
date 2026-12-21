@@ -502,6 +502,14 @@ Recorded narration:
     # diagnostic source override; standard export always reads svg_output/.
     native_source = args.source or 'output'
     native_files, native_source_dir = find_svg_files(project_path, native_source)
+    from font_pair import confirmed, style_svg
+    try:
+        pair = confirmed(project_path)
+        if pair and native_files:
+            style_svg(native_files, pair, check=True)
+    except ValueError as exc:
+        print(f"Error: {exc}", file=sys.stderr)
+        return 1
     ref_files = native_files
     if not native_files:
         print("Error: No SVG files found")
