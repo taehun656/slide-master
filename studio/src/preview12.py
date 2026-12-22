@@ -1,4 +1,4 @@
-﻿from cases12 import CASES,TYPES,tagged,sample_pages,sample_text
+from cases12 import CASES,TYPES,tagged,sample_pages,sample_text
 from strategy import facts
 from native import palette
 from layout import INK,LIGHT,MUTED,fmt
@@ -8,19 +8,21 @@ from tkinter.scrolledtext import ScrolledText
 import math,re
 def plot(canvas,item,scale,rect,text,line):
     if item[0]=='special':
-        _,t,k,accent=item
+        _,t,k,accent,area=item
     else:
         _,x,y,w,h,t,k,accent=item
+        area=x,y,w,h
     cats,names,v=facts(t,k)
     p=palette(accent)
     n=len(cats)
-    x,y,w,h=120,224,705,338
+    left,top,ww,hh=area
+    x,y,w,h=left+68,top+24,ww-110,hh-100
     def dot(a,b,r,c):
         canvas.create_oval((a-r)*scale,(b-r)*scale,(a+r)*scale,(b+r)*scale,fill=c,outline='white')
-    def label(i,a): text(a-17,y+h+35,cats[i][:7],15,INK)
+    def label(i,a): text(a-17,y+h+35,cats[i],15,INK)
     def legend(keys):
         for j,s in enumerate(keys):
-            text(74+j*790/len(keys),632,s[:15],16,p[j],True)
+            text(left+12+j*(ww-20)/len(keys),top+hh-9,s,16,p[j],True)
     if k in ('버블','산점','사분면'):
         n-=int(k!='산점')
         def norm(a,q):
@@ -34,28 +36,17 @@ def plot(canvas,item,scale,rect,text,line):
             line(x,yy(-1),x+w,yy(-1),INK)
             line(xx(-1),y,xx(-1),y+h,INK)
         for i in range(n):
-            r=48*math.sqrt(v[2][i]/max(v[2][:n])) if k=='버블' else 7
+            r=min(w,h)*.134*math.sqrt(v[2][i]/max(v[2][:n])) if k=='버블' else 7
             dot(xx(i),yy(i),r,p[i])
-            text(xx(i)-20,yy(i)-r-3,cats[i],15,INK)
+
         legend(cats[:n])
-        return
-    if k=='히트맵':
-        top=max([abs(q) for a in v for q in a if q is not None]+[1])
-        for j,a in enumerate(v):
-            col=233+j*602/len(v)
-            text(col+7,228,names[j],16,INK,True)
-            for i,q in enumerate(a):
-                r=246+i*357/n
-                if j==0: text(65,r+178/n,cats[i],16,INK)
-                rect(col,r,602/len(v)-3,357/n-3,'#EEEEEE' if q is None else '#C16C33' if q<0 else '#286398' if q/top>.5 else '#C6DBEE')
-                text(col+9,r+178/n,fmt(q),17,'white' if q and (q<0 or q/top>.5) else INK)
         return
     if k=='토네이도':
         limit=max(abs(z) for a in v for z in a) or 1
         for j,c in enumerate(cats):
             yp=y+(j+.5)*h/n
-            text(58,yp+8,c,16,INK)
-            for i in range(2): rect(510,yp-14,v[i][j]*302/limit,28,p[i])
+            text(left,yp+8,c,16,INK)
+            for i in range(2): rect(x+w*.58,yp-14,v[i][j]*w*.39/limit,28,p[i])
         legend(names)
         return
     if k=='슬로프':
@@ -63,9 +54,9 @@ def plot(canvas,item,scale,rect,text,line):
         hi=max(0,*v[0],*v[1])
         for i,c in enumerate(cats):
             a,b=[y+h*(hi-u[i])/(hi-lo or 1) for u in v]
-            line(158,a,762,b,p[i])
-            dot(158,a,6,p[i])
-            dot(762,b,6,p[i])
+            line(x+.25*w,a,x+.75*w,b,p[i])
+            dot(x+.25*w,a,6,p[i])
+            dot(x+.75*w,b,6,p[i])
         legend(cats)
         return
     if k=='워터폴':

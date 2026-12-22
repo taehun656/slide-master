@@ -87,7 +87,7 @@ def matrix(lines,title):
             ss=series[start:start+4]
             unit='단위 미지정' if u.startswith('?') else u
             if all(None not in t['values'] for t in ss): ss=_category_series({'series':ss},labels)
-            result.append(dict(axis=head[0],cats=labels,series=ss,unit=unit,caption=title[:48]))
+            result.append(dict(axis=head[0],cats=labels,series=ss,unit=unit,caption=title))
     return result
 
 def read_source(text,title):
@@ -115,7 +115,7 @@ def previous(text):
 
 def table_page(t):
     names=[s['name'] for s in t['series']]
-    return dict(title=t['caption'] or names[0],points=[' · '.join(names)[:86]])
+    return dict(title=t['caption'] or names[0],points=[' · '.join(names)])
 def source_pages(text,title):
     tables,lines=read_source(text,title)
     if not tables: tables=previous(text)

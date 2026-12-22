@@ -1,28 +1,44 @@
+import typography,font_pair
 import tkinter as tk
 from tkinter import ttk,messagebox as mb
 from records import LAYOUTS,CHARTS
-from layout import scene,INK,LIGHT
+from layout import plans,INK,LIGHT
 from native import palette,labels
 def paint(canvas,items,s):
     canvas.delete('all')
     def rect(x,y,w,h,c): canvas.create_rectangle(x*s,y*s,(x+w)*s,(y+h)*s,fill=c,outline='')
     def line(x,y,x2,y2,c): canvas.create_line(x*s,y*s,x2*s,y2*s,fill=c,width=2)
     def text(x,y,v,size,c,b=False):
-        canvas.create_text(x*s,y*s,anchor='sw',text=v,fill=c,font=('Malgun Gothic',-max(7,round(size*s)),'bold' if b else 'normal'))
+        canvas.create_text(x*s,y*s,anchor='sw',text=v,fill=c,font=(typography.faces[0 if b else 1],-max(7,round(size*s)),'bold' if b else 'normal'))
     for it in items:
-        if it[0] in ('special','more','heat'):
+        if it[0] in ('special','more'):
             from preview12 import plot
             plot(canvas,it,s,rect,text,line)
         if it[0]=='rect': rect(*it[1:])
         if it[0]=='text': text(*it[1:])
         if it[0]=='poly': canvas.create_polygon(*[v*s for pt in it[1] for v in pt],fill=it[2])
-        if it[0]=='table':
+        if it[0] in ('table','heat'):
+            from native import table_plan
             _,x,y,w,h,t,accent=it
-            rows=labels(t)
-            rowh=h/len(rows)
-            for i,row in enumerate(rows):
-                rect(x,y+i*rowh,w,rowh,accent if not i else LIGHT if i%2 else 'white')
-                for j,v in enumerate(row): text(x+10+j*w/len(row),y+(i+.65)*rowh,v[:15],16,'white' if not i else INK)
+            widths,heights,size,lines=table_plan(t,w,h)
+            ymax=max([abs(q) for a in t['series'] for q in a['values'] if q is not None]+[1])
+            for i,row in enumerate(lines):
+                xx=x
+                for j,cell in enumerate(row):
+                    bg=accent if not i else LIGHT if i%2 else 'white'
+                    fg='white' if not i else INK
+                    if i and j and it[0]=='heat':
+                        q=t['series'][j-1]['values'][i-1]
+                        ratio=abs(q or 0)/ymax
+                        target=(33,87,145) if (q or 0)>0 else (198,92,28)
+                        bg='#'+''.join(f'{round(249*(1-ratio)+z*ratio):02X}' for z in target) if q!=None else '#E0E6EA'
+                        if ratio>.53:fg='white'
+                    rect(xx,y,widths[j]-1,heights[i]-1,bg)
+                    for z,v in enumerate(cell):
+                        pos=xx+9 if not j else xx+widths[j]-10-typography.width(v,size,not i)
+                        text(pos,y+heights[i]/2+size*(.48+1.35*(z-(len(cell)-1)/2)),v,size,fg,not i)
+                    xx+=widths[j]
+                y+=heights[i]
         if it[0]!='chart': continue
         _,x,y,w,h,t,kind,accent=it
         pal=palette(accent)
@@ -42,14 +58,15 @@ def paint(canvas,items,s):
         span=high-low or 1
         h-=65
         for i,a in enumerate(series):
-            text(x+10+i*w/len(series),y+h+60,a['name'][:16],15,pal[i],True)
+            text(x+10+i*w/len(series),y+h+60,a['name'],15,pal[i],True)
         if kind=='가로막대':
-            x+=174
-            w-=184
+            pad=max(175,max(typography.width(v,15) for v in t['cats'])+15)
+            x+=pad
+            w-=pad+10
             zero=x-low*w/span
             line(zero,y,zero,y+h,INK)
             for j,v in enumerate(t['cats']):
-                text(x-173,y+(j+.65)*h/n,v[:11],15,INK)
+                text(x-pad,y+(j+.65)*h/n,v,15,INK)
                 for i,a in enumerate(series):
                     num=a['values'][j]
                     if num is not None: rect(zero,y+(j+.12+i*.75/len(series))*h/n,num*w/span,h/n*.72/len(series),pal[i])
@@ -61,7 +78,7 @@ def paint(canvas,items,s):
             last=None
             for j,num in enumerate(a['values']):
                 mid=x+w*(j+.5)/n
-                if not i: text(mid-23,y+h+28,t['cats'][j][:8],14,INK)
+                if not i: text(mid-23,y+h+28,t['cats'][j],14,INK)
                 if num is None:
                     last=None
                     continue
@@ -77,7 +94,9 @@ def paint(canvas,items,s):
                     bw=w/n*.62/len(series)
                     rect(mid-w/n*.31+i*bw,top,bw,zero-top,pal[i])
 
-def open_preview(app,entries,style,choices):
+def open_preview(app,entries,style,choices,pair):
+    head,hw,body,bw=pair
+    typography.configure(font_pair.resolve(head,hw) or '맑은 고딕',font_pair.resolve(body,bw) or '맑은 고딕')
     w=tk.Toplevel(app)
     w.title('페이지별 배치 및 차트')
     w.transient(app)
@@ -93,6 +112,8 @@ def open_preview(app,entries,style,choices):
     page=combo('페이지',[f'{i+1}. '+p['title'] for i,(p,_) in enumerate(entries)],23)
     layout=combo('배치',LAYOUTS,13)
     chart=combo('차트',CHARTS,14)
+    mode=combo('해설',['자동','측면','하단'],6)
+    part=combo('분할',['1'],4)
     s=min(.78,(w.winfo_screenwidth()-90)/1280,(w.winfo_screenheight()-260)/720)
     canvas=tk.Canvas(w,width=1280*s,height=720*s,highlightthickness=0)
     canvas.pack()
@@ -104,19 +125,27 @@ def open_preview(app,entries,style,choices):
         try:
             p,t=entries[i]
             l,c=layout.get(),chart.get()
-            items,ll,cc=scene(p,t,style,i+1,len(entries),l,c)
+            opts=(l,c,mode.get())
+            plan=plans(entries,style,{**choices,i:opts})
+            group=[(n,r) for n,(parent,r) in enumerate(plan,1) if parent==i]
+            pos=min(max(part.current(),0),len(group)-1)
+            part['values']=[str(x+1) for x in range(len(group))]
+            part.current(pos)
+            num,(items,ll,cc)=group[pos]
             paint(canvas,items,s)
-            choices[i]=(l,c)
-            message.set(f'{style[0]}   /   {ll}   /   {cc}   ·   적용됨'+('   ·   '+t['caption']+'   '+t['unit'] if t else ''))
+            choices[i]=opts
+            message.set(f'{num}/{len(plan)}장   ·   {style[0]}   /   {ll}   /   {cc}   ·   적용됨'+('   ·   '+t['caption']+'   '+t['unit'] if t else ''))
         except ValueError as e:
             message.set('적용 안 됨 · '+str(e))
     def select(*_):
-        l,c=choices.get(page.current(),('자동','자동'))
+        l,c,m=(tuple(choices.get(page.current(),('자동','자동')))+('자동',))[:3]
+        mode.set(m)
+        part.current(0)
         layout.set(l)
         chart.set(c)
         update()
     page.bind('<<ComboboxSelected>>',select)
-    for combo in (layout,chart): combo.bind('<<ComboboxSelected>>',update)
+    for combo in (layout,chart,mode,part): combo.bind('<<ComboboxSelected>>',update)
     ttk.Button(bar,text='닫기',command=w.destroy).pack(side='right')
     select()
     return w

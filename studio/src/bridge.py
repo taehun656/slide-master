@@ -32,7 +32,7 @@ class Server:
             cwd=root,env=env,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,creationflags=subprocess.CREATE_NO_WINDOW)
         threading.Thread(target=self.reader,daemon=True).start()
         try:
-            self.call('initialize',{'clientInfo':{'name':'slide_master_studio','title':'Slide Master Studio','version':'1.2.0'}})
+            self.call('initialize',{'clientInfo':{'name':'slide_master_studio','title':'Slide Master Studio','version':'1.3.0'}})
             self.send({'method':'initialized'})
         except Exception:
             self.close()

@@ -16,13 +16,26 @@ def fill(obj,c):
     obj.fill.fore_color.rgb=rgb(c)
 def labels(t):
     return [[re.sub(r'\[[^\]]+\]','',t['axis'])]+[s['name'] for s in t['series']]]+[[c]+[fmt(s['values'][i]) for s in t['series']] for i,c in enumerate(t['cats'])]
+def table_plan(t,w,h):
+    from typography import width
+    data=labels(t)
+    cols=len(data[0])
+    first=min(.43*w,max(.23*w,max(width(r[0],20) for r in data)+20))
+    widths=[first]+[(w-first)/(cols-1)]*(cols-1)
+    for size in range(23,15,-1):
+        lines=[[wrap(s,widths[j]-23,size,i==0) for j,s in enumerate(row)] for i,row in enumerate(data)]
+        heights=[max(len(a) for a in r)*size*1.44+8 for r in lines]
+        if sum(heights)<=h and all(len(a)==1 for row in lines[1:] for a in row[1:]):
+            slack=(h-sum(heights))/len(lines)
+            return widths,[a+slack for a in heights],size,lines
+    raise OverflowError()
 def add_table(slide,item,font):
     _,x,y,w,h,t,c=item
     data=labels(t)
     rows,cols=len(data),len(data[0])
     table=slide.shapes.add_table(rows,cols,*map(unit,(x,y,w,h))).table
-    first=max(w/cols,w*.29)
-    widths=[first]+[(w-first)/(cols-1)]*(cols-1)
+    widths,heights,size,lines=table_plan(t,w,h)
+    for j,a in enumerate(heights):table.rows[j].height=unit(a)
     for j,width in enumerate(widths): table.columns[j].width=unit(width)
     for i,row in enumerate(data):
         for j,s in enumerate(row):
@@ -30,10 +43,8 @@ def add_table(slide,item,font):
             cell.margin_top=cell.margin_bottom=Pt(0)
             cell.margin_left=cell.margin_right=Pt(5)
             cell.vertical_anchor=MSO_ANCHOR.MIDDLE
-            size=21
-            while size>11 and len(wrap(s,widths[j]-22,size))*size*1.34>h/rows-3: size-=1
-            if len(wrap(s,widths[j]-22,size))*size*1.34>h/rows-2: raise ValueError('표의 긴 항목을 줄이거나 표를 두 개로 나누세요.')
-            cell.text='\n'.join(wrap(s,widths[j]-22,size))
+            cell.text=chr(10).join(lines[i][j])
+            cell.text_frame.word_wrap=False
             fill(cell,c if not i else LIGHT if i%2 else WHITE)
             for p in cell.text_frame.paragraphs:
                 p.alignment=PP_ALIGN.RIGHT if j else PP_ALIGN.LEFT
@@ -55,13 +66,13 @@ def add_chart(slide,item,font):
     chart=slide.shapes.add_chart(typ,*map(unit,(x,y,w,h)),data).chart
     chart.has_title=False
     chart.font.name=font
-    chart.font.size=Pt(11)
+    chart.font.size=Pt(13)
     chart.font.color.rgb=rgb(INK)
     chart.has_legend=len(t['series'])>1 or kind=='구성비'
     if chart.has_legend:
         chart.legend.position=XL_LEGEND_POSITION.BOTTOM
         chart.legend.include_in_layout=False
-        chart.legend.font.size=Pt(11)
+        chart.legend.font.size=Pt(13)
     pal=palette(accent)
     for i,series in enumerate(chart.series):
         c=pal[i]
@@ -81,8 +92,8 @@ def add_chart(slide,item,font):
     if kind!='구성비':
         axis=chart.category_axis
         axis.tick_label_position=XL_TICK_LABEL_POSITION.LOW
-        axis.tick_labels.font.size=Pt(10 if len(t['cats'])<=8 else 9)
-        chart.value_axis.tick_labels.font.size=Pt(10)
+        axis.tick_labels.font.size=Pt(13 if len(t['cats'])<=8 else 11)
+        chart.value_axis.tick_labels.font.size=Pt(12)
         if t['unit']=='%': chart.value_axis.tick_labels.number_format='0.##%'
         chart.value_axis.has_major_gridlines=True
         chart.value_axis.major_gridlines.format.line.color.rgb=rgb('#D6E0E8')
@@ -95,11 +106,12 @@ def add_chart(slide,item,font):
             plot=chart.plots[0]
             plot.has_data_labels=True
             plot.data_labels.show_value=True
-            plot.data_labels.font.size=Pt(11)
+            plot.data_labels.font.size=Pt(13)
             plot.data_labels.font.color.rgb=rgb(INK)
             if t['unit']=='%': plot.data_labels.number_format='0.##%'
             from pptx.enum.chart import XL_LABEL_POSITION
             plot.data_labels.position=XL_LABEL_POSITION.OUTSIDE_END
+        if kind!='선': chart.plots[0].gap_width=90 if len(t['cats'])>=4 else 145
         if kind=='누적': chart.plots[0].overlap=100
         if kind=='가로막대': axis.reverse_order=True
     else:
@@ -109,7 +121,7 @@ def add_chart(slide,item,font):
         plot.data_labels.show_percentage=True
         from pptx.enum.chart import XL_LABEL_POSITION
         plot.data_labels.position=XL_LABEL_POSITION.OUTSIDE_END
-        plot.data_labels.font.size=Pt(11)
+        plot.data_labels.font.size=Pt(13)
     chart_el=chart._chartSpace.find(qn('c:chart'))
     gap=chart_el.find(qn('c:dispBlanksAs'))
     if gap is None:

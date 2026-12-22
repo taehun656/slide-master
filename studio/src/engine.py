@@ -40,7 +40,7 @@ def parse(s):
     for page in d:
         if not isinstance(page,dict) or not isinstance(page.get('title'),str) or not isinstance(page.get('points'),list) or not 1<=len(page['points'])<=4: raise ValueError('제목과 본문 1~4개를 확인하세요.')
         for i,t in enumerate([page['title']]+page['points']):
-            if not isinstance(t,str) or not t.strip() or len(t)>(48 if i==0 else 88) or re.search(r'[\x00-\x1f\ud800-\udfff]',t): raise ValueError('제목 48자, 항목 88자 이내 한 줄로 작성하세요.')
+            if not isinstance(t,str) or not t.strip() or len(t)>(86 if i==0 else 220) or re.search(r'[\x00-\x1f\ud800-\udfff]',t): raise ValueError('제목 86자, 항목 220자 이내 한 줄로 작성하세요.')
     return d
 
 def polish(s):
@@ -50,16 +50,18 @@ def polish(s):
     return s
 
 
-from layout import scene
+from layout import plans
 import strategy
 from native import add_chart,add_table,underlying
 import os
 def compose(entries,style,choices):
-    return [scene(p,t,style,i+1,len(entries),*choices.get(i,('자동','자동'))) for i,(p,t) in enumerate(entries)]
+    return [s for _,s in plans(entries,style,choices)]
 def render(entries,path,style,pair,root,choices):
     head,hw,body,bw=pair
     head=font_pair.resolve(head,hw) or '맑은 고딕'
     body=font_pair.resolve(body,bw) or '맑은 고딕'
+    import typography
+    typography.configure(head,body)
     scenes=compose(entries,style,choices)
     with tempfile.TemporaryDirectory(dir=root) as tmp:
         files=[]
@@ -85,7 +87,7 @@ def render(entries,path,style,pair,root,choices):
         dest=Path(tmp)/'slides.pptx'
         create_pptx_with_native_svg(files,dest,canvas_format='ppt169',workers=1,verbose=False,transition=None,use_compat_mode=False,pptx_structure='flat',native_objects=True)
         deck=Presentation(dest)
-        if len(deck.slides)!=len(entries): raise ValueError('슬라이드 수 확인 실패')
+        if len(deck.slides)!=len(scenes): raise ValueError('슬라이드 수 확인 실패')
         for slide,(items,_,_) in zip(deck.slides,scenes):
             for item in items:
                 if item[0]=='chart': add_chart(slide,item,body)

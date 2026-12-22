@@ -9,22 +9,6 @@ from lxml import etree as E
 import io,zipfile
 from pathlib import Path
 
-def wordwrap(s,width,sz):
-    factor=lambda ch: 1 if unicodedata.east_asian_width(ch) in ('W','F') else .62
-    length=lambda word: sum(map(factor,word))*sz
-    rows=[]
-    line=''
-    for word in s.split():
-        full=(line+' '+word).strip()
-        if line and length(full)>width*.96:
-            rows.append(line)
-            line=''
-        if length(word)>width*.96:
-            chunks=wrap(word,width,sz)
-            rows+=chunks[:-1]
-            line=chunks[-1]
-        else: line=(line+' '+word).strip()
-    return rows+[line]
 def kindof(axis):
     return next((k for k in TYPES if '['+k+']' in axis),None)
 def mapped(rows,title,kind):
@@ -40,7 +24,7 @@ def mapped(rows,title,kind):
             if s.endswith('%') and m[2]!='%': raise ValueError('백분율과 머리글의 단위를 확인하세요.')
             vals.append(number(s.removesuffix('%')))
         ss.append(dict(name=h,unit=m[2],values=vals))
-    return dict(axis=head[0],cats=[r[0] for r in rows[1:]],series=ss,unit=ss[0]['unit'],caption=title[:48],kind=kind)
+    return dict(axis=head[0],cats=[r[0] for r in rows[1:]],series=ss,unit=ss[0]['unit'],caption=title,kind=kind)
 
 def values(t):
     return [s['values'] for s in t['series']]
@@ -105,9 +89,9 @@ def facts(t,k):
     return cats,names,v
 
 
-def payload(t,k,accent):
+def payload(t,k,accent,area):
     cats,names,v=facts(t,k)
-    p=dict(x=54,y=198,width=810,height=438,style={'colors':palette(accent)},show_legend=True)
+    p=dict(x=area[0],y=area[1],width=area[2],height=area[3],style={'colors':palette(accent)},show_legend=True)
     if k=='워터폴':
         p.update(type='waterfall',categories=cats,values=v[0],subtotals=[i for i,c in enumerate(cats) if i in (0,len(cats)-1) or c.startswith('소계')],show_legend=False)
     if k in ('혼합','파레토'):
@@ -128,76 +112,6 @@ def payload(t,k,accent):
         p.update(type='bubble' if k=='버블' else 'scatter',series=series,axes=axes)
     return p
 
-def design(page,t,style,idx,total,k):
-    cats,names,v=facts(t,k)
-    ink=dark(style[1])
-    accent=style[1]
-    ops=[]
-    def rect(x,y,w,h,c): ops.append(('rect',x,y,w,h,c))
-    def text(x,y,s,sz=19,c=INK,b=False): ops.append(('text',x,y,s,sz,c,b))
-    def block(x,y,w,h,s,sz,c=INK,b=False):
-        while sz>=12:
-            lines=wordwrap(s,w,sz)
-            if len(lines)*sz*1.3<=h: break
-            sz-=1
-        if sz<12: raise ValueError('해설을 줄이세요.')
-        for j,line in enumerate(lines): text(x,y+sz+j*sz*1.3,line,sz,c,b)
-    rect(0,0,1280,720,WHITE)
-    rect(0,0,1280,8,accent)
-    text(57,46,k+'   /   '+f'{idx:02} — {total:02}',17,ink,True)
-    block(55,57,1170,65,page['title'],37,INK,True)
-    rect(55,132,1170,2,accent)
-    label='  ·  '.join(names)
-    if k in ('버블','산점','사분면'): label='    '.join(a+'  '+b for a,b in zip(['X','Y','크기'],names))
-    if k in ('혼합','파레토'): label='막대  '+names[0]+'  (왼쪽)     선  '+('누적 비중(%)' if k=='파레토' else names[1])+'  (오른쪽)'
-    if k=='워터폴': label=names[0]+'   /   계획과 실적은 절대액, 나머지는 증감액'
-    block(55,147,804,46,label,18,MUTED,True)
-    rect(889,153,337,506,tint(accent))
-    rect(889,153,337,6,accent)
-    q=CASES[TYPES.index(k)][1]
-    if t.get('caption')!=CASES[TYPES.index(k)][2]: q='자료에서 확인한 핵심 내용'
-    block(913,179,288,91,q,23,ink,True)
-    rect(913,285,286,2,WHITE)
-    notes=page['points']
-    for j,s in enumerate(notes): block(913,300+j*342/len(notes),285,334/len(notes)-7,s,19,INK)
-    n=len(cats)
-    footer=''
-    if k in ('워터폴','혼합','파레토','버블','산점','사분면'):
-        ops.append(('special',t,k,accent))
-        if k=='워터폴':
-            footer='   '.join(f'{a} {fmt(b) if j in (0,n-1) or a.startswith("소계") else format(b,"+g")}' for j,(a,b) in enumerate(zip(cats,v[0])))
-        if k in ('버블','사분면'): footer=f'기준선    X {fmt(v[0][-1])}    /    Y {fmt(v[1][-1])}     ·     각 점은 범례의 사업 또는 조직을 뜻합니다.'
-        if k=='파레토': footer='누적 비중  =  왼쪽부터 누적한 값 ÷ 전체 합계'
-    elif k=='히트맵':
-        ops.append(('heat',55,204,802,426,t,ink))
-        footer='음수는 주황, 양수는 파랑으로 표시합니다. 진할수록 절댓값이 크며 — 는 미집계입니다.'
-    elif k in ('불릿','덤벨'):
-        vals=v[0]+v[1]
-        low,high=min([0]+vals),max([0]+vals)
-        def pos(z): return 259+(z-low)/(high-low or 1)*427
-        h=388/n
-        for i,a in enumerate(cats):
-            y=224+h*(i+.5)
-            block(56,y-19,182,40,a,17,INK,True)
-            rect(257,y-2,430,4,'#DCE6F0')
-            b,e=pos(v[0][i]),pos(v[1][i])
-            if k=='불릿':
-                if b>259: rect(259,y-11,b-259,22,ink)
-                rect(e-2,y-20,5,40,'#E38637')
-            else:
-                rect(min(b,e),y-3,max(abs(b-e),2),6,'#91A7BD')
-                rect(b-8,y-8,16,16,'#E38637')
-                rect(e-7,y-7,14,14,ink)
-            block(712,y-18,146,38,fmt(v[0][i])+' / '+fmt(v[1][i]),17,INK,True)
-        footer='남색은 실적, 주황 세로선은 목표입니다.' if k=='불릿' else '주황은 첫 번째 값, 남색은 두 번째 값입니다.'
-    else:
-        ops.append(('more',55,191,807,450,t,k,accent))
-        if k=='100% 누적': footer='원자료의 절대액을 내장하고 범주별 합계를 100%로 표시합니다.'
-        if k=='토네이도': footer='기준 대비 변화폭이 큰 순서입니다. 각 시나리오는 독립적입니다.'
-    if footer: block(55,653,810,52,footer,16,MUTED)
-    return ops,'전략 분석',k
-
-
 def draw_native(slide,item,font):
     from pptx.chart.data import CategoryChartData
     from pptx.enum.chart import XL_CHART_TYPE as CT,XL_LEGEND_POSITION,XL_TICK_LABEL_POSITION
@@ -215,7 +129,7 @@ def draw_native(slide,item,font):
                 target=(33,87,145) if (q or 0)>0 else (198,92,28)
                 bg='#'+''.join(f'{round(249*(1-ratio)+z*ratio):02X}' for z in target)
                 fill(c,bg if q is not None else '#E0E6EA')
-                for par in c.text_frame.paragraphs: par.font.color.rgb=rgb(WHITE if ratio>.60 else INK)
+                for par in c.text_frame.paragraphs: par.font.color.rgb=rgb(WHITE if ratio>.53 else INK)
         return
     _,x,y,w,h,t,k,accent=item
     cats,names,v=facts(t,k)
@@ -269,9 +183,21 @@ def tune(path,scenes):
             b=z.read(info)
             m=re.match(r'ppt/charts/chart(?:Ex)?(\d+)01\.xml$',info.filename)
             if m and int(m[1]) in active:
-                _,t,k,_=active[int(m[1])]
+                _,t,k,_,_=active[int(m[1])]
                 root=E.fromstring(b)
                 if k!='워터폴':
+                    for run in root.xpath('//a:defRPr|//a:rPr',namespaces=ns):run.set('sz','1350')
+                    for marker in root.xpath('//c:marker/c:symbol',namespaces=ns):
+                        marker.set('val','circle')
+                        if marker.getparent().find('c:size',ns) is None:
+                            marker.addnext(E.Element('{'+ns['c']+'}size',val='12'))
+                        col=marker.getparent().getparent().find('c:spPr/a:solidFill/a:srgbClr',ns)
+                        value=col.get('val') if col is not None else 'E08E34'
+                        mk=marker.getparent()
+                        old=mk.find('c:spPr',ns)
+                        if old is not None:mk.remove(old)
+                        mk.append(E.fromstring('<c:spPr xmlns:c="'+ns['c']+'" xmlns:a="'+ns['a']+'"><a:solidFill><a:srgbClr val="'+value+'"/></a:solidFill><a:ln><a:noFill/></a:ln></c:spPr>'))
+                    for ln in root.xpath('//c:lineChart/c:ser/c:spPr/a:ln',namespaces=ns):ln.set('w','38000')
                     chart=root.find('c:chart',ns)
                     if chart.find('c:legend',ns) is None:
                         legend=E.fromstring('<c:legend xmlns:c="'+ns['c']+'"><c:legendPos val="b"/><c:layout/><c:overlay val="0"/></c:legend>')

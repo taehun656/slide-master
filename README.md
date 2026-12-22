@@ -9,11 +9,11 @@
 
 ---
 
-## Windows용 Slide Master Studio 1.2.0
+## Windows용 Slide Master Studio 1.3.0
 
-[Windows x64 Setup.exe 다운로드](https://github.com/taehun656/slide-master/releases/download/studio-v1.2.0/Setup.exe) · [샘플과 SHA256SUMS](https://github.com/taehun656/slide-master/releases/tag/studio-v1.2.0) · [사용법과 소스](studio/README.md)
+[최신 Windows x64 설치 파일](https://github.com/taehun656/slide-master/releases/latest/download/Setup.exe) · [1.3.0 샘플과 SHA256SUMS](https://github.com/taehun656/slide-master/releases/tag/studio-v1.3.0) · [전후 비교](https://github.com/taehun656/slide-master/releases/download/studio-v1.3.0/Before-After.png) · [사용법과 소스](studio/README.md)
 
-**미서명 설치 파일**입니다. 로컬에서 Excel과 텍스트로 편집 가능한 PPTX를 만들 수 있습니다. 전략 차트 12종 중 9종은 내장 Excel 차트이고, 나머지는 도형 또는 표입니다. 66개 스타일은 6개 구조 계열을 사용합니다. 구독 초안에는 별도 공식 도구와 로그인, 자료 전송 동의가 필요합니다. Claude Code는 수동 연동입니다. Office 연속 편집 검증 중 두 번째 차트에서 COM 연결이 끊겼습니다. [검증 범위와 제한](studio/README.md#결과와-검증-범위)을 확인하세요.
+**미서명 설치 파일**입니다. Excel 표와 텍스트로 편집 가능한 PPTX를 만들 수 있습니다. 1.3은 글자 폭과 표의 크기를 반영해 차트와 해설을 배치하고 긴 본문을 나눕니다. 전략 차트 12종 중 9종은 내장 Excel 차트이고 나머지는 도형 또는 표입니다. 수치를 편집해도 보조표와 해설은 자동 갱신되지 않습니다. 구독 초안은 별도 공식 도구와 로그인, 자료 전송 동의가 필요합니다. Claude Code는 수동 연동입니다. [검증 범위와 제한](studio/README.md#결과와-검증-범위)을 확인하세요.
 
 ## PPT 양식 66개에서 고르기
 
