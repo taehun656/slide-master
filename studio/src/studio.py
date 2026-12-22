@@ -9,7 +9,7 @@ from preview import open_preview
 choices={}
 
 base=Path(__file__).resolve().parent
-root=Path(os.environ['LOCALAPPDATA'])/'SlideMasterStudio'
+root=Path(os.environ['LOCALAPPDATA'])/'SlideMasterStudio2'
 root.mkdir(exist_ok=True,parents=True)
 work=root/'work'
 work.mkdir(exist_ok=True)
@@ -18,7 +18,7 @@ styles=json.loads((base/'styles.json').read_text(encoding='utf8'))
 pairs=sum(font_pair.PRESETS.values(),[])
 fonts=font_setup.Setup()
 app=tk.Tk()
-app.title('Slide Master Studio 1.4.0')
+app.title('Slide Master Studio 2.0.0')
 app.geometry('1080x740')
 app.minsize(960,660)
 app.configure(bg='#eef2f7')

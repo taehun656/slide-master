@@ -1,6 +1,6 @@
 # Windows x64 소스 빌드
 
-검증한 환경은 Windows x64, python.org의 CPython 3.11.9 x64(Tcl/Tk 포함), PyInstaller 6.22.3, NSIS 3.0.4.1입니다. 아래 작업은 개발자용입니다. 공개 릴리스의 소스 압축을 풀거나 해당 태그를 새 폴더에 체크아웃하세요. 루트의 숨김 폴더 `.claude`도 필요합니다. 기존 작업 폴더를 덮어쓰지 마세요.
+검증한 환경은 Windows x64, python.org의 CPython 3.11.9 x64(Tcl/Tk 포함), PyInstaller 6.22.3, NSIS 3.0.4.1, .NET Framework 4.8과 WebView2 Runtime입니다. 아래 작업은 개발자용입니다. 공개 릴리스의 소스 압축을 풀거나 해당 태그를 새 폴더에 체크아웃하세요. 루트의 숨김 폴더 `.claude`도 필요합니다. 기존 작업 폴더를 덮어쓰지 마세요.
 
 ## 준비
 
@@ -8,6 +8,8 @@
 
 ```powershell
 Set-Location studio
+Invoke-WebRequest -Uri 'https://api.nuget.org/v3-flatcontainer/microsoft.web.webview2/1.0.2903.40/microsoft.web.webview2.1.0.2903.40.nupkg' -OutFile w.zip
+if ((Get-FileHash w.zip -Algorithm SHA256).Hash -ne 'EF128016DD1E51C59178C827ED5B8AA3322C57AFA8675D930F8109505542AD74') { throw 'WebView2 SDK SHA256 mismatch' }
 py -3.11 -m venv env
 .\env\Scripts\python.exe -m pip install -r src\requirements.txt
 Invoke-WebRequest -Uri 'https://github.com/electron-userland/electron-builder-binaries/releases/download/nsis-3.0.4.1/nsis-3.0.4.1.7z' -OutFile nsis.7z
@@ -19,11 +21,13 @@ if ($LASTEXITCODE -ne 0) { throw 'Build failed' }
 Get-FileHash Setup.exe -Algorithm SHA256
 ```
 
-빌드는 상위 저장소의 공개 템플릿·글꼴 목록과 엔진을 사용합니다. 1.4.0 소스는 studio-v1.4.0 태그를 사용하세요. 기반 커밋은 7a4ad0c131395288e8517698cc8194fe28dcc239입니다. src/build.py가 styles.json과 geometry.json을 다시 만들고 의존성 고지를 수집한 후 dist/SlideMasterStudio와 Setup.exe를 생성합니다. 공개 폴더 구조에 맞게 빌드 입력 경로만 조정했습니다. 실행 소스는 검증본과 같습니다. 환경·시간·압축에 따라 바이너리 해시가 달라질 수 있습니다. NSIS는 Setup.exe 이름에 대해 Windows 호환성 관련 경고 9000을 냅니다. 신뢰할 수 있는 전용 폴더에서 실행하세요.
+빌드는 상위 저장소의 공개 템플릿·글꼴 목록과 엔진을 사용합니다. 2.0.0 소스는 studio-v2.0.0 태그를 사용하세요. 기반 커밋은 f6c49b87073e42b7057093e7e0d0f71dfbcadff5입니다. src/build.py가 styles.json과 geometry.json을 다시 만들고 의존성 고지를 수집한 후 dist/SlideMasterStudio와 Setup.exe를 생성합니다. 공개 폴더 구조에 맞게 빌드 입력 경로만 조정했습니다. 실행 소스는 검증본과 같습니다. 환경·시간·압축에 따라 바이너리 해시가 달라질 수 있습니다. NSIS는 Setup.exe 이름에 대해 Windows 호환성 관련 경고 9000을 냅니다. 신뢰할 수 있는 전용 폴더에서 실행하세요.
 
-## 계정 없는 격리 확인
+src/hostbuild.py는 w.zip에서 Microsoft WebView2 컨트롤과 로더 및 고지를 추출하고 .NET Framework의 64비트 csc.exe로 Host.cs를 컴파일합니다. WebView2 Runtime은 시스템에 별도로 설치되어야 합니다. PowerPoint 미리보기와 OCR은 로컬 PowerShell 스크립트를 사용합니다.
 
-새 빌드 폴더에서만 실행하세요. 아래 무인 시험은 실제 시작 메뉴와 사용자 제거 레지스트리 쓰기를 생략합니다. 일반 설치는 현재 사용자에게 등록합니다.
+## 격리 설치 확인
+
+가상 자료만 있는 별도 Windows 시험 계정에서 실행하세요. 사용자 시작 메뉴와 설치 목록 등록을 생략하고 시험 폴더에만 바로가기를 만듭니다. 새 창을 닫기 전에 우측에서 **로컬 작업**을 선택하고 [가상 자료](https://github.com/taehun656/slide-master/releases/download/studio-v2.0.0/Inputs.zip)를 풀어 세 파일을 함께 넣으세요. 3장 요약을 선택해 워터폴을 만들고 첫 장 제목을 수정한 뒤 새 이름으로 저장해 확인하세요.
 
 ```powershell
 if (Test-Path qa) { throw 'Use a fresh build directory' }
@@ -35,26 +39,11 @@ try {
     $env:LOCALAPPDATA = Join-Path $PWD 'qa'
     Start-Process .\Setup.exe -ArgumentList "/S /D=$dest" -Wait
     if (!(Test-Path "$dest\Studio.lnk")) { throw 'Isolation check failed' }
-    Start-Process "$dest\SlideMasterStudio.exe" -ArgumentList '--strategy' -Wait
-    Get-ChildItem qa\SlideMasterStudio\work\Strategy-*\Strategy.*
+    Start-Process "$dest\SlideMasterStudio.exe" -Wait
     Start-Process "$dest\Uninstall.exe" -ArgumentList '/S' -Wait
 } finally {
     $env:LOCALAPPDATA = $original
 }
 ```
 
-예제 미리보기를 확인하고 창을 닫으면 다음 단계가 실행됩니다. 생성한 Strategy.xlsx와 Strategy.pptx를 열어 12장, 차트 9개, 도형 2장과 표 1장을 확인하세요. 예제 생성은 src/demo12.py와 src/cases12.py를 사용하며 src/check12.py에서 내장 데이터 대사를 수행합니다. 설치 폴더는 제거 후 잠시 뒤 사라져야 합니다.
-
-전략 예제 대신 --sample 또는 --boundary 옵션을 사용하면 기본 예제 세 묶음 또는 긴 한국어 해설·결측·음수를 포함한 예제를 만들 수 있습니다. 각 실행 결과는 격리한 작업 폴더 아래 Sample- 또는 Boundary-로 시작하는 별도 폴더에 생성됩니다.
-
-
-## 1.4 색상 확인
-
-Windows PowerPoint 16과 pywin32, Pillow를 설치한 별도 시험 환경에서 빈 results 폴더에 위에서 만든 Strategy.pptx 사본을 넣으세요. Office의 Theme Colors 폴더에 Aspect.xml과 Red Violet.xml이 있어야 합니다. 아래 명령은 시험 사본의 색을 순차 변경하고 매번 저장·재열기한 뒤 results/themes에 PNG를 만듭니다. 기존 결과를 덮어쓰지 않도록 새 폴더를 사용하세요.
-
-```powershell
-python src/office14.py results Strategy
-python src/strip14.py results Strategy
-```
-
-Overview.png에서 워터폴의 증감·합계, 보조축 혼합, 버블과 범례, 불릿 목표선, 히트맵 색상을 비교하세요. Compare1.png부터 Compare4.png까지는 전략 12장 전체를 보여 줍니다.
+1.4에서 유지한 개발용 색상 시험 스크립트는 별도 12장 Strategy.pptx로 실행합니다. Windows PowerPoint와 pywin32가 필요한 선택 시험입니다. 새 results 폴더에 해당 사본을 두고 python src/office14.py results Strategy를 실행하면 Aspect와 Red Violet을 적용한 사본과 렌더가 생성됩니다. 기존 파일이 있는 폴더에서는 실행하지 마세요.

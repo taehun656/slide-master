@@ -1,6 +1,7 @@
 from pathlib import Path
 import json,re,sys,shutil,subprocess,importlib.metadata as md
 repo=Path('..').resolve()
+import hostbuild
 scripts=repo/'.claude/skills/ppt-master/scripts'
 sys.path.insert(0,str(scripts.resolve()))
 from assets import geometry
@@ -22,14 +23,16 @@ lic=Path('licenses')
 lic.mkdir(exist_ok=True)
 for name,path in [('slide-master',repo/'LICENSE'),('nsis','nsis/COPYING'),('Python',Path(sys.base_prefix)/'LICENSE.txt'),('Tk',Path(sys.base_prefix)/'tcl/tk8.6/license.terms')]:
     shutil.copy(path,lic/(name+'.txt'))
+shutil.copytree(Path(md.distribution('pypdfium2')._path)/'licenses',lic/'pdfium',dirs_exist_ok=True)
 for d in md.distributions():
     if d.name.lower() in ('pip','setuptools'): continue
     for f in d.files or []:
         if any(t in f.name.lower() for t in ('licen','copying','notice','copyright')) and not f.name.endswith(('.py','.pyc')):
             shutil.copy(d.locate_file(f),lic/(d.name+'-'+f.name))
-subprocess.run([sys.executable,'-m','PyInstaller','--noconfirm','--onedir','--windowed','--name','SlideMasterStudio','--paths',str(scripts),'--collect-data','pptx','--add-data',str(scripts/'pptx_shapes/data')+';pptx_shapes/data','--add-data',str(scripts/'font_sources.json')+';.','--add-data','src/styles.json;.','--add-data','src/geometry.json;.','--add-data','src/Guide.txt;.','--add-data','licenses;licenses','src/studio.py'],check=True)
+subprocess.run([sys.executable,'-m','PyInstaller','--noconfirm','--onedir','--windowed','--name','SlideMasterStudio','--paths',str(scripts),'--collect-data','pptx','--add-data',str(scripts/'pptx_shapes/data')+';pptx_shapes/data','--add-data',str(scripts/'font_sources.json')+';.','--add-data','src/styles.json;.','--add-data','src/geometry.json;.','--add-data','src/Guide.txt;.','--add-data','licenses;licenses','--collect-all','pypdfium2','--collect-all','pypdfium2_raw','src/main.py'],check=True)
 import clean_template
 base=Path('dist/SlideMasterStudio')
+for item in ('StudioView.exe','Microsoft.Web.WebView2.Core.dll','Microsoft.Web.WebView2.WinForms.dll','WebView2Loader.dll','app.html','ocr.ps1','office.ps1'):shutil.copy(Path('src')/item,base/'_internal'/item)
 files=list(base.rglob('*'))
 Path('src/remove.nsh').write_text('\n'.join(('RMDir' if p.is_dir() else 'Delete')+' "$INSTDIR'+chr(92)+str(p.relative_to(base))+'"' for p in sorted(files,key=lambda p:-len(p.parts))),encoding='utf-8-sig')
 subprocess.run(['nsis/makensis.exe','/INPUTCHARSET','UTF8','src/setup.nsi'],check=True)

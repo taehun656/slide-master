@@ -1,0 +1,146 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Slide Master Studio 2.0</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:14px/1.55 Pretendard,"맑은 고딕",sans-serif;color:var(--foreground,#171717);background:var(--background,#fff)}button,input,textarea,select{font:inherit;color:inherit}button,select{cursor:pointer}button{background:none;border:0;padding:0}button:hover{filter:brightness(.93);text-decoration:underline;text-underline-offset:3px}button:focus-visible,select:focus-visible{outline:3px solid #38bba4}nav,header,.row,.tools,.bar,.steps,.file,.spread{display:flex;align-items:center;gap:10px}.spread,header,nav,.bar{justify-content:space-between}nav{padding:5px 0 12px;flex-wrap:wrap}nav button{font-size:13px;border-radius:8px;padding:7px 11px;color:var(--muted-foreground,#606778)}nav .on{background:var(--primary,#182941);color:var(--primary-foreground,white)}nav small{color:var(--muted-foreground,#657286)}.mock{--ink:#172d44;--sub:#5b6b80;--line:#dce3eb;--teal:#007c70;color:var(--ink);background:#f3f6fa;color-scheme:light;border-radius:var(--radius,14px);overflow:hidden;letter-spacing:-.025em;border:1px solid var(--line)}header{background:#fff;padding:15px 20px;border-bottom:1px solid var(--line);flex-wrap:wrap}header b{font-size:16px;letter-spacing:-.5px}.logo{width:29px;height:29px;border-radius:8px;background:#132d44;display:grid;place-items:center}.version{color:#778697;font-size:11px;letter-spacing:.04em}select,.outline,.main,.chip{border-radius:8px;padding:8px 12px;border:1px solid var(--line);background:white;font-weight:600;font-size:13px}.account{background:#e8f6f0;color:#00665c;border:0;max-width:100%}.main{background:var(--teal);color:#fff;border:0;padding:11px 18px;font-size:14px}.mock small,.sub{color:var(--sub);font-size:12px}.home{max-width:920px;margin:auto;padding:32px 5% 26px}.kicker{color:var(--teal);font-weight:750;font-size:12px;letter-spacing:.06em}h1{font-size:clamp(22px,3.5vw,32px);line-height:1.32;letter-spacing:-.055em;margin:6px 0}p{margin:4px 0 16px}.card{background:#fff;padding:18px;border-radius:14px;border:1px solid var(--line);box-shadow:0 3px 9px #233d5005}.drop{display:flex;align-items:center;justify-content:center;text-align:left;gap:14px;border-radius:10px;border:1px dashed #85b8b0;background:#f2faf8;padding:18px;width:100%;color:#075f59}.drop svg{flex:none}.file{padding:10px 2px;border-bottom:1px solid #edf0f4;font-size:13px}.file span:nth-child(2){flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.file button{color:#718298;font-size:18px;width:22px}.badge{color:#fff;font-size:10px;font-weight:bold;letter-spacing:0;width:36px;text-align:center;border-radius:5px;padding:3px}.label{display:block;font-weight:700;margin:17px 0 8px}textarea{width:100%;border:1px solid var(--line);background:#fff;padding:11px 13px;resize:vertical;border-radius:9px;display:block;line-height:1.55}textarea:focus{outline:2px solid #008678}.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.choice{font-weight:600;font-size:13px;background:white;border-radius:10px;padding:6px;border:1px solid var(--line)}.choice.picked{border-color:var(--teal);box-shadow:0 0 0 1px var(--teal);color:var(--teal)}.mini{display:block;width:100%;border-radius:5px;margin-bottom:5px}.bar{margin-top:19px;flex-wrap:wrap}.tools{flex-wrap:wrap}.editor{display:grid;grid-template-columns:118px minmax(0,1fr) 288px;min-height:510px}.rail,.chat{background:white;padding:16px;border-right:1px solid var(--line)}.rail button{width:100%;text-align:left;font-size:12px;margin:9px 0;color:#536577}.rail .picked{color:var(--teal);font-weight:bold}.rail .picked svg{outline:2px solid var(--teal)}.stage{padding:17px;min-width:0}.slide{container-type:inline-size;background:white;box-shadow:0 3px 12px #142f4812;margin:16px 0;border-top:4px solid var(--deck);padding:5%;aspect-ratio:16/9}.slide h2{font-size:3.55cqw;margin:1.2cqw 0 2cqw;line-height:1.35;letter-spacing:-.04em}.slide .spread{font-size:1.95cqw;color:var(--deck);font-weight:700;letter-spacing:0}.slide svg{display:block;width:100%}.slide .note{font-size:2.15cqw;font-weight:650;background:#f0f5f8;padding:1.3cqw 2cqw;border-left:3px solid var(--deck)}.chat{border-left:1px solid var(--line);border-right:none;display:flex;flex-direction:column;gap:13px}.reply{background:#f2f6fa;border-radius:10px;padding:12px;font-size:13px}.chat .chip{text-align:left;font-size:12px;color:#00665c;line-height:1.45}.chat .main{padding:8px 12px}.chat textarea{font-size:13px}.source{background:#fff;border-radius:9px;padding:13px;margin-top:12px;font-size:13px;overflow-wrap:anywhere}.source summary{cursor:pointer;color:var(--teal);font-weight:650}table{width:100%;border-collapse:collapse;margin-top:10px;font-size:12px}td{padding:6px;border-top:1px solid var(--line)}td:last-child{text-align:right}.warning{font-size:12px;color:#855218;background:#fff7e7;border-radius:8px;padding:9px}.foot{font-size:12px;color:var(--muted-foreground,#697382);margin:10px 0}.mock [hidden]{display:none}.chat .row{flex-wrap:wrap}.stage .spread{flex-wrap:wrap}.rail small{display:block}.user{color:#00675d;font-size:13px}.mini text{letter-spacing:0}
+@media(max-width:1020px){.editor{grid-template-columns:minmax(0,1fr) 235px}.rail{grid-column:1/-1;display:flex;align-items:center;gap:8px;padding:9px 14px}.rail button{margin:0;padding:6px 9px;background:#f2f6fa;border-radius:6px;width:auto}.rail .picked{background:#dff4ef}.rail svg{display:none}.chat{padding:14px}.stage{padding:13px}}
+@media(max-width:760px){.editor{display:block}.chat{display:grid;grid-template-columns:1fr 1fr;gap:9px}.chat>*{grid-column:1/-1}.chat .chip{grid-column:auto}.stage{padding:14px}.slide{margin:10px 0}.rail{flex-wrap:wrap}.chat textarea{min-height:45px}.home{padding:22px 15px}.card{padding:13px}header{padding:11px 13px}.bar{gap:8px}.file small{display:none}.choices{gap:6px}.choice{font-size:12px}.rail small{display:none}}
+@media(max-width:480px){.version,nav small{display:none}.drop{padding:12px;font-size:12px}.choice{font-size:11px}.account{font-size:11px}.main{padding:10px}.rail button{font-size:11px}.chat{display:flex}.bar .main{width:100%}header b{font-size:14px}}
+body{background:#f3f6fa}details#conversation{max-height:130px;overflow:auto;font-size:12px;cursor:pointer}nav{background:white;padding:7px 18px}.mock{border-radius:0;border:none}.home{padding-top:21px}.slide{padding:0;border:0}.slide img{width:100%;display:block}.rail img{width:100%;border:1px solid #dce3eb}.rail .picked img{outline:2px solid var(--teal)}.rail{overflow:auto;max-height:76vh}.rail button,.reply,#refs{overflow-wrap:anywhere}.rail button{display:block}.chat{min-width:0}.file button.view{font-size:12px;width:auto;color:#007c70}.tools select{max-width:180px}dialog{color:#172d44;width:min(660px,92vw);border:0;padding:24px;border-radius:14px}dialog::backdrop{background:#102d4566}pre,#reply{white-space:pre-wrap;overflow-wrap:anywhere}pre{max-height:45vh;overflow:auto;background:#f3f6fa;padding:14px;font:13px/1.7 "맑은 고딕"}button:disabled{opacity:.45;cursor:default}.mini{border:1px solid #e2e8ef}#design{max-width:195px}#heading{max-width:36%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rail button span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.drag{background:#caeee6}#status{max-width:340px}#refs{max-height:37vh;overflow:auto}#refs button{margin:3px}#refs p{margin:4px 0 9px}#files .warning{margin:3px 0}.drop{padding:12px}.bar{margin-top:12px}.label{margin:12px 0 6px}@media(max-width:1020px){.rail{flex-wrap:nowrap}.rail button{flex:0 0 105px}.rail small{display:none}}@media(max-height:820px){.home{padding-top:10px}.home h1{font-size:24px}.sub{margin-bottom:7px}.mini{max-height:91px;object-fit:contain}.card{padding:12px}.drop{padding:8px}.file{padding:6px 0}header{padding:8px 15px}} </style>
+<nav><div class="steps"><button class="on" onclick="go(0)">01　자료와 요청</button><button onclick="go(1)">02　결과와 피드백</button></div><small><button onclick="settings.showModal()">설정 · 사용안내</button></small></nav>
+<section class="mock" id="mock" style="--deck:#153c67">
+<header><div class="row"><div class="logo"><svg viewBox="0 0 30 30" width="23"><path fill="#64dfc3" d="M4 5h22v5H9v4H4z"/><path fill="white" d="M4 20h17v-4h5v9H4zM11 12h8v6h-8z"/></svg></div><b>Slide Master</b><span class="version">STUDIO 2.0</span></div>
+<div class="tools"><small id="status">연결 확인 전</small><button id="connect" class="outline" onclick="auth()">연결</button><select id="ai" class="account" aria-label="AI 연결 방식" onchange="provider()"><option>ChatGPT 구독</option><option>Claude Code</option><option>로컬 작업</option></select></div></header>
+<div id="aihint" class="warning" hidden></div>
+<div class="home" id="home"><div class="kicker">새 프레젠테이션</div><h1>어떤 이야기를 전할까요?</h1><p class="sub">여러 자료를 한 번에 넣어 주세요. 숫자와 설명을 연결해 초안을 만듭니다.</p>
+<div class="card">
+<button class="drop" id="drop" onclick="pick.click()"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M16 21V4m-7 7 7-7 7 7M4 19v7q0 2 2 2h20q2 0 2-2v-7"/></svg><span><b>여기에 파일을 놓거나 클릭해 추가하세요</b><br><small>Excel · Word · PDF · PPTX · 이미지 · 텍스트 · CSV　/　최대 12개</small></span></button>
+<input type=file id=pick multiple hidden accept=".xlsx,.docx,.pdf,.pptx,.png,.jpeg,.jpg,.bmp,.webp,.txt,.md,.csv"><div id="files"></div>
+<label class="label" for="brief">작성 요청</label><textarea id="brief" rows="2" maxlength="1500" placeholder="대상, 전달할 결론, 강조할 차트나 후속 과제를 알려주세요."></textarea>
+<div class="spread"><b class="label">템플릿</b><small><select id="design" onchange="choose(+this.value)"></select></small></div><div class="choices" id="choices"></div>
+<div class="bar"><div class="tools"><select id="lengthOpt" aria-label="슬라이드 분량"><option>분량 자동</option><option>3장 요약</option><option>상세 보고</option></select><small id="count"></small></div><button class="main" id="create" onclick="createDeck()">초안 만들기　→</button></div>
+</div></div>
+<div id="edit" hidden><div class="spread" style="background:white;padding:12px 16px;flex-wrap:wrap;border-bottom:1px solid #dce3eb"><b id="heading"></b><div class="tools"><button class="outline" onclick="go(0)">자료·템플릿</button><button class="outline" id="undo" onclick="jump(-1)">실행 취소</button><button class="outline" id="redo" onclick="jump(1)">다시 실행</button><select id="historyBox" onchange="jump(+this.value-current.cursor)"></select><button class="main" id="saveBtn" onclick="saveAs()">새 이름으로 저장</button></div></div>
+<div id="save" hidden class="warning"><span id="saved"></span> <button onclick="api('open')">파일 열기 ↗</button></div>
+<div id="pending" hidden class="warning">변경안 미리보기　<button class="main" onclick="decide('commit')">변경 적용</button> <button class="outline" onclick="decide('discard')">버리기</button></div><div class="editor"><div class="rail" id="rail"></div><main class="stage"><div class="spread"><b id="page"></b><small id="styleName"></small></div><div class="slide" id="slide"></div><details class="source" id="source"><summary>근거 확인　·　숫자와 원문 보기</summary><div id="refs"></div></details></main>
+<aside class="chat"><div class="spread"><b>AI와 수정하기</b><small><span id="method"></span></small></div><div class="row"><select aria-label="수정 범위" id="scope"><option>현재 장만</option><option>전체 보고서</option></select><small>수치 유지</small></div>
+<details id="conversation"><summary>요청 기록</summary><div id="log"></div></details><div class="user" id="msg"></div><div class="reply" id="reply" aria-live="polite"></div><button class="chip" onclick="revise('short')">제목을 한 줄로 줄여줘</button><button class="chip" onclick="revise('key')">핵심 숫자를 더 크게 보여줘</button><button class="chip" onclick="revise('ref')">이 수치의 출처를 보여줘</button>
+<div><textarea id="prompt" maxlength="1500" rows="2" placeholder="이 장에서 바꿀 점을 입력하세요" aria-label="수정 요청"></textarea><div class="spread" style="margin-top:8px"><small><span id="help">변경안 먼저 확인</span></small><button class="main" onclick="send()">수정 요청 ↑</button></div></div></aside></div></div></section><dialog id="settings"><h2>작업 설정</h2><p>다음 초안에 사용할 글꼴　<select id="font"></select></p>
+<p><label><input type="checkbox" checked id="office"> 설치된 PowerPoint로 실제 미리보기 생성</label></p>
+<p>PowerPoint가 없으면 제작 엔진 미리보기를 사용합니다. 변경 기록은 창을 닫을 때 사라집니다.</p>
+<div class="tools"><button class="outline" onclick="api('fonts')">글꼴 확인</button><button class="outline" onclick="api('advanced')">기존 상세 편집기</button><button class="outline" onclick="api('guide')">사용안내</button><button class="outline" onclick="api('install')">Codex 설치 안내</button><button class="outline" onclick="api('claude')">Claude Code 설치 안내</button><button class="outline" onclick="check()">연결 재검사</button><button class="main" onclick="settings.close()">닫기</button></div></dialog>
+<dialog id="modal"><h3 id="subject"></h3><div id="notice"></div><pre id="bodyText"></pre><button class="outline" hidden id="copyPrompt" onclick="let r=document.createRange();r.selectNodeContents(bodyText);let s=getSelection();s.removeAllRanges();s.addRange(r);this.textContent=document.execCommand('copy')?'복사 완료':'Ctrl+C로 복사하세요'">요청 복사</button><textarea hidden id="answer"  placeholder="공식 Claude Code에서 받은 응답을 붙여 넣으세요."></textarea><div class="bar"><button class="outline" onclick="modal.close()">닫기</button><button class="main" id="proceed"></button></div></dialog>
+<dialog id="busy"><b id="progress"></b>　<button class="outline" onclick="chrome.webview.postMessage({op:'cancel'})">AI 취소</button></dialog>
+<script>
+const $=id=>document.getElementById(id), hooks=new Map(), label=(id,v)=>$(id).textContent=v
+let seq=0,config,styleId=2,pageIndex=0,current,sourceFiles=[],account='연결 확인 전',jobs=0
+function el(tag,parent,txt,cls,fn){let e=document.createElement(tag);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;if(fn)e.onclick=fn;parent.append(e);return e}
+function info(title,text){label('subject',title);label('notice','');label('bodyText',text);copyPrompt.hidden=answer.hidden=proceed.hidden=true;if(!modal.open)modal.showModal()}
+window.onunhandledrejection=e=>{busy.close();info('확인해 주세요',e.reason.message||String(e.reason))}
+chrome.webview.addEventListener('message',e=>{let d=e.data,f=hooks.get(d.id);if(f){hooks.delete(d.id);if(!--jobs)busy.close();d.error?f.reject(Error(d.error)):f.resolve(d.value)}})
+busy.oncancel=e=>e.preventDefault()
+function api(op,params={},msg='처리하고 있습니다…'){
+ if(!jobs++)busy.showModal();label('progress',msg)
+ return new Promise((resolve,reject)=>{hooks.set(++seq,{resolve,reject});chrome.webview.postMessage({op,...params,id:seq})})
+}
+const mode=()=>['chat','claude','local'][ai.selectedIndex]
+function provider(){
+ label('status',[account,'공식 도구에 직접 전달','외부 전송 없음'][ai.selectedIndex]);connect.hidden=mode()==='local';label('connect',mode()==='chat'?(account.startsWith('연결됨')?'재연결':'연결'):'사용법')
+ label('method',ai.selectedOptions[0].textContent)
+ label('help',mode()==='local'?'제목: 새 제목 · 전 → 후':'변경안 먼저 확인')
+ label('aihint',mode()==='local'?'로컬은 원문과 표를 배치합니다. 자유로운 작성과 수정은 구독 연결을 이용하세요.':'Claude Code에서 직접 실행한 응답을 가져옵니다.')
+ aihint.hidden=mode()==='chat'
+}
+async function check(){try{account=await api('status',{},'ChatGPT 구독 확인 중…')}catch(e){account=e.message}provider()}
+async function auth(){
+ if(mode()==='claude')return api('claude')
+ if(!config.codex){await check();if(account.includes('설치'))return api('install')}
+ account=await api('login',{},'공식 브라우저에서 로그인을 완료하세요.');provider()
+}
+async function choose(n){
+ styleId=n;design.value=n;choices.replaceChildren()
+ let order=[2,0,1];if(!order.includes(n))order[2]=n
+ for(let [i,k] of order.entries()){
+ let b=el('button',choices,null,'choice'+(n===k?' picked':''),()=>choose(k))
+ let img=el('img',b,null,'mini');img.src=[2,0,1].includes(k)?config.thumbs[[2,0,1].indexOf(k)]:await api('template',{index:k})
+ el('span',b,(n===k?'✓ ':'')+(['이사회 보고','월간 실적','전략 제안'][[2,0,1].indexOf(k)]||config.styles[k]))}
+}
+function list(){
+ files.replaceChildren()
+ sourceFiles.forEach((f,i)=>{
+ let d=el('div',files,null,'file'),ext=f.name.split('.').pop().toUpperCase().slice(0,3)
+ el('span',d,ext,'badge').style.background=({XLS:'#12835e',PDF:'#cf493d',DOC:'#3269c0'})[ext]||'#546588'
+ el('span',d,f.name);el('button',d,f.count+'행 · 표 '+f.tables+'개 보기','view',async()=>info(f.name,(await api('inspect',{index:i})).map(r=>r.join('   ')).join('\n')))
+ el('button',d,'×','',async()=>{sourceFiles=await api('remove',{index:i});list()}).ariaLabel=f.name+' 제거'
+ if(f.warnings.length)el('small',files,f.warnings.join(' / '),'warning')
+ });label('count','자료 '+sourceFiles.length+'개 선택')
+}
+async function add(batch){
+ let errors=[]
+ for(let f of [...batch]){
+ try{
+ if(f.size>20000000)throw Error('20MB 초과')
+ let data=await new Promise((res,rej)=>{let r=new FileReader();r.onload=()=>res(r.result.split(',')[1]);r.onerror=()=>rej(Error('읽기 실패'));r.readAsDataURL(f)})
+ sourceFiles=await api('append',{name:f.name,data},f.name+' 읽는 중…');list()
+ }catch(e){errors.push(f.name+' · '+e.message)}
+ }
+ pick.value='';if(errors.length)info('추가되지 않은 자료',errors.join('\n'))
+}
+pick.onchange=()=>add(pick.files)
+window.ondragover=e=>{e.preventDefault();drop.classList.add('drag')}
+window.ondragleave=()=>drop.classList.remove('drag')
+window.ondrop=e=>{e.preventDefault();drop.classList.remove('drag');if(!home.hidden)add(e.dataTransfer.files)}
+function go(editing){
+ if(editing&&!current)return info('초안을 먼저 만들어 주세요','자료와 작성 요청을 넣고 초안 만들기를 선택하세요.')
+ if(!editing&&current?.pending)return info('변경안 검토 중','적용하거나 버린 후 이동하세요.')
+ home.hidden=!!editing;edit.hidden=!editing;document.querySelectorAll('nav .steps button').forEach((b,i)=>b.classList.toggle('on',i===editing));scrollTo(0,0)
+}
+async function createDeck(){if(!brief.value.trim()&&!sourceFiles.length)return info('자료를 추가하세요','작성 요청이나 자료가 필요합니다.');await receive(await api('create',{brief:brief.value,provider:mode(),length:lengthOpt.value,style:styleId,font:+font.value,office:office.checked},'원자료 검토와 슬라이드 준비 중…'),true)}
+async function receive(data,first=false){
+ if(data.consent){
+ let claude=data.provider==='claude'
+ info(claude?'Claude Code 직접 실행':'OpenAI에 보낼 내용 확인',data.consent)
+ label('notice','요청·파일명·모든 추출 원문·표 위치·디자인과 수정 대상이 포함됩니다. 개인정보·기밀·OCR 오독을 확인하세요. '+(claude?'아래 요청을 복사해 공식 클라이언트에 직접 입력하세요.':'동의하면 구독 한도를 사용합니다. 취소해도 전송된 자료는 회수되지 않습니다.'))
+ copyPrompt.hidden=answer.hidden=!claude;answer.value='';proceed.hidden=false;label('proceed',claude?'응답 가져오기':'동의하고 전송')
+ proceed.onclick=async()=>{modal.close();await receive(await api('approve',{answer:answer.value},'응답 검증과 PPTX 작성 중…'),first)}
+ return
+ }
+ current=data;if(first){pageIndex=0;label('msg','')}
+ pageIndex=Math.min(pageIndex,current.slides.length-1)
+ save.hidden=true;pending.hidden=!current.pending;undo.disabled=current.pending||current.cursor===0;redo.disabled=current.pending||current.cursor===current.history.length-1
+ saveBtn.disabled=historyBox.disabled=current.pending
+ historyBox.replaceChildren();current.history.forEach((v,i)=>historyBox.add(new Option('v'+(i+1)+' · '+v,i)))
+ historyBox.value=current.cursor;log.replaceChildren();current.history.forEach((v,i)=>el("p",log,"v"+(i+1)+"  "+v))
+ label('heading',current.slides[0].title);label('styleName',current.style+' · '+current.renderer)
+ label('reply',current.pending?'수정할 내용을 미리 확인하세요. 원자료와 인용한 숫자는 유지했습니다.':current.reason+' · '+current.slides.length+'장입니다. 아래에서 변경을 요청하세요.')
+ render();go(1)
+}
+function render(){
+ let s=current.slides[pageIndex]
+ rail.replaceChildren();el('small',rail,'슬라이드')
+ current.slides.forEach((p,i)=>{
+ let b=el('button',rail,null,pageIndex===i?'picked':'',()=>{pageIndex=i;render()});el('img',b).src=p.image;el('span',b,(i+1)+' '+p.title);b.title=p.title
+ })
+ label('page',(pageIndex+1)+' / '+current.slides.length+'　'+s.layout+(s.chart==='해제'?'':' · '+s.chart))
+ slide.replaceChildren();el('img',slide).src=s.image;source.open=false;refs.replaceChildren()
+ let buttons=el('div',refs),items=el('div',refs)
+ function filter(n){items.replaceChildren();s.refs.forEach(([loc,t])=>{if(n&&!tokens(t).includes(n))return;el('small',items,loc);el('p',items,t)})}
+ const tokens=t=>t.match(/[+\-−]?\d[\d,]*(?:\.\d+)?%?/g)||[]
+ el('button',buttons,'전체','chip',()=>filter(''))
+ for(let n of new Set(s.refs.flatMap(r=>tokens(r[1]))))el('button',buttons,n,'chip',()=>filter(n))
+ filter('')
+}
+async function jump(by){await receive(await api('goto',{index:current.cursor+by}))}
+async function decide(op){await receive(await api(op))}
+function revise(k){$('prompt').value={short:'제목을 한 줄로 줄여줘',key:'핵심 숫자를 더 크게 보여줘',ref:'출처'}[k];send()}
+async function send(){
+ let request=$('prompt').value.trim()
+ if(/근거|출처/.test(request)){source.open=true;source.scrollIntoView({block:'nearest'});return}
+ if(current.pending)return info('변경안이 있습니다','먼저 적용하거나 버리세요.')
+ label('msg',request);await receive(await api('edit',{slide:pageIndex,all:scope.selectedIndex===1,request,provider:mode()},'변경안을 만들고 있습니다…'));$('prompt').value=''
+}
+async function saveAs(){let f=await api('save',{},'저장할 위치를 선택하세요.');if(f){label('saved',f+' 저장 완료');save.hidden=false}}
+async function init(){
+ config=await api('init');config.styles.forEach((s,i)=>design.add(new Option(s,i)));config.fonts.forEach((s,i)=>font.add(new Option(s,i)))
+ await choose(2);list();provider();if(config.codex)await check();else{account='Codex 설치 필요';provider()}
+}
+init()
+</script></html>

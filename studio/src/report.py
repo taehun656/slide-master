@@ -52,7 +52,28 @@ def report(page,t,style,idx,total,layout,k,mode):
     if layout in ('요약','프로세스','비교','KPI'):
         n=len(notes)
         if not n:return finish()
-        if layout=='KPI':
+        if page.get('sourceLabel') and layout=='요약' and top<221 and n<=2 and all(width(s,32,True)<2200 for s in notes):
+            # Give short findings a strong reading order without adding claims.
+            y=top+43
+            for i,s in enumerate(notes):
+                h=(590-y)/(n-i)
+                rect(56,y,1168,h-14,LIGHT if i==0 else pale)
+                rect(56,y,7,h-14,accent)
+                text(90,y+h/2+9,f'{i+1:02}',32,accent,True)
+                size,rows=fit(s,946,h-58,40 if n==1 else 32,True,22)
+                block(198,y+(h-14-len(rows)*size*1.33)/2,946,h-38,s,size,ink,True,22)
+                y+=h
+            rect(56,626,1168,2,'#C7D5E0')
+            block(56,640,1160,47,'근거   '+page['sourceLabel'],17,MUTED,False,14)
+        elif layout=='KPI':
+            if n==1 and top<240 and page.get('sourceLabel') and METRIC.search(notes[0]) and width(notes[0],24,True)<1900:
+                m=METRIC.search(notes[0])
+                rect(56,top+40,1168,333,LIGHT)
+                rect(56,top+40,9,333,accent)
+                block(105,top+95,1070,150,m[0],105 if page.get('emphasis') else 84,accent,True,32)
+                block(105,top+253,1070,106,notes[0],31,ink,True,18)
+                block(56,634,1160,53,'근거   '+page['sourceLabel'],17,MUTED,False,14)
+                return finish()
             cols=2 if n==4 else n
             cw=1168/cols
             rh=min(250,(675-top)/math.ceil(n/cols))
@@ -63,7 +84,7 @@ def report(page,t,style,idx,total,layout,k,mode):
                 m=METRIC.search(s)
                 rect(x,y,cw-16,3,accent)
                 if m:
-                    block(x,y+26,cw-32,95,m[0],56,accent,True,26)
+                    block(x,y+26,cw-32,95,m[0],72 if page.get('emphasis') else 56,accent,True,26)
                     label=(s[:m.start()]+' '+s[m.end():]).strip() if m.end()==len(s) else s
                     if label:block(x,y+127,cw-33,rh-141,label,25)
                 else:block(x,y+30,cw-36,rh-46,s,27,INK,True)
@@ -107,6 +128,13 @@ def report(page,t,style,idx,total,layout,k,mode):
     if k=='덤벨':label+='     /     큰 표식은 시작, 작은 표식은 종료'
     if k=='100% 누적':label='범주별 구성비 (%)     /     원자료 단위  '+unit
     if any(None in a for a in v) and k!='버블':label+='      ·      미집계는 빈 구간 또는 —'
+    if page.get('emphasis'):
+        pairs=[(a[i],cats[i],names[j],t['series'][j].get('unit',unit)) for j,a in enumerate(v) for i in range(len(a)) if a[i] is not None and cats[i]!='기준선']
+        if pairs:
+            val,cat,name,u=pairs[-1]
+            rect(56,top,1168,66,LIGHT)
+            block(72,top+9,1120,58,cat+'   /   '+name+'     '+fmt(val)+('' if u=='단위 미지정' else u),34,accent,True,18)
+            top+=78
     top+=block(56,top-5,1160,72,label,19,MUTED,True,16)+11
     side=mode=='측면' or (mode=='자동' and (xy or (n<=3 and len(v)==1 and not is_spec and k!='해제') or sum(width(s,21) for s in notes)>1280))
     side=side and bool(notes or xy) and (mode=='측면' or not (n>=7 or len(v)>3 or layout=='재무표'))

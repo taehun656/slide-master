@@ -9,11 +9,15 @@
 
 ---
 
-## Windows용 Slide Master Studio 1.4.0
+## Windows용 Slide Master Studio 2.0.0
 
-[최신 Windows x64 설치 파일](https://github.com/taehun656/slide-master/releases/latest/download/Setup.exe) · [1.4.0 샘플과 SHA256SUMS](https://github.com/taehun656/slide-master/releases/tag/studio-v1.4.0) · [테마 비교](https://github.com/taehun656/slide-master/releases/download/studio-v1.4.0/Overview.png) · [사용법과 소스](studio/README.md)
+[최신 Windows x64 설치 파일](https://github.com/taehun656/slide-master/releases/latest/download/Setup.exe) · [2.0.0 샘플과 SHA256SUMS](https://github.com/taehun656/slide-master/releases/tag/studio-v2.0.0) · [AI 수정 전후 비교](https://github.com/taehun656/slide-master/releases/download/studio-v2.0.0/Comparison.png) · [사용법과 소스](studio/README.md)
 
-**미서명 설치 파일**입니다. Excel 표와 텍스트로 편집 가능한 PPTX를 만들 수 있습니다. Studio 디자인의 대표색과 보조색을 PPTX 테마에 저장합니다. PowerPoint에서 **디자인 → 변형 → 색**을 바꾸면 차트·범례·표·도형에 함께 적용됩니다. 유사한 색을 쓰는 테마에서는 대비를 확인하세요. 전략 차트 12종 중 9종은 내장 Excel 차트이고 나머지는 도형 또는 표입니다. 수치를 편집해도 보조표와 해설은 자동 갱신되지 않습니다. 구독 초안은 별도 공식 도구와 로그인, 자료 전송 동의가 필요합니다. Claude Code는 수동 연동입니다. [검증 범위와 제한](studio/README.md#결과와-검증-범위)을 확인하세요.
+**미서명 설치 파일**입니다. Windows x64, .NET Framework 4.7.2 이상과 WebView2 Runtime이 필요합니다. Excel·Word·PDF·PPTX·이미지·텍스트를 함께 넣고 작성 요청과 템플릿을 선택하세요. 숫자별 원문을 확인하고 현재 장이나 전체의 변경안을 검토한 뒤 편집 가능한 PPTX로 저장할 수 있습니다.
+
+로컬 작업은 원문과 표를 규칙에 따라 배치합니다. AI 작성과 수정에는 별도 공식 Codex CLI, ChatGPT 구독 로그인 및 전송 동의가 필요합니다. Claude Code는 수동으로 전달합니다. PDF 표 구조와 OCR 결과는 원문을 확인하세요. [검증 범위와 제한](studio/README.md#결과와-검증-범위)을 참고하세요.
+
+---
 
 ## PPT 양식 66개에서 고르기
 

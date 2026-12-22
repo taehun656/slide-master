@@ -10,3 +10,7 @@
 /qa/
 /outputs/
 __pycache__/
+
+/w.zip
+/src/*.dll
+/src/*.exe

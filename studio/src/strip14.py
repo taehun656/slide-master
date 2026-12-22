@@ -9,7 +9,7 @@ def compare(name,ids,out,size=550):
     d.rectangle((0,0,im.width,49),fill='#162E45')
     for j,key in enumerate(['Studio','Aspect','RedViolet']):
         x=6+j*(w+6)
-        d.text((x+10,10),['Studio 1.4','PowerPoint   /   Aspect','PowerPoint   /   Red Violet'][j],fill='white',font=ImageFont.truetype('malgunbd.ttf',20))
+        d.text((x+10,10),['Studio 2.0','PowerPoint   /   Aspect','PowerPoint   /   Red Violet'][j],fill='white',font=ImageFont.truetype('malgunbd.ttf',20))
         for i,num in enumerate(ids):
             png=Image.open(folder/f'{name}-{key}{num}.png')
             im.paste(png.resize((w,h),Image.Resampling.LANCZOS),(x,56+i*(h+6)))
