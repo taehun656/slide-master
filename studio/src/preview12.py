@@ -6,7 +6,8 @@ import tkinter as tk
 from tkinter import ttk,messagebox as mb
 from tkinter.scrolledtext import ScrolledText
 import math,re
-def plot(canvas,item,scale,rect,text,line):
+def plot(canvas,item,scale,rect,text,line,pal14):
+    from theme14 import resolve
     if item[0]=='special':
         _,t,k,accent,area=item
     else:
@@ -18,11 +19,12 @@ def plot(canvas,item,scale,rect,text,line):
     left,top,ww,hh=area
     x,y,w,h=left+68,top+24,ww-110,hh-100
     def dot(a,b,r,c):
-        canvas.create_oval((a-r)*scale,(b-r)*scale,(a+r)*scale,(b+r)*scale,fill=c,outline='white')
+        canvas.create_oval((a-r)*scale,(b-r)*scale,(a+r)*scale,(b+r)*scale,fill=resolve(pal14,c),outline='white')
     def label(i,a): text(a-17,y+h+35,cats[i],15,INK)
     def legend(keys):
         for j,s in enumerate(keys):
-            text(left+12+j*(ww-20)/len(keys),top+hh-9,s,16,p[j],True)
+            rect(left+10+j*(ww-20)/len(keys),top+hh-23,14,14,p[j])
+            text(left+31+j*(ww-20)/len(keys),top+hh-9,s,16,INK,True)
     if k in ('버블','산점','사분면'):
         n-=int(k!='산점')
         def norm(a,q):
@@ -42,6 +44,7 @@ def plot(canvas,item,scale,rect,text,line):
         legend(cats[:n])
         return
     if k=='토네이도':
+        p=[p[1],p[0]]
         limit=max(abs(z) for a in v for z in a) or 1
         for j,c in enumerate(cats):
             yp=y+(j+.5)*h/n
@@ -89,12 +92,13 @@ def plot(canvas,item,scale,rect,text,line):
             label(i,left+.3*w/n)
         legend(names)
         return
+    p=['#F00101','#F00102']
     vals=v[0]
     ratios=v[1] if k=='혼합' else [100*sum(vals[:i+1])/sum(vals) for i in range(n)]
     lo=min(0,*vals)
     hi=max(0,*vals)
     low=min(0,*ratios)
-    high=max(0,*ratios)
+    high=100 if k=='파레토' else max(0,*ratios)*1.15 or 1
     prev=None
     for i,q in enumerate(vals):
         mid=x+w*(i+.5)/n

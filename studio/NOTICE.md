@@ -1,4 +1,4 @@
-# Slide Master Studio 1.3.0 배포 고지
+# Slide Master Studio 1.4.0 배포 고지
 
 Studio 소스는 저장소 [MIT 라이선스](../LICENSE)를 따릅니다. Hugo He의 ppt-master와 이 저장소의 공개 제작 엔진, 차트·배치 좌표, 글꼴 및 갤러리 목록을 활용합니다. 원본 저작권 고지가 설치 파일에 포함됩니다. 스타일 이름은 공개 카탈로그의 식별자입니다. 회사 파일, 유료 글꼴 파일, Office 프로그램, 사용자 계정과 인증 자료, Codex나 Claude Code 실행 파일은 배포하지 않습니다. 샘플은 가상 자료입니다.
 

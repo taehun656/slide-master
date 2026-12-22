@@ -18,7 +18,7 @@ styles=json.loads((base/'styles.json').read_text(encoding='utf8'))
 pairs=sum(font_pair.PRESETS.values(),[])
 fonts=font_setup.Setup()
 app=tk.Tk()
-app.title('Slide Master Studio 1.3.0')
+app.title('Slide Master Studio 1.4.0')
 app.geometry('1080x740')
 app.minsize(960,660)
 app.configure(bg='#eef2f7')
@@ -228,6 +228,9 @@ def preview(*_):
     for i in range(3):
         x=43 if theme in ('executive','editorial') else 10
         r(x,16+i*9,96-x,2 if theme=='minimal' else 4)
+    from theme14 import colors
+    pal=colors(selected())
+    for j in range(6):r(17*j,40,17,6,pal['accent'+str(j+1)])
 def scope():
     template['values']=[v[0] for v in (styles[10:] if archive.get() else styles[:10])]
     template.current(0)

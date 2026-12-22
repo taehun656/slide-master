@@ -1,22 +1,24 @@
+from theme14 import colors,resolve,heat,panel,series_for
 import typography,font_pair
 import tkinter as tk
 from tkinter import ttk,messagebox as mb
 from records import LAYOUTS,CHARTS
 from layout import plans,INK,LIGHT
 from native import palette,labels
-def paint(canvas,items,s):
+def paint(canvas,items,s,style):
+    pal14=colors(style)
     canvas.delete('all')
-    def rect(x,y,w,h,c): canvas.create_rectangle(x*s,y*s,(x+w)*s,(y+h)*s,fill=c,outline='')
-    def line(x,y,x2,y2,c): canvas.create_line(x*s,y*s,x2*s,y2*s,fill=c,width=2)
+    def rect(x,y,w,h,c): canvas.create_rectangle(x*s,y*s,(x+w)*s,(y+h)*s,fill=resolve(pal14,c,'panel' if panel(c,w,h) else 'shape'),outline='')
+    def line(x,y,x2,y2,c): canvas.create_line(x*s,y*s,x2*s,y2*s,fill=resolve(pal14,c),width=2)
     def text(x,y,v,size,c,b=False):
-        canvas.create_text(x*s,y*s,anchor='sw',text=v,fill=c,font=(typography.faces[0 if b else 1],-max(7,round(size*s)),'bold' if b else 'normal'))
+        canvas.create_text(x*s,y*s,anchor='sw',text=v,fill=resolve(pal14,c,'text'),font=(typography.faces[0 if b else 1],-max(7,round(size*s)),'bold' if b else 'normal'))
     for it in items:
         if it[0] in ('special','more'):
             from preview12 import plot
-            plot(canvas,it,s,rect,text,line)
+            plot(canvas,it,s,rect,text,line,pal14)
         if it[0]=='rect': rect(*it[1:])
         if it[0]=='text': text(*it[1:])
-        if it[0]=='poly': canvas.create_polygon(*[v*s for pt in it[1] for v in pt],fill=it[2])
+        if it[0]=='poly': canvas.create_polygon(*[v*s for pt in it[1] for v in pt],fill=resolve(pal14,it[2],'panel'))
         if it[0] in ('table','heat'):
             from native import table_plan
             _,x,y,w,h,t,accent=it
@@ -29,10 +31,8 @@ def paint(canvas,items,s):
                     fg='white' if not i else INK
                     if i and j and it[0]=='heat':
                         q=t['series'][j-1]['values'][i-1]
-                        ratio=abs(q or 0)/ymax
-                        target=(33,87,145) if (q or 0)>0 else (198,92,28)
-                        bg='#'+''.join(f'{round(249*(1-ratio)+z*ratio):02X}' for z in target) if q!=None else '#E0E6EA'
-                        if ratio>.53:fg='white'
+                        bg,reverse=heat(q,ymax)
+                        if reverse:fg='white'
                     rect(xx,y,widths[j]-1,heights[i]-1,bg)
                     for z,v in enumerate(cell):
                         pos=xx+9 if not j else xx+widths[j]-10-typography.width(v,size,not i)
@@ -41,15 +41,16 @@ def paint(canvas,items,s):
                 y+=heights[i]
         if it[0]!='chart': continue
         _,x,y,w,h,t,kind,accent=it
-        pal=palette(accent)
+        pal=palette(accent) if kind=='구성비' else series_for([a['name'] for a in t['series']])
         series=t['series']
         n=len(t['cats'])
         if kind=='구성비':
             angle=0
             for j,v in enumerate(series[0]['values']):
-                canvas.create_arc((x+30)*s,(y+20)*s,(x+h-30)*s,(y+h-40)*s,start=angle,extent=min(359.99,3.6*v),fill=pal[j],outline='white')
+                canvas.create_arc((x+30)*s,(y+20)*s,(x+h-30)*s,(y+h-40)*s,start=angle,extent=min(359.99,3.6*v),fill=resolve(pal14,pal[j]),outline='white')
                 angle+=3.6*v
-                text(x+h-20,y+55+43*j,t['cats'][j]+' '+str(v)+'%',17,pal[j])
+                rect(x+h-20,y+40+43*j,14,14,pal[j])
+                text(x+h+2,y+55+43*j,t['cats'][j]+' '+str(v)+'%',17,INK)
             continue
         vals=[v for a in series for v in a['values'] if v is not None]
         low=min([0]+vals)
@@ -58,7 +59,8 @@ def paint(canvas,items,s):
         span=high-low or 1
         h-=65
         for i,a in enumerate(series):
-            text(x+10+i*w/len(series),y+h+60,a['name'],15,pal[i],True)
+            rect(x+10+i*w/len(series),y+h+46,14,14,pal[i])
+            text(x+30+i*w/len(series),y+h+60,a['name'],15,INK,True)
         if kind=='가로막대':
             pad=max(175,max(typography.width(v,15) for v in t['cats'])+15)
             x+=pad
@@ -132,7 +134,7 @@ def open_preview(app,entries,style,choices,pair):
             part['values']=[str(x+1) for x in range(len(group))]
             part.current(pos)
             num,(items,ll,cc)=group[pos]
-            paint(canvas,items,s)
+            paint(canvas,items,s,style)
             choices[i]=opts
             message.set(f'{num}/{len(plan)}장   ·   {style[0]}   /   {ll}   /   {cc}   ·   적용됨'+('   ·   '+t['caption']+'   '+t['unit'] if t else ''))
         except ValueError as e:

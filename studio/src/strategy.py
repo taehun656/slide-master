@@ -125,11 +125,10 @@ def draw_native(slide,item,font):
         for j,arr in enumerate(data):
             for i,q in enumerate(arr):
                 c=tbl.cell(i+1,j+1)
-                ratio=abs(q or 0)/top
-                target=(33,87,145) if (q or 0)>0 else (198,92,28)
-                bg='#'+''.join(f'{round(249*(1-ratio)+z*ratio):02X}' for z in target)
-                fill(c,bg if q is not None else '#E0E6EA')
-                for par in c.text_frame.paragraphs: par.font.color.rgb=rgb(WHITE if ratio>.53 else INK)
+                from theme14 import heat
+                bg,reverse=heat(q,top)
+                fill(c,bg)
+                for par in c.text_frame.paragraphs: par.font.color.rgb=rgb(WHITE if reverse else INK)
         return
     _,x,y,w,h,t,k,accent=item
     cats,names,v=facts(t,k)
@@ -162,7 +161,7 @@ def draw_native(slide,item,font):
     if k!='슬로프': c.plots[0].overlap=100
     if k=='100% 누적': c.value_axis.tick_labels.number_format='0%'
     for i,s in enumerate(c.series):
-        col=palette(accent)[i]
+        col=palette(accent)[1-i if k=='토네이도' else i]
         if k=='슬로프':
             s.smooth=False
             s.format.line.color.rgb=rgb(col)

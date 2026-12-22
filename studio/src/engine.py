@@ -97,6 +97,8 @@ def render(entries,path,style,pair,root,choices):
         deck.core_properties.last_modified_by='Slide Master Studio'
         deck.save(dest)
         strategy.tune(dest,scenes)
+        from theme14 import bind_theme
+        bind_theme(dest,style)
         from check12 import verify
         with zipfile.ZipFile(dest) as z:
             for idx,(ops,_,_) in enumerate(scenes,1):

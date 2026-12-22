@@ -10,7 +10,8 @@ from records import CHARTS
 import re
 def rgb(c): return RGBColor.from_string(c[1:])
 def unit(v): return Emu(round(v*9525))
-def palette(accent): return [dark(accent),'#E08E34','#299D8F','#9667B0','#6985A3','#D76966']
+from theme14 import SERIES,series_for
+def palette(accent): return SERIES
 def fill(obj,c):
     obj.fill.solid()
     obj.fill.fore_color.rgb=rgb(c)
@@ -73,13 +74,13 @@ def add_chart(slide,item,font):
         chart.legend.position=XL_LEGEND_POSITION.BOTTOM
         chart.legend.include_in_layout=False
         chart.legend.font.size=Pt(13)
-    pal=palette(accent)
+    pal=SERIES if kind=='구성비' else series_for([a['name'] for a in t['series']])
     for i,series in enumerate(chart.series):
         c=pal[i]
         if kind=='선':
             series.format.line.color.rgb=rgb(c)
             series.format.line.width=Pt(2.4)
-            series.marker.style=XL_MARKER_STYLE.CIRCLE
+            series.marker.style=(XL_MARKER_STYLE.CIRCLE,XL_MARKER_STYLE.DIAMOND,XL_MARKER_STYLE.SQUARE,XL_MARKER_STYLE.TRIANGLE)[i%4]
             series.marker.size=6
             fill(series.marker.format,c)
             series.marker.format.line.color.rgb=rgb(c)

@@ -7,7 +7,8 @@ from records import temporal
 
 def report(page,t,style,idx,total,layout,k,mode):
     theme=style[2]
-    ink=dark(style[1])
+    from theme14 import SERIES
+    ink=SERIES[0]
     accent=ink if theme!='executive' else '#136B76'
     pale=tint(accent)
     ops=[]
@@ -100,10 +101,10 @@ def report(page,t,style,idx,total,layout,k,mode):
     if k in ('혼합','파레토'):label='왼쪽 막대    '+names[0]+'         오른쪽 선    '+('누적 비중(%)' if k=='파레토' else names[1])
     if k=='워터폴':label=names[0]+'     /     계획·소계·실적은 절대액, 변동 요인은 증감액'
     if not is_spec and len(names)>1:label=re.sub(r'\[[^\]]+\]','',t['axis'])+'     /     '+('열별 단위' if len({s.get('unit',unit) for s in t['series']})>1 else unit)
-    if k=='히트맵':label='단위   '+unit+'       파랑은 양수, 주황은 음수이며 색이 진할수록 절댓값이 큽니다.'
+    if k=='히트맵':label='단위   '+unit+'       부호별 색상 구분 · 진할수록 절댓값이 큽니다.'
     if k=='토네이도':label+='     /     변화폭 순서 · 각 가정은 독립적'
-    if k=='불릿':label+='     /     막대는 실적, 주황선은 목표'
-    if k=='덤벨':label+='     /     주황은 시작, 진한 색은 종료'
+    if k=='불릿':label+='     /     막대는 실적, 세로선은 목표'
+    if k=='덤벨':label+='     /     큰 표식은 시작, 작은 표식은 종료'
     if k=='100% 누적':label='범주별 구성비 (%)     /     원자료 단위  '+unit
     if any(None in a for a in v) and k!='버블':label+='      ·      미집계는 빈 구간 또는 —'
     top+=block(56,top-5,1160,72,label,19,MUTED,True,16)+11
@@ -189,10 +190,12 @@ def report(page,t,style,idx,total,layout,k,mode):
             b,e=pos(v[0][i]),pos(v[1][i])
             if k=='불릿':
                 if b>left:rect(left,y-14,b-left,28,ink)
+                rect(e-6,y-26,12,52,WHITE)
                 rect(e-3,y-24,6,48,'#E47829')
             else:
                 rect(min(b,e),y-3,max(abs(b-e),2),6,'#7897AC')
-                rect(b-9,y-9,18,18,'#E47829')
+                rect(b-12,y-12,24,24,'#E47829')
+                rect(e-10,y-10,20,20,WHITE)
                 rect(e-8,y-8,16,16,ink)
             text(end+22,y+7,fmt(v[0][i])+' / '+fmt(v[1][i]),20,ink,True)
     elif k in ('워터폴','혼합','파레토','버블','산점','사분면'):ops.append(('special',t,k,ink,area))

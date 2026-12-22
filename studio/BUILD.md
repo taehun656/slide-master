@@ -19,7 +19,7 @@ if ($LASTEXITCODE -ne 0) { throw 'Build failed' }
 Get-FileHash Setup.exe -Algorithm SHA256
 ```
 
-빌드는 상위 저장소의 공개 템플릿·글꼴 목록과 엔진을 사용합니다. 1.3.0 소스는 studio-v1.3.0 태그를 사용하세요. 기반 커밋은 3bc41546eccf02508bb83e0a6d0f3f87bca38b84입니다. src/build.py가 styles.json과 geometry.json을 다시 만들고 의존성 고지를 수집한 후 dist/SlideMasterStudio와 Setup.exe를 생성합니다. 공개 폴더 구조에 맞게 빌드 입력 경로만 조정했습니다. 실행 소스는 검증본과 같습니다. 환경·시간·압축에 따라 바이너리 해시가 달라질 수 있습니다. NSIS는 Setup.exe 이름에 대해 Windows 호환성 관련 경고 9000을 냅니다. 신뢰할 수 있는 전용 폴더에서 실행하세요.
+빌드는 상위 저장소의 공개 템플릿·글꼴 목록과 엔진을 사용합니다. 1.4.0 소스는 studio-v1.4.0 태그를 사용하세요. 기반 커밋은 7a4ad0c131395288e8517698cc8194fe28dcc239입니다. src/build.py가 styles.json과 geometry.json을 다시 만들고 의존성 고지를 수집한 후 dist/SlideMasterStudio와 Setup.exe를 생성합니다. 공개 폴더 구조에 맞게 빌드 입력 경로만 조정했습니다. 실행 소스는 검증본과 같습니다. 환경·시간·압축에 따라 바이너리 해시가 달라질 수 있습니다. NSIS는 Setup.exe 이름에 대해 Windows 호환성 관련 경고 9000을 냅니다. 신뢰할 수 있는 전용 폴더에서 실행하세요.
 
 ## 계정 없는 격리 확인
 
@@ -46,3 +46,15 @@ try {
 예제 미리보기를 확인하고 창을 닫으면 다음 단계가 실행됩니다. 생성한 Strategy.xlsx와 Strategy.pptx를 열어 12장, 차트 9개, 도형 2장과 표 1장을 확인하세요. 예제 생성은 src/demo12.py와 src/cases12.py를 사용하며 src/check12.py에서 내장 데이터 대사를 수행합니다. 설치 폴더는 제거 후 잠시 뒤 사라져야 합니다.
 
 전략 예제 대신 --sample 또는 --boundary 옵션을 사용하면 기본 예제 세 묶음 또는 긴 한국어 해설·결측·음수를 포함한 예제를 만들 수 있습니다. 각 실행 결과는 격리한 작업 폴더 아래 Sample- 또는 Boundary-로 시작하는 별도 폴더에 생성됩니다.
+
+
+## 1.4 색상 확인
+
+Windows PowerPoint 16과 pywin32, Pillow를 설치한 별도 시험 환경에서 빈 results 폴더에 위에서 만든 Strategy.pptx 사본을 넣으세요. Office의 Theme Colors 폴더에 Aspect.xml과 Red Violet.xml이 있어야 합니다. 아래 명령은 시험 사본의 색을 순차 변경하고 매번 저장·재열기한 뒤 results/themes에 PNG를 만듭니다. 기존 결과를 덮어쓰지 않도록 새 폴더를 사용하세요.
+
+```powershell
+python src/office14.py results Strategy
+python src/strip14.py results Strategy
+```
+
+Overview.png에서 워터폴의 증감·합계, 보조축 혼합, 버블과 범례, 불릿 목표선, 히트맵 색상을 비교하세요. Compare1.png부터 Compare4.png까지는 전략 12장 전체를 보여 줍니다.
