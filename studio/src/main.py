@@ -5,7 +5,7 @@ import screen,story,engine,bridge,font_pair
 from layout import plans
 root=Path(os.environ['LOCALAPPDATA'])/'SlideMasterStudio2'
 styles=json.loads((BASE/'styles.json').read_text('utf8'))
-fonts=sum(font_pair.PRESETS.values(),[])
+fonts=[row[1:5] for row in font_pair.PAIRS]
 class Studio:
     def __init__(self,work):
         self.work=work;self.files=[];self.history=[];self.cursor=-1;self.pending=None
@@ -19,7 +19,7 @@ class Studio:
     def run(self,a):
         op=a['op']
         if op=='init':
-            return dict(styles=[s[0] for s in styles],fonts=[p[0]+' / '+p[2] for p in fonts],thumbs=[screen.example(styles[k],i) for i,k in enumerate([2,0,1])],codex=bool(bridge.locate('codex')))
+            return dict(styles=[s[0] for s in styles],fonts=[dict(group=font_pair.GROUPS[r[0].rsplit('-',1)[0]][0],name=r[5],faces=r[1]+' / '+r[3],hint=r[7]) for r in font_pair.PAIRS],thumbs=[screen.example(styles[k],i) for i,k in enumerate([2,0,1])],codex=bool(bridge.locate('codex')))
         if op=='template':return screen.example(styles[a['index']],a['index'])
         if op in ('login','status'):return self.status(op)
         if op in ('guide','install','claude','advanced','fonts'):

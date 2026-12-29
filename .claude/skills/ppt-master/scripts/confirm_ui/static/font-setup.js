@@ -20,7 +20,10 @@ const fontSetup = (() => {
             add(box, "p", tr("공식 배포처에서 직접 설치한 뒤 갤러리를 다시 시작하세요.", "Install manually and restart the gallery."));
             return;
         }
-        const {rows, job, auto} = data;
+        const {job, auto} = data;
+        const listed = data.rows;
+        // Only fonts the current pairs use count as missing recommendations.
+        const rows = listed.filter(r => !r.pairs.includes("extra"));
         summary.textContent += rows.length ? tr("  ·  누락 ", "  ·  Missing ") + rows.length + "  /  " + mb(rows)
             : tr("  ·  22개 조합 모두 준비됨", "  ·  All 22 pairs ready");
         if (auto) summary.textContent += tr("  ·  자동 설치 켜짐", "  ·  Auto on");
@@ -34,20 +37,20 @@ const fontSetup = (() => {
             btn.disabled = !!job.running;
             return btn;
         }
-        if (rows.length) {
-            button(tr("누락 전체 설치", "Install missing") + " · " + mb(rows), () => call("install", null)).className = "primary";
+        if (rows.length) button(tr("누락 전체 설치", "Install missing") + " · " + mb(rows), () => call("install", null)).className = "primary";
+        if (listed.length) {
             const select = add(bar, "select", "");
             select.setAttribute("aria-label", tr("설치할 조합", "Pair to install"));
-            const ids = [...new Set(rows.flatMap(r => r.pairs))].sort();
+            const ids = [...new Set(listed.flatMap(r => r.pairs))].sort((a, b) => (a === "extra") - (b === "extra"));
             for (const id of ids) {
-                const [group, i] = id.split("-");
-                const title = {default: tr("기본", "Default"), ppt:"PPT", report:tr("보고서", "Report")}[group];
-                const cuts = rows.filter(r => r.pairs.includes(id));
-                select.add(new Option(title + " " + i + " · " + cuts.map(r => r.label).join(" + ") + " (" + mb(cuts) + ")", id));
+                const title = id === "extra" ? tr("목록 밖 글꼴 · 직접 선택과 옛 프로젝트용", "Other fonts for direct choice and older projects")
+                    : data.names[id][ko ? 0 : 1];
+                const cuts = listed.filter(r => r.pairs.includes(id));
+                select.add(new Option(title + " · " + cuts.map(r => r.label).join(" + ") + " (" + mb(cuts) + ")", id));
             }
             if (ids.includes(selected)) select.value = selected;
             select.onchange = () => { selected = select.value; };
-            button(tr("선택 조합만 설치", "Install selected pair"), () => call("install", select.value));
+            button(tr("선택 항목만 설치", "Install selected"), () => call("install", select.value));
             button(tr("건너뛰기", "Skip"), () => { box.open = false; });
         }
         button(tr("다시 검사", "Rescan"), () => call("scan"));
@@ -72,9 +75,9 @@ const fontSetup = (() => {
             for (const text of job.errors) add(box, "p", text).className = "setup-error";
             if (!job.running && job.errors.length) button(tr("실패 항목 재시도", "Retry failed"), () => call("install", job.pair));
         }
-        if (!rows.length) return;
+        if (!listed.length) return;
         const list = add(box, "section", "");
-        for (const r of rows) {
+        for (const r of listed) {
             const row = add(list, "div", "");
             add(row, "strong", r.label);
             add(row, "span", mb([r]));
@@ -95,9 +98,9 @@ const fontSetup = (() => {
         try {
             const response = await fetch("/api/font-setup", {method:"POST",
                 headers:{"Content-Type":"application/json", "X-Slide-Setup":"1"}, body:JSON.stringify({action, pair})});
-            if (!response.ok) throw Error();
+            if (!response.ok) throw Error((await response.json().catch(() => ({}))).error || "");
             const data = await response.json();
-            if (!last && (data.rows?.length || data.job?.total)) box.open = true;
+            if (!last && (data.rows?.some(r => !r.pairs.includes("extra")) || data.job?.total)) box.open = true;
             last = data;
             draw(data);
             if (data.job?.running) timer = setTimeout(() => call("status"), 750);
@@ -105,11 +108,12 @@ const fontSetup = (() => {
                 fontPicker.reload();
                 refresh();
             }
-        } catch {
+        } catch (error) {
             if (last) draw(last);
             else add(box, "summary", tr("추천 글꼴 관리", "Recommended fonts"));
             box.open = true;
-            add(box, "p", tr("설치 상태를 확인할 수 없습니다. 갤러리를 다시 열어 주세요.", "Setup unavailable. Reopen gallery.")).className = "setup-error";
+            add(box, "p", (error instanceof TypeError ? "" : error.message) ||
+                tr("설치 상태를 확인할 수 없습니다. 갤러리를 다시 열어 주세요.", "Setup unavailable. Reopen gallery.")).className = "setup-error";
         } finally { busy = false; }
     }
     function mount(host, lang, redraw) {

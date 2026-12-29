@@ -1,6 +1,7 @@
 """Local font discovery and opt-in gallery choices. Never fetch font files."""
 from functools import lru_cache
 import json
+import re
 import subprocess
 import sys
 
@@ -54,39 +55,73 @@ def families():
                    for n in line.split(",") if n.strip()}, key=str.casefold)
 
 
-# Ordered by the collection headings. Numeric weights are the selected defaults.
-# https://designnews.kr/collections/ppt-presentation-pairings
-# https://designnews.kr/collections/resume-report-pairings
-PRESETS = {
-    "default": [
-        ("Pretendard", 700, "Pretendard", 400),
-        ("Noto Serif KR", 700, "Noto Sans KR", 400),
-        ("G마켓 산스", 700, "Pretendard", 400),
-        ("본명조", 700, "본고딕", 400),
-    ],
-    "ppt": [
-        ("고딕 A1", 800, "프리텐다드", 400),
-        ("나눔스퀘어 네오", 700, "에스코어 드림", 400),
-        ("노토 산스 KR", 700, "수트", 400),
-        ("프리텐다드", 700, "나눔스퀘어", 400),
-        ("에스코어 드림", 800, "나눔스퀘어", 400),
-        ("수트", 800, "나눔바른고딕", 400),
-        ("Asta Sans", 700, "프리텐다드", 400),
-        ("카페24 아네모네", 400, "노토 산스 KR", 400),
-        ("IBM 플렉스 산스 KR", 700, "에스코어 드림", 400),
-    ],
-    "report": [
-        ("EBS 훈민정음 새론", 600, "IBM 플렉스 산스 KR", 400),
-        ("세방고딕", 700, "KoPub 월드 바탕", 300),
-        ("조선굵은고딕", 400, "프리텐다드", 400),
-        ("조선견고딕", 400, "프리텐다드", 400),
-        ("코트라 볼드", 700, "본명조", 400),
-        ("프리젠테이션", 700, "KoPub 월드 바탕", 300),
-        ("코트라 도약", 400, "아리따 돋움", 300),
-        ("프리텐다드", 700, "아리따 돋움", 300),
-        ("스위트", 700, "노토 세리프 KR", 400),
-    ],
+# Our own picks. Group: Korean label, English label.
+GROUPS = {
+    "default": ("기본 추천", "Recommended"),
+    "number": ("숫자 보고", "Number reports"),
+    "talk": ("발표", "Talks"),
+    "document": ("문서", "Documents"),
 }
+
+# id, title, weight, body, weight, name, English name, hint, English hint.
+# Other installers share the ids, Korean names and hints. Keep them in step.
+PAIRS = [
+    ("default-1", "Pretendard", 700, "Pretendard", 400,
+     "PE 재무", "PE finance", "제목과 숫자를 한 글꼴로 맞출 때", "One family for titles and figures"),
+    ("default-2", "Noto Serif KR", 700, "Noto Sans KR", 400,
+     "이사회", "Board", "바탕 제목으로 격식을 갖출 때", "A formal serif title"),
+    ("default-3", "G마켓 산스", 700, "Pretendard", 400,
+     "경영진 발표", "Executive", "굵은 제목으로 결론을 앞세울 때", "A heavy title that leads with the point"),
+    ("default-4", "본명조", 700, "본고딕", 400,
+     "공식 보고", "Formal report", "바탕 제목과 고딕 본문을 나눠 쓸 때", "Serif titles over sans body text"),
+    ("number-1", "IBM 플렉스 산스 KR", 700, "IBM 플렉스 산스 KR", 400,
+     "월간 실적", "Monthly results", "매달 같은 표를 채우는 실적 자료에", "Results that fill the same tables every month"),
+    ("number-2", "노토 산스 KR", 700, "노토 산스 KR", 400,
+     "결산 보고", "Closing report", "계정과 숫자가 많은 결산 자료에", "Closing reports with many accounts and figures"),
+    ("number-3", "고딕 A1", 800, "나눔바른고딕", 400,
+     "투자 검토", "Investment review", "핵심 숫자와 검토 의견을 함께 적을 때", "Key figures next to review comments"),
+    ("number-4", "수트", 800, "IBM 플렉스 산스 KR", 400,
+     "자금 현황", "Cash position", "잔액과 입출금을 날짜별로 보여 줄 때", "Balances and cash flows by date"),
+    ("number-5", "프리젠테이션", 700, "노토 산스 KR", 400,
+     "예산 계획", "Budget plan", "제목이 길고 항목이 많은 예산표에", "Budget tables with long titles and many items"),
+    ("number-6", "Asta Sans", 700, "나눔스퀘어", 400,
+     "지표 요약", "Key metrics", "주요 지표를 한 장에 모아 보여 줄 때", "Main metrics gathered on one page"),
+    ("talk-1", "G마켓 산스", 700, "수트", 400,
+     "사업 설명회", "Business briefing", "처음 듣는 사람에게 사업을 소개할 때", "Introducing a business to a new audience"),
+    ("talk-2", "카페24 아네모네", 400, "나눔스퀘어", 400,
+     "행사 안내", "Event notice", "날짜와 장소를 크게 알리는 화면에", "Showing dates and places in large type"),
+    ("talk-3", "IBM 플렉스 산스 KR", 700, "프리텐다드", 400,
+     "제품 소개", "Product intro", "제품 사진 옆에 짧은 설명을 붙일 때", "Short captions beside product photos"),
+    ("talk-4", "G마켓 산스", 700, "노토 산스 KR", 400,
+     "목표 발표", "Goals", "올해 목표와 숫자를 크게 보여 줄 때", "Showing this year's goals and figures in large type"),
+    ("talk-5", "고딕 A1", 800, "수트", 400,
+     "사내 교육", "Training", "순서와 방법을 차례로 설명할 때", "Explaining steps and methods in order"),
+    ("talk-6", "조선견고딕", 400, "나눔바른고딕", 400,
+     "성과 공유", "Results sharing", "회의에서 결과를 짧게 알릴 때", "Sharing results briefly in a meeting"),
+    ("document-1", "노토 세리프 KR", 700, "노토 세리프 KR", 400,
+     "정책 보고", "Policy report", "처음부터 끝까지 읽는 긴 보고서에", "Long reports read from start to finish"),
+    ("document-2", "스위트", 700, "프리텐다드", 400,
+     "사업 제안서", "Business proposal", "처음 만나는 상대에게 보내는 제안서에", "Proposals for someone you are meeting first"),
+    ("document-3", "조선굵은고딕", 400, "노토 세리프 KR", 400,
+     "조사 보고", "Research report", "조사 결과를 글로 자세히 풀어 쓸 때", "Findings explained in full text"),
+    ("document-4", "프리텐다드", 700, "나눔바른고딕", 400,
+     "업무 공문", "Official letter", "기관이나 거래처에 보내는 공문에", "Letters to agencies and clients"),
+    ("document-5", "노토 세리프 KR", 700, "IBM 플렉스 산스 KR", 400,
+     "검토 의견서", "Review opinion", "근거와 의견을 나눠 적는 문서에", "Documents that separate evidence and opinion"),
+    ("document-6", "Asta Sans", 700, "노토 세리프 KR", 400,
+     "운영 안내서", "Operations guide", "절차와 설명이 이어지는 안내서에", "Guides that mix procedures and explanation"),
+]
+# Plain (title, weight, body, weight) rows by group, for renderers.
+PRESETS = {group: [row[1:5] for row in PAIRS if row[0].rsplit("-", 1)[0] == group]
+           for group in GROUPS}
+
+LIST_CHANGED = ("추천 글꼴 목록이 바뀌어 옛 번호는 쓸 수 없습니다. 새 목록에서 다시 고르세요. / "
+                "The font list has changed. Choose again from the new list.")
+
+
+def retired(pair_id):
+    """True for a number from the earlier list. Never map it to a new pair."""
+    return isinstance(pair_id, str) and re.fullmatch(r"(ppt|report)-[1-9]", pair_id) is not None
 
 
 ALIASES = {
@@ -193,11 +228,14 @@ def resolve(name, weight=None):
 
 
 def catalog():
-    return {group: [
-        dict(title=t, body=b, title_weight=tw, body_weight=bw,
-             installed_title=resolve(t, tw), installed_body=resolve(b, bw))
-        for t, tw, b, bw in rows
-    ] for group, rows in PRESETS.items()}
+    keys = ("id", "title", "title_weight", "body", "body_weight", "name", "name_en", "hint", "hint_en")
+    result = {group: [] for group in GROUPS}
+    for row in PAIRS:
+        item = dict(zip(keys, row))
+        item["installed_title"] = resolve(item["title"], item["title_weight"])
+        item["installed_body"] = resolve(item["body"], item["body_weight"])
+        result[item["id"].rsplit("-", 1)[0]].append(item)
+    return result
 
 
 def bold_flag(family, weight):
@@ -211,6 +249,8 @@ def bold_flag(family, weight):
 def validate(pair):
     if pair is None:
         return None
+    if retired(pair):
+        raise ValueError(LIST_CHANGED)
     roles = {"title", "body"}
     if not isinstance(pair, dict) or set(pair) not in (roles, roles | {"title_weight", "body_weight"}):
         raise ValueError("Expected title and body fonts")

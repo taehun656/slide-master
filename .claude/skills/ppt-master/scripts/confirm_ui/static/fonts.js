@@ -1,6 +1,6 @@
 /* Gallery and full confirmation share the same local-only font choices. */
 const fontPicker = (() => {
-    const load = () => fetch("/api/fonts").then(r => r.json()).catch(() => ({names: [], aliases: {}, presets: {}}));
+    const load = () => fetch("/api/fonts").then(r => r.json()).catch(() => ({names: [], aliases: {}, presets: {}, groups: {}}));
     let catalog = load();
     let chosenPreset, faceId = 0;
     let ready = () => true;
@@ -40,14 +40,10 @@ const fontPicker = (() => {
                 <tbody><tr><td>매출 Revenue</td><td>1,200</td><td>1,350</td><td>+12.5%</td></tr>
                 <tr><td>영업이익 EBIT</td><td>120</td><td>144</td><td>+20.0%</td></tr></tbody></table>
             </article>
-            <small>${ko ? "배포·임베딩 전 라이선스와 수신자 PC의 설치 여부를 확인하세요." : "Check licenses and recipient fonts before distribution or embedding."}
-            <br><a href="https://designnews.kr/collections/ppt-presentation-pairings" target="_blank" rel="noreferrer">Designnews PPT</a> ·
-            <a href="https://designnews.kr/collections/resume-report-pairings" target="_blank" rel="noreferrer">${ko ? "디자인뉴스 보고서" : "Designnews reports"}</a> ·
-            <a href="https://designnews.kr/fonts" target="_blank" rel="noreferrer">Designnews</a> ·
-            <a href="https://designnews.kr/collections/resume-report-fonts" target="_blank" rel="noreferrer">${ko ? "보고서 글꼴" : "Report fonts"}</a></small>`;
+            <small>${ko ? "배포·임베딩 전 라이선스와 수신자 PC의 설치 여부를 확인하세요." : "Check licenses and recipient fonts before distribution or embedding."}</small>`;
         host.append(panel);
         ready = () => !state.font_pair;
-        catalog.then(({names, aliases, presets, faces = {}, weights: available = {}}) => {
+        catalog.then(({names, aliases, presets, groups: groupNames, faces = {}, weights: available = {}}) => {
             if (!panel.isConnected) return;
             const [title, body] = panel.querySelectorAll("select");
             const restore = panel.querySelector(".restore");
@@ -58,10 +54,6 @@ const fontPicker = (() => {
             let selection = 0;
             const buttons = [];
             const tabs = [];
-            const labels = ko ? ["기본 추천", "디자인뉴스 PPT", "디자인뉴스 보고서"] :
-                ["Recommended", "Designnews PPT", "Designnews reports"];
-            const defaults = ko ? ["PE 재무", "이사회", "경영진 발표", "공식 보고"] :
-                ["PE finance", "Board", "Executive", "Formal report"];
             const resolve = name => names.includes(name) ? name : aliases[name] || name;
             const rows = Object.entries(presets);
             function show(group) {
@@ -69,31 +61,32 @@ const fontPicker = (() => {
                 tabs.forEach(tab => tab.setAttribute("aria-pressed", tab.dataset.group === group));
                 buttons.forEach(button => { button.hidden = button.dataset.group !== group; });
             }
-            rows.forEach(([group, list], i) => {
+            rows.forEach(([group, list]) => {
                 const tab = document.createElement("button");
                 tab.type = "button";
                 tab.dataset.group = group;
-                tab.textContent = labels[i] + "  " + list.length;
+                tab.textContent = groupNames[group][ko ? 0 : 1] + "  " + list.length;
                 tab.onclick = () => show(group);
                 tabs.push(tab);
                 groups.append(tab);
-                list.forEach((item, j) => {
+                list.forEach(item => {
                     const button = document.createElement("button");
                     button.type = "button";
                     button.dataset.group = group;
                     const heading = document.createElement("b");
-                    const titleLine = item.title + " " + item.title_weight;
-                    heading.textContent = i ? String(j + 1).padStart(2, "0") + "  " + titleLine : defaults[j];
-                    button.append(heading);
-                    if (!i) button.append(titleLine, document.createElement("br"));
-                    button.append(item.body + " " + item.body_weight);
+                    heading.textContent = ko ? item.name : item.name_en;
+                    const hint = document.createElement("span");
+                    hint.className = "pair-hint";
+                    hint.textContent = ko ? item.hint : item.hint_en;
+                    button.append(heading, hint, item.title + " " + item.title_weight,
+                        document.createElement("br"), item.body + " " + item.body_weight);
                     const t = item.installed_title || item.title;
                     const b = item.installed_body || item.body;
                     button.title = t + " / " + b;
                     if (!item.installed_title || !item.installed_body) {
                         button.title += ko ? " · 미설치 글꼴 포함" : " · Missing font";
                     }
-                    button.dataset.pair = group + "-" + (j + 1);
+                    button.dataset.pair = item.id;
                     button.onclick = () => choose(t, b, button, item);
                     buttons.push(button);
                     options.append(button);

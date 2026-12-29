@@ -23,7 +23,7 @@ body{background:#f3f6fa}details#conversation{max-height:130px;overflow:auto;font
 <div id="pending" hidden class="warning">변경안 미리보기　<button class="main" onclick="decide('commit')">변경 적용</button> <button class="outline" onclick="decide('discard')">버리기</button></div><div class="editor"><div class="rail" id="rail"></div><main class="stage"><div class="spread"><b id="page"></b><small id="styleName"></small></div><div class="slide" id="slide"></div><details class="source" id="source"><summary>근거 확인　·　숫자와 원문 보기</summary><div id="refs"></div></details></main>
 <aside class="chat"><div class="spread"><b>AI와 수정하기</b><small><span id="method"></span></small></div><div class="row"><select aria-label="수정 범위" id="scope"><option>현재 장만</option><option>전체 보고서</option></select><small>수치 유지</small></div>
 <details id="conversation"><summary>요청 기록</summary><div id="log"></div></details><div class="user" id="msg"></div><div class="reply" id="reply" aria-live="polite"></div><button class="chip" onclick="revise('short')">제목을 한 줄로 줄여줘</button><button class="chip" onclick="revise('key')">핵심 숫자를 더 크게 보여줘</button><button class="chip" onclick="revise('ref')">이 수치의 출처를 보여줘</button>
-<div><textarea id="prompt" maxlength="1500" rows="2" placeholder="이 장에서 바꿀 점을 입력하세요" aria-label="수정 요청"></textarea><div class="spread" style="margin-top:8px"><small><span id="help">변경안 먼저 확인</span></small><button class="main" onclick="send()">수정 요청 ↑</button></div></div></aside></div></div></section><dialog id="settings"><h2>작업 설정</h2><p>다음 초안에 사용할 글꼴　<select id="font"></select></p>
+<div><textarea id="prompt" maxlength="1500" rows="2" placeholder="이 장에서 바꿀 점을 입력하세요" aria-label="수정 요청"></textarea><div class="spread" style="margin-top:8px"><small><span id="help">변경안 먼저 확인</span></small><button class="main" onclick="send()">수정 요청 ↑</button></div></div></aside></div></div></section><dialog id="settings"><h2>작업 설정</h2><p>다음 초안에 사용할 글꼴　<select id="font" onchange="fontHint()"></select><br><small id="fontUse"></small></p>
 <p><label><input type="checkbox" checked id="office"> 설치된 PowerPoint로 실제 미리보기 생성</label></p>
 <p>PowerPoint가 없으면 제작 엔진 미리보기를 사용합니다. 변경 기록은 창을 닫을 때 사라집니다.</p>
 <div class="tools"><button class="outline" onclick="api('fonts')">글꼴 확인</button><button class="outline" onclick="api('advanced')">기존 상세 편집기</button><button class="outline" onclick="api('guide')">사용안내</button><button class="outline" onclick="api('install')">Codex 설치 안내</button><button class="outline" onclick="api('claude')">Claude Code 설치 안내</button><button class="outline" onclick="check()">연결 재검사</button><button class="main" onclick="settings.close()">닫기</button></div></dialog>
@@ -138,8 +138,9 @@ async function send(){
  label('msg',request);await receive(await api('edit',{slide:pageIndex,all:scope.selectedIndex===1,request,provider:mode()},'변경안을 만들고 있습니다…'));$('prompt').value=''
 }
 async function saveAs(){let f=await api('save',{},'저장할 위치를 선택하세요.');if(f){label('saved',f+' 저장 완료');save.hidden=false}}
+function fontHint(){label('fontUse',config.fonts[+font.value].hint)}
 async function init(){
- config=await api('init');config.styles.forEach((s,i)=>design.add(new Option(s,i)));config.fonts.forEach((s,i)=>font.add(new Option(s,i)))
+ config=await api('init');config.styles.forEach((s,i)=>design.add(new Option(s,i)));config.fonts.forEach((f,i)=>{let g=[...font.children].find(x=>x.label===f.group);if(!g){g=document.createElement('optgroup');g.label=f.group;font.append(g)}g.append(new Option(f.name+' · '+f.faces,i))});fontHint()
  await choose(2);list();provider();if(config.codex)await check();else{account='Codex 설치 필요';provider()}
 }
 init()

@@ -1,6 +1,6 @@
-# Slide Master Studio 2.0.0
+# Slide Master Studio 2.0.1
 
-[Windows x64 설치 파일](https://github.com/taehun656/slide-master/releases/download/studio-v2.0.0/Setup.exe) · [릴리스와 해시](https://github.com/taehun656/slide-master/releases/tag/studio-v2.0.0) · [한국어 사용안내](src/Guide.txt) · [소스 빌드](BUILD.md) · [배포 고지](NOTICE.md)
+[Windows x64 설치 파일](https://github.com/taehun656/slide-master/releases/download/studio-v2.0.1/Setup.exe) · [릴리스와 해시](https://github.com/taehun656/slide-master/releases/tag/studio-v2.0.1) · [한국어 사용안내](src/Guide.txt) · [소스 빌드](BUILD.md) · [배포 고지](NOTICE.md)
 
 ## 설치와 첫 작업
 
@@ -14,7 +14,7 @@
 
 - 기본 ChatGPT 구독은 [공식 Codex CLI](https://developers.openai.com/codex/cli/)를 별도로 설치하고 연결을 눌러 브라우저에서 직접 승인하세요. 2.0 전용 로그인입니다. 작성 및 수정 전에 전송 창에 요청, 파일명, 원문 위치와 추출 내용, 디자인 및 수정 대상이 표시됩니다. 동의하면 해당 내용이 OpenAI에 전달되고 구독 한도를 사용합니다. 민감한 정보는 먼저 제거하세요. 이미 전송한 자료는 취소해도 회수되지 않습니다.
 - Claude Code는 [공식 클라이언트](https://code.claude.com/docs/en/setup)에 요청을 직접 전달하고 응답을 붙여 넣습니다. Studio가 Claude 인증을 대행하거나 API 키로 자동 전환하지 않습니다.
-- 로컬 작업은 원문과 표를 규칙에 따라 배치합니다. ‘제목: 새 제목’, ‘가로막대’, ‘윤문’처럼 지원되는 요청을 사용하세요. 이전 입력 방식과 글꼴 22개 조합은 설정의 상세 편집기에서 확인하세요.
+- 로컬 작업은 원문과 표를 규칙에 따라 배치합니다. ‘제목: 새 제목’, ‘가로막대’, ‘윤문’처럼 지원되는 요청을 사용하세요. 이전 입력 방식은 설정의 상세 편집기에서, 글꼴 설치는 설정의 글꼴 확인에서 쓸 수 있습니다. 추천 조합은 직접 고른 22종이며 이름과 쓰는 곳이 함께 나옵니다.
 - PowerPoint **디자인 → 변형 → 색**으로 차트와 표·도형의 색을 함께 바꿀 수 있습니다. 66개 스타일은 공개 목록의 대표색과 6개 구조를 사용합니다. 사용자 지정 테마는 대비를 확인하세요.
 
 ## 결과와 검증 범위

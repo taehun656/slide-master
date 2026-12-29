@@ -376,7 +376,7 @@
     "bytes": 15416063,
     "sha256": "950975a416c20ff7aabfeaf549d741a95f69eaf4a86dce2d7845fab909df6b68",
     "license": "https://hangeul.naver.com/download",
-    "terms": "개인·기업 무료. 글꼴 자체 유료 판매 금지.",
+    "terms": "개인·기업 무료. 글꼴 자체 유료 판매 금지. 네이버 안내: 나눔글꼴을 쓴 인쇄물·광고물 이미지가 나눔글꼴 홍보에 쓰일 수 있으며, 원하지 않으면 네이버에 요청할 수 있음.",
     "files": [
       {
         "name": "NanumBarunGothic.ttf",
@@ -583,7 +583,7 @@
     "bytes": 4203717,
     "sha256": "8a9f4ce7638feb73cde7adfebc2ec4f2dcee4bcebbb07e0fa1aae02f7340f3e8",
     "license": "https://hangeul.naver.com/download",
-    "terms": "네이버 나눔글꼴 · 개인·기업 무료, 글꼴 자체 판매 금지.",
+    "terms": "네이버 나눔글꼴 · 개인·기업 무료, 글꼴 자체 판매 금지. 네이버 안내: 나눔글꼴을 쓴 인쇄물·광고물 이미지가 나눔글꼴 홍보에 쓰일 수 있으며, 원하지 않으면 네이버에 요청할 수 있음.",
     "files": [
       {
         "name": "NanumSquareR.ttf",
@@ -714,6 +714,10 @@
         "needs": [
           [
             "Noto Serif KR",
+            700
+          ],
+          [
+            "노토 세리프 KR",
             700
           ]
         ]

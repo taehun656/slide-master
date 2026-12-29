@@ -21,7 +21,7 @@ if ($LASTEXITCODE -ne 0) { throw 'Build failed' }
 Get-FileHash Setup.exe -Algorithm SHA256
 ```
 
-빌드는 상위 저장소의 공개 템플릿·글꼴 목록과 엔진을 사용합니다. 2.0.0 소스는 studio-v2.0.0 태그를 사용하세요. 기반 커밋은 f6c49b87073e42b7057093e7e0d0f71dfbcadff5입니다. src/build.py가 styles.json과 geometry.json을 다시 만들고 의존성 고지를 수집한 후 dist/SlideMasterStudio와 Setup.exe를 생성합니다. 공개 폴더 구조에 맞게 빌드 입력 경로만 조정했습니다. 실행 소스는 검증본과 같습니다. 환경·시간·압축에 따라 바이너리 해시가 달라질 수 있습니다. NSIS는 Setup.exe 이름에 대해 Windows 호환성 관련 경고 9000을 냅니다. 신뢰할 수 있는 전용 폴더에서 실행하세요.
+빌드는 상위 저장소의 공개 템플릿·글꼴 목록과 엔진을 사용합니다. 2.0.1 소스는 studio-v2.0.1 태그를 사용하세요. 기반 커밋은 79130d841644197dcc1a09b32d640e6ac25f5cf3입니다. src/build.py가 styles.json과 geometry.json을 다시 만들고 의존성 고지를 수집한 후 dist/SlideMasterStudio와 Setup.exe를 생성합니다. 공개 폴더 구조에 맞게 빌드 입력 경로만 조정했습니다. 실행 소스는 검증본과 같습니다. 환경·시간·압축에 따라 바이너리 해시가 달라질 수 있습니다. NSIS는 Setup.exe 이름에 대해 Windows 호환성 관련 경고 9000을 냅니다. 신뢰할 수 있는 전용 폴더에서 실행하세요.
 
 src/hostbuild.py는 w.zip에서 Microsoft WebView2 컨트롤과 로더 및 고지를 추출하고 .NET Framework의 64비트 csc.exe로 Host.cs를 컴파일합니다. WebView2 Runtime은 시스템에 별도로 설치되어야 합니다. PowerPoint 미리보기와 OCR은 로컬 PowerShell 스크립트를 사용합니다.
 

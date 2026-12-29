@@ -9,9 +9,9 @@
 
 ---
 
-## Windows용 Slide Master Studio 2.0.0
+## Windows용 Slide Master Studio 2.0.1
 
-[최신 Windows x64 설치 파일](https://github.com/taehun656/slide-master/releases/latest/download/Setup.exe) · [2.0.0 샘플과 SHA256SUMS](https://github.com/taehun656/slide-master/releases/tag/studio-v2.0.0) · [AI 수정 전후 비교](https://github.com/taehun656/slide-master/releases/download/studio-v2.0.0/Comparison.png) · [사용법과 소스](studio/README.md)
+[최신 Windows x64 설치 파일](https://github.com/taehun656/slide-master/releases/latest/download/Setup.exe) · [2.0.1 릴리스와 SHA256SUMS](https://github.com/taehun656/slide-master/releases/tag/studio-v2.0.1) · [AI 수정 전후 비교](https://github.com/taehun656/slide-master/releases/download/studio-v2.0.0/Comparison.png) · [사용법과 소스](studio/README.md)
 
 **미서명 설치 파일**입니다. Windows x64, .NET Framework 4.7.2 이상과 WebView2 Runtime이 필요합니다. Excel·Word·PDF·PPTX·이미지·텍스트를 함께 넣고 작성 요청과 템플릿을 선택하세요. 숫자별 원문을 확인하고 현재 장이나 전체의 변경안을 검토한 뒤 편집 가능한 PPTX로 저장할 수 있습니다.
 
@@ -21,7 +21,7 @@
 
 ## PPT 양식 66개에서 고르기
 
-양식을 고른 뒤 제목과 본문·표의 글꼴을 기본 추천 4종, 디자인뉴스 PPT 9종과 보고서 9종 중에서 고르거나 직접 조합할 수 있습니다. 기본값은 원본 유지입니다. Windows 갤러리는 누락된 추천 글꼴만 확인하고, 사용자가 선택하면 공식 배포처에서 현재 사용자에게 설치합니다. 다음 실행부터 자동 설치하는 옵션은 기본적으로 꺼져 있습니다. [설치·미리보기·생성 방법](docs/font-pairing.md)
+양식을 고른 뒤 제목과 본문·표의 글꼴을 직접 고른 22종(기본 추천 4, 숫자 보고 6, 발표 6, 문서 6) 중에서 고르거나 직접 조합할 수 있습니다. 기본값은 원본 유지입니다. Windows 갤러리는 누락된 추천 글꼴만 확인하고, 사용자가 선택하면 공식 배포처에서 현재 사용자에게 설치합니다. 다음 실행부터 자동 설치하는 옵션은 기본적으로 꺼져 있습니다. [설치·미리보기·생성 방법](docs/font-pairing.md)
 
 한국어 본문은 제작 전에 윤문합니다. 갤러리나 대화에서 검토만 또는 건너뛰기도 선택할 수 있습니다. [slop-rewrite 설치와 사용법](docs/slide-copy.md)
 
