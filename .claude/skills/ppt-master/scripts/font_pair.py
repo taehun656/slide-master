@@ -67,13 +67,13 @@ GROUPS = {
 # Other installers share the ids, Korean names and hints. Keep them in step.
 PAIRS = [
     ("default-1", "Pretendard", 700, "Pretendard", 400,
-     "PE 재무", "PE finance", "제목과 숫자를 한 글꼴로 맞출 때", "One family for titles and figures"),
+     "PE 재무", "PE finance", "제목과 표를 맞출 때", "One family for titles and figures"),
     ("default-2", "Noto Serif KR", 700, "Noto Sans KR", 400,
-     "이사회", "Board", "바탕 제목으로 격식을 갖출 때", "A formal serif title"),
+     "이사회", "Board", "격식을 갖출 때", "A formal serif title"),
     ("default-3", "G마켓 산스", 700, "Pretendard", 400,
-     "경영진 발표", "Executive", "굵은 제목으로 결론을 앞세울 때", "A heavy title that leads with the point"),
+     "경영진 발표", "Executive", "결론을 앞세울 때", "A heavy title that leads with the point"),
     ("default-4", "본명조", 700, "본고딕", 400,
-     "공식 보고", "Formal report", "바탕 제목과 고딕 본문을 나눠 쓸 때", "Serif titles over sans body text"),
+     "공식 보고", "Formal report", "제목과 본문을 나눌 때", "Serif titles over sans body text"),
     ("number-1", "IBM 플렉스 산스 KR", 700, "IBM 플렉스 산스 KR", 400,
      "월간 실적", "Monthly results", "매달 같은 표를 채우는 실적 자료에", "Results that fill the same tables every month"),
     ("number-2", "노토 산스 KR", 700, "노토 산스 KR", 400,

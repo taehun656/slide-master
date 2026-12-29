@@ -1076,7 +1076,7 @@ def create_app(
     def local_fonts():
         from font_pair import ALIASES, GROUPS, browser_faces, catalog, families, resolve, weight_catalog
         return jsonify(names=families(), faces=browser_faces(), weights=weight_catalog(),
-                       presets=catalog(), groups=GROUPS, aliases={n: resolve(n) for n in ALIASES})
+                       presets=catalog(), groups=[[key, *names] for key, names in GROUPS.items()], aliases={n: resolve(n) for n in ALIASES})
 
     @app.route('/api/catalogs')
     def get_catalogs():

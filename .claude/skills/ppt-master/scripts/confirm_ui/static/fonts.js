@@ -1,6 +1,6 @@
 /* Gallery and full confirmation share the same local-only font choices. */
 const fontPicker = (() => {
-    const load = () => fetch("/api/fonts").then(r => r.json()).catch(() => ({names: [], aliases: {}, presets: {}, groups: {}}));
+    const load = () => fetch("/api/fonts").then(r => r.json()).catch(() => ({names: [], aliases: {}, presets: {}, groups: []}));
     let catalog = load();
     let chosenPreset, faceId = 0;
     let ready = () => true;
@@ -40,7 +40,7 @@ const fontPicker = (() => {
                 <tbody><tr><td>매출 Revenue</td><td>1,200</td><td>1,350</td><td>+12.5%</td></tr>
                 <tr><td>영업이익 EBIT</td><td>120</td><td>144</td><td>+20.0%</td></tr></tbody></table>
             </article>
-            <small>${ko ? "배포·임베딩 전 라이선스와 수신자 PC의 설치 여부를 확인하세요." : "Check licenses and recipient fonts before distribution or embedding."}</small>`;
+            <small>${ko ? "추천 조합은 직접 골랐습니다. 배포·임베딩 전 라이선스와 수신자 PC의 설치 여부를 확인하세요." : "Our own picks. Check licenses and recipient fonts before distribution or embedding."}</small>`;
         host.append(panel);
         ready = () => !state.font_pair;
         catalog.then(({names, aliases, presets, groups: groupNames, faces = {}, weights: available = {}}) => {
@@ -55,17 +55,18 @@ const fontPicker = (() => {
             const buttons = [];
             const tabs = [];
             const resolve = name => names.includes(name) ? name : aliases[name] || name;
-            const rows = Object.entries(presets);
+            // The group list keeps display order. JSON object keys arrive sorted.
+            const rows = groupNames.map(([group, kr, en]) => [group, presets[group], ko ? kr : en]);
             function show(group) {
                 options.dataset.group = group;
                 tabs.forEach(tab => tab.setAttribute("aria-pressed", tab.dataset.group === group));
                 buttons.forEach(button => { button.hidden = button.dataset.group !== group; });
             }
-            rows.forEach(([group, list]) => {
+            rows.forEach(([group, list, label]) => {
                 const tab = document.createElement("button");
                 tab.type = "button";
                 tab.dataset.group = group;
-                tab.textContent = groupNames[group][ko ? 0 : 1] + "  " + list.length;
+                tab.textContent = label + "  " + list.length;
                 tab.onclick = () => show(group);
                 tabs.push(tab);
                 groups.append(tab);

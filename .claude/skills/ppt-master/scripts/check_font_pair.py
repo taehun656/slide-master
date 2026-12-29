@@ -62,7 +62,8 @@ def check(project):
     api = "/api/confirm"
     presets = client.get("/api/fonts").get_json()["presets"]
     assert {k: len(v) for k, v in presets.items()} == {"default": 4, "number": 6, "talk": 6, "document": 6}
-    assert set(presets) == set(GROUPS) == set(client.get("/api/fonts").get_json()["groups"])
+    groups = client.get("/api/fonts").get_json()["groups"]
+    assert [row[0] for row in groups] == list(GROUPS) == ["default", "number", "talk", "document"]
     assert presets["talk"][1]["title_weight"] == 400
     first = presets["number"][0]
     assert (first["id"], first["name"], first["hint"]) == ("number-1", "월간 실적", "매달 같은 표를 채우는 실적 자료에")
