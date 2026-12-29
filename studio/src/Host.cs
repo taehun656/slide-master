@@ -14,7 +14,7 @@ class Host:Form {
   Application.Run(new Host(a[0]));
  }
  Host(string folder){
-  Text="Slide Master Studio 2.0.0"; Width=1270; Height=940; MinimumSize=new System.Drawing.Size(530,560);
+  Text="Slide Master Studio 2.0.1"; Width=1270; Height=940; MinimumSize=new System.Drawing.Size(530,560);
   StartPosition=FormStartPosition.CenterScreen; Controls.Add(w);w.Dock=DockStyle.Fill;
   Shown+=async (s,e)=>{
    try{

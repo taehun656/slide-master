@@ -4,17 +4,17 @@ OutFile "..\Setup.exe"
 InstallDir "$LOCALAPPDATA\Programs\Slide Master Studio 2.0"
 RequestExecutionLevel user
 SetCompressor zlib
-VIProductVersion 2.0.0.0
+VIProductVersion 2.0.1.0
 VIAddVersionKey ProductName "Slide Master Studio 2.0"
 VIAddVersionKey FileDescription "Slide Master Studio 2.0 Setup"
-VIAddVersionKey FileVersion "2.0.0"
+VIAddVersionKey FileVersion "2.0.1"
 VIAddVersionKey LegalCopyright "Slide Master Studio 2.0 contributors"
 Page components
 Page instfiles
 UninstPage uninstConfirm
 UninstPage instfiles
 LoadLanguageFile "${NSISDIR}\Contrib\Language files\Korean.nlf"
-Section "Slide Master Studio 2.0 2.0.0 (필수)"
+Section "Slide Master Studio 2.0 2.0.1 (필수)"
 SectionIn RO
 SetOutPath "$INSTDIR"
 File /r "..\dist\SlideMasterStudio\*"
@@ -28,7 +28,7 @@ Goto done
 normal:
 CreateShortcut "$SMPROGRAMS\Slide Master Studio 2.0.lnk" "$INSTDIR\SlideMasterStudio.exe"
 WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\SlideMasterStudio200" "DisplayName" "Slide Master Studio 2.0"
-WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\SlideMasterStudio200" "DisplayVersion" "2.0.0"
+WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\SlideMasterStudio200" "DisplayVersion" "2.0.1"
 WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\SlideMasterStudio200" "UninstallString" '$\"$INSTDIR\Uninstall.exe$\"'
 done:
 SectionEnd

@@ -31,13 +31,25 @@ def manifest():
             covered.extend(map(tuple, cut["needs"]))
     required = {(n, w) for group in font_pair.PRESETS.values() for t, tw, b, bw in group
                 for n, w in [(t, tw), (b, bw)]}
-    assert len(covered) == len(required) and set(covered) == required
+    assert len(covered) == len(set(covered)) and required <= set(covered)
     with patch.object(Path, "read_text", return_value="[]"):
         reject(fs.sources)
     with patch.object(font_pair, "resolve", side_effect=lambda n, w: None if w == 700 else n):
         rows = fs.missing()
         assert all(r["label"].endswith("700") for r in rows)
         assert sum("default-1" in r["pairs"] for r in rows) == 1
+    with patch.object(font_pair, "resolve", return_value=None), patch.object(fs, "rescan"), \
+            patch.object(fs.threading, "Thread") as thread:
+        def queued(pair):
+            setup = fs.Setup()
+            setup.start(pair)
+            return thread.call_args.kwargs["args"][0]
+        extra, bulk = queued(fs.EXTRA), queued(None)
+        assert len(extra) + len(bulk) == len(fs.missing()) and extra and bulk
+        assert all(r["pairs"] == [fs.EXTRA] for r in extra)
+        assert not any(fs.EXTRA in r["pairs"] for r in bulk)
+        assert {r["cut"]["name"] for r in queued("number-1")} == {
+            "IBMPlexSansKR-Bold.ttf", "IBMPlexSansKR-Regular.ttf"}
 
 
 def archive():
@@ -76,6 +88,7 @@ def endpoints(root):
     assert post(Host="attacker.invalid:5031") == 403
     assert post(**{"X-Slide-Setup": "", "Sec-Fetch-Site": "cross-site"}) == 403
     assert post("install", {"pair": "report-10"}) == 400
+    assert post("install", {"pair": "report-3"}) == post("install", {"pair": "ppt-1"}) == 409
     assert post("install", {"pair": None, "url": "https://example.invalid"}) == 400
     with patch.object(fs, "preference", return_value=root / "prefs" / "test"), \
             patch.object(fs, "missing", return_value=[]), patch.object(fs.sys, "platform", "win32"):

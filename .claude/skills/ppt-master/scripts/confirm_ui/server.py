@@ -1037,7 +1037,8 @@ def create_app(
         resp.headers['Cache-Control'] = 'no-store'
         return resp
 
-    from font_setup import Setup
+    from font_pair import LIST_CHANGED, retired
+    from font_setup import Setup, valid_id
     setup = Setup()
 
     @app.post('/api/font-setup')
@@ -1061,9 +1062,11 @@ def create_app(
             return '', 400
         if set(data) != ({'action', 'pair'} if data['action'] == 'install' else {'action'}):
             return '', 400
-        if 'pair' in data and data['pair'] is not None and (
-                not isinstance(data['pair'], str) or not re.fullmatch(r'default-[1-4]|(?:ppt|report)-[1-9]', data['pair'])):
-            return '', 400
+        if data.get('pair') is not None:
+            if retired(data['pair']):
+                return jsonify(error=LIST_CHANGED), 409
+            if not valid_id(data['pair']):
+                return '', 400
         try:
             return jsonify(setup.handle(data))
         except (ValueError, OSError):
@@ -1071,9 +1074,9 @@ def create_app(
 
     @app.route('/api/fonts')
     def local_fonts():
-        from font_pair import ALIASES, browser_faces, catalog, families, resolve, weight_catalog
+        from font_pair import ALIASES, GROUPS, browser_faces, catalog, families, resolve, weight_catalog
         return jsonify(names=families(), faces=browser_faces(), weights=weight_catalog(),
-                       presets=catalog(), aliases={n: resolve(n) for n in ALIASES})
+                       presets=catalog(), groups=[[key, *names] for key, names in GROUPS.items()], aliases={n: resolve(n) for n in ALIASES})
 
     @app.route('/api/catalogs')
     def get_catalogs():

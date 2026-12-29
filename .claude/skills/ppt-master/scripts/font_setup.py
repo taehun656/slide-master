@@ -9,7 +9,14 @@ import threading
 
 import font_pair
 
-PIN = "7ea74a20a20cb38d696ebb83410ccfcb89598faed85f1df7b3d4b68c050f5070"
+PIN = "b6001d854342b33fe76a72f6076e6aee1a031ef7246c93c46fc9f82005a66836"
+
+
+EXTRA = "extra"
+
+
+def valid_id(pair):
+    return pair == EXTRA or pair in [row[0] for row in font_pair.PAIRS]
 
 
 def sources():
@@ -25,16 +32,16 @@ def rescan():
 
 
 def missing():
-    pairs = {f"{group}-{i}": [(t, tw), (b, bw)]
-             for group, items in font_pair.PRESETS.items()
-             for i, (t, tw, b, bw) in enumerate(items, 1)}
+    pairs = {row[0]: [row[1:3], row[3:5]] for row in font_pair.PAIRS}
     result = []
     for pkg in sources():
         for cut in pkg["files"]:
             needs = [(n, w) for n, w in cut["needs"] if not font_pair.resolve(n, w)]
             if not needs:
                 continue
-            ids = [key for key, pair in pairs.items() if any(x in pair for x in needs)]
+            # Fonts no current pair uses stay installable for direct choice and
+            # older projects, but only when asked for by name.
+            ids = [key for key, pair in pairs.items() if any(x in pair for x in needs)] or [EXTRA]
             result.append(dict(pkg=pkg, cut=cut, pairs=ids, label=needs[0][0] + " " +
                                "/".join(str(w) for w in sorted({w for n, w in needs}))))
     return result
@@ -61,7 +68,8 @@ class Setup:
         rows = [dict(label=r["label"], pairs=r["pairs"], source=r["pkg"]["url"],
                      size=r["pkg"]["bytes"], terms=r["pkg"]["terms"], license=r["pkg"]["license"])
                 for r in missing()]
-        return dict(windows=True, rows=rows, auto=enabled(), job=self.job)
+        names = {row[0]: row[5:7] for row in font_pair.PAIRS}
+        return dict(windows=True, rows=rows, names=names, auto=enabled(), job=self.job)
 
     def handle(self, data):
         if sys.platform != "win32":
@@ -98,7 +106,7 @@ class Setup:
         if self.job.get("running"):
             return
         rescan()
-        rows = [r for r in missing() if not pair or pair in r["pairs"]]
+        rows = [r for r in missing() if (pair in r["pairs"] if pair else r["pairs"] != [EXTRA])]
         self.job = dict(total=len(rows), done=0, current="", errors=[], pair=pair, running=bool(rows))
         if rows:
             threading.Thread(target=self.run, args=(rows,), daemon=True).start()
